@@ -1,1519 +1,884 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Times Table Safari (1-20) - Fun Multiplication for Kids!</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Fredoka (super friendly, rounded font for kids) & Nunito -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Canvas Confetti for celebratory star/confetti bursts -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-
-    <style>
-        /* Custom animations and kid-friendly typography */
-        body {
-            font-family: 'Fredoka', 'Nunito', sans-serif;
-            background: linear-gradient(135deg, #FEF9C3 0%, #E0F2FE 50%, #FCE7F3 100%);
-            min-height: 100vh;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .bubbly-btn {
-            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
-        }
-        .bubbly-btn:hover {
-            transform: translateY(-3px) scale(1.02);
-        }
-        .bubbly-btn:active {
-            transform: translateY(2px) scale(0.97);
-        }
-
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-6px) rotate(3deg); }
-        }
-        .float-icon {
-            animation: floatSlow 3.5s ease-in-out infinite;
-        }
-
-        @keyframes popIn {
-            0% { transform: scale(0.85); opacity: 0; }
-            70% { transform: scale(1.04); opacity: 1; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        .animate-pop {
-            animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-
-        @keyframes gentleShake {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-8px); }
-            40%, 80% { transform: translateX(8px); }
-        }
-        .animate-shake {
-            animation: gentleShake 0.4s ease-in-out;
-        }
-
-        @keyframes pulseUrgent {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.06); }
-        }
-        .animate-pulse-urgent {
-            animation: pulseUrgent 0.7s ease-in-out infinite;
-        }
-
-        /* Custom scrollbar for visual dot box */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.5);
-            border-radius: 999px;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #93C5FD;
-            border-radius: 999px;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Times Table Safari (1-20) - Fun Multiplication for Kids!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #e0f7fa 0%, #fffde7 45%, #fce4ec 100%);
+      min-height: 100vh;
+      color: #1e293b;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .card-pop {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card-pop:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.14);
+    }
+    .btn-bouncy {
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-bouncy:active {
+      transform: scale(0.96);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.88); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      z-index: 60;
+      pointer-events: none;
+      animation: fall 2.2s linear forwards;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+    }
+  </style>
 </head>
-<body class="text-slate-800 antialiased pb-12">
+<body class="antialiased selection:bg-amber-200">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b-2 border-amber-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="text-3xl" aria-hidden="true">🦁</span>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-indigo-900 leading-tight">
+            Times Table Safari <span class="text-amber-500">(1–20)</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600 font-semibold">Fun multiplication for explorers under 9!</p>
+        </div>
+      </div>
 
-    <!-- Top Header & Controls -->
-    <header class="max-w-5xl mx-auto pt-4 px-4 sm:px-6">
-        <div class="bg-white/90 backdrop-blur-md rounded-3xl shadow-lg border-4 border-sky-200 p-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
-            <!-- Brand Title -->
-            <div class="flex items-center gap-3">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-tr from-amber-400 to-orange-500 flex items-center justify-center text-white text-2xl sm:text-3xl shadow-md float-icon">
-                    🦁
-                </div>
-                <div>
-                    <h1 class="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-sky-600 via-indigo-600 to-pink-600 bg-clip-text text-transparent">
-                        Times Table Safari
-                    </h1>
-                    <p class="text-xs sm:text-sm font-semibold text-slate-500">
-                        Play &amp; Learn Multiplication 1 to 20!
-                    </p>
-                </div>
-            </div>
-
-            <!-- Star Counter & Sound Toggle -->
-            <div class="flex items-center gap-3 ml-auto sm:ml-0">
-                <!-- Total Stars Badge -->
-                <div class="flex items-center gap-2 bg-amber-100 border-2 border-amber-300 px-3.5 py-2 rounded-2xl shadow-sm" title="Stars Earned">
-                    <span class="text-xl sm:text-2xl">⭐</span>
-                    <span id="total-stars" class="text-lg sm:text-xl font-bold text-amber-800">0</span>
-                </div>
-
-                <!-- Sound Effects Toggle -->
-                <button id="sound-toggle-btn" type="button" onclick="toggleSound()" class="bubbly-btn flex items-center gap-2 bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-300 text-emerald-800 font-bold px-3.5 py-2 rounded-2xl shadow-sm cursor-pointer" aria-label="Toggle Sound">
-                    <span id="sound-icon" class="text-xl">🔊</span>
-                    <span id="sound-label" class="hidden sm:inline text-sm">Sound On</span>
-                </button>
-            </div>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-amber-100 border-2 border-amber-300 text-amber-900 px-3 py-1.5 rounded-full font-bold text-sm sm:text-base shadow-xs">
+          <span aria-hidden="true">⭐</span>
+          <span id="starCount">0</span>
+          <span class="hidden sm:inline">Stars</span>
         </div>
 
-        <!-- Big Mode Switcher Tabs -->
-        <nav class="mt-5 grid grid-cols-2 gap-3 sm:gap-5 max-w-2xl mx-auto" role="tablist">
-            <button id="tab-learn" type="button" onclick="switchMode('learn')" role="tab" aria-selected="true"
-                class="bubbly-btn py-3.5 sm:py-4 px-4 rounded-3xl font-bold text-lg sm:text-2xl flex items-center justify-center gap-2.5 shadow-md border-4 border-sky-400 bg-sky-500 text-white cursor-pointer">
-                <span class="text-2xl sm:text-3xl">📖</span>
-                <span>Learn Tables</span>
-            </button>
+        <button
+          id="voiceToggleBtn"
+          type="button"
+          onclick="toggleVoice()"
+          class="btn-bouncy flex items-center gap-1.5 bg-indigo-100 hover:bg-indigo-200 border-2 border-indigo-300 text-indigo-900 px-3 py-1.5 rounded-full font-bold text-sm cursor-pointer"
+          title="Toggle voice reading"
+        >
+          <span id="voiceIcon" aria-hidden="true">🔊</span>
+          <span id="voiceLabel">Voice On</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-            <button id="tab-practice" type="button" onclick="switchMode('practice')" role="tab" aria-selected="false"
-                class="bubbly-btn py-3.5 sm:py-4 px-4 rounded-3xl font-bold text-lg sm:text-2xl flex items-center justify-center gap-2.5 shadow-md border-4 border-purple-200 bg-white text-purple-700 hover:bg-purple-50 cursor-pointer">
-                <span class="text-2xl sm:text-3xl">🚀</span>
-                <span>Quiz Game</span>
-            </button>
-        </nav>
-    </header>
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 py-6">
+    <!-- Mode Switcher -->
+    <div class="flex justify-center gap-3 mb-6">
+      <button
+        id="learnTabBtn"
+        type="button"
+        onclick="switchMode('learn')"
+        class="btn-bouncy flex items-center gap-2 px-6 py-3 rounded-2xl font-display text-lg font-semibold border-2 shadow-sm cursor-pointer bg-indigo-600 text-white border-indigo-700"
+      >
+        <span aria-hidden="true">📘</span>
+        <span>Learn Tables</span>
+      </button>
 
-    <!-- MAIN CONTENT CONTAINER -->
-    <main class="max-w-5xl mx-auto mt-6 px-4 sm:px-6">
-
-        <!-- ========================================================= -->
-        <!-- MODE 1: LEARN MODE                                        -->
-        <!-- ========================================================= -->
-        <section id="learn-section" class="space-y-6 animate-pop">
-            
-            <!-- Number Picker Card (1 to 20) -->
-            <div class="bg-white/95 rounded-3xl p-4 sm:p-6 shadow-lg border-4 border-amber-200">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-700 flex items-center gap-2">
-                        <span>🎯</span> Pick a Number (1 to 20):
-                    </h2>
-                    <!-- Toggle 1-10 vs 1-12 -->
-                    <div class="inline-flex bg-slate-100 p-1 rounded-2xl border-2 border-slate-200">
-                        <button id="range-10-btn" type="button" onclick="setMultiplierMax(10)" class="px-3 py-1 rounded-xl text-xs sm:text-sm font-bold bg-sky-500 text-white shadow-sm transition cursor-pointer">
-                            Up to × 10
-                        </button>
-                        <button id="range-12-btn" type="button" onclick="setMultiplierMax(12)" class="px-3 py-1 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
-                            Up to × 12
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 1 to 20 Colorful Number Grid -->
-                <div id="number-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2 sm:gap-2.5">
-                    <!-- Populated via JS -->
-                </div>
-            </div>
-
-            <!-- Table Display & Visual Array Helper Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                
-                <!-- Left/Main Column: Multiplication Table Rows -->
-                <div class="lg:col-span-7 bg-white/95 rounded-3xl p-4 sm:p-6 shadow-lg border-4 border-sky-200">
-                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b-2 border-dashed border-sky-100">
-                        <div class="flex items-center gap-3">
-                            <span id="selected-table-badge" class="w-12 h-12 rounded-2xl bg-sky-500 text-white font-extrabold text-2xl flex items-center justify-center shadow-md">
-                                2
-                            </span>
-                            <div>
-                                <h3 id="table-heading" class="text-xl sm:text-2xl font-bold text-slate-800">
-                                    Table of 2
-                                </h3>
-                                <p class="text-xs sm:text-sm font-semibold text-slate-500">
-                                    Tap any row to hear &amp; see it!
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Read Whole Table Button -->
-                        <button id="read-all-btn" type="button" onclick="toggleReadWholeTable()" class="bubbly-btn bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold px-4 py-2.5 rounded-2xl shadow-md border-2 border-amber-500 flex items-center gap-2 text-sm sm:text-base cursor-pointer">
-                            <span id="read-all-icon">🗣️</span>
-                            <span id="read-all-text">Read All</span>
-                        </button>
-                    </div>
-
-                    <!-- Rows Container -->
-                    <div id="table-rows-container" class="space-y-2.5">
-                        <!-- Populated via JS -->
-                    </div>
-                </div>
-
-                <!-- Right Column: Visual Dot/Group Array Helper -->
-                <div class="lg:col-span-5 bg-white/95 rounded-3xl p-5 sm:p-6 shadow-lg border-4 border-pink-200 lg:sticky lg:top-6">
-                    <div class="flex items-center justify-between mb-2">
-                        <h3 class="text-lg sm:text-xl font-bold text-pink-700 flex items-center gap-2">
-                            <span>👀</span> Picture Helper
-                        </h3>
-                        <span id="visual-emoji-badge" class="text-2xl bg-pink-100 px-2.5 py-1 rounded-xl">🍎</span>
-                    </div>
-                    <p id="visual-caption" class="text-base sm:text-lg font-bold text-slate-700 bg-pink-50 border-2 border-pink-200 rounded-2xl p-3 text-center mb-4">
-                        2 groups of 3 = 6
-                    </p>
-
-                    <!-- Visual Array Box -->
-                    <div id="visual-array-box" class="bg-gradient-to-b from-sky-50 to-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 min-h-[220px] max-h-[380px] overflow-y-auto flex flex-col gap-2.5 justify-center">
-                        <!-- Groups of visual items rendered here -->
-                    </div>
-
-                    <p class="text-xs text-center font-semibold text-slate-400 mt-3">
-                        Tip: Multiplication is just adding equal groups!
-                    </p>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- MODE 2: PRACTICE / QUIZ MODE                              -->
-        <!-- ========================================================= -->
-        <section id="practice-section" class="hidden space-y-6 animate-pop">
-            
-            <!-- Quiz Range Toggle, Timer Toggle & Scoreboard Bar -->
-            <div class="bg-white/95 rounded-3xl p-4 sm:p-5 shadow-lg border-4 border-purple-200 flex flex-wrap items-center justify-between gap-4">
-                <div class="flex flex-wrap items-center gap-2.5">
-                    <span class="font-bold text-slate-700 text-base sm:text-lg flex items-center gap-1.5">
-                        <span>🎲</span> Random Mix:
-                    </span>
-                    <div class="inline-flex bg-purple-100 p-1.5 rounded-2xl border-2 border-purple-200 gap-1">
-                        <button id="quiz-range-20-btn" type="button" onclick="setQuizMaxRange(20)" class="bubbly-btn px-3.5 py-1.5 rounded-xl text-sm sm:text-base font-bold bg-purple-600 text-white shadow-sm cursor-pointer">
-                            🚀 1 to 20
-                        </button>
-                        <button id="quiz-range-10-btn" type="button" onclick="setQuizMaxRange(10)" class="bubbly-btn px-3.5 py-1.5 rounded-xl text-sm sm:text-base font-bold text-purple-800 hover:bg-purple-200/70 cursor-pointer">
-                            🌟 1 to 10
-                        </button>
-                    </div>
-
-                    <!-- Friendly Optional Timer Toggle -->
-                    <button id="timer-toggle-btn" type="button" onclick="toggleTimerEnabled()" aria-pressed="true"
-                        class="bubbly-btn ml-0 sm:ml-1 px-3.5 py-1.5 rounded-2xl text-sm sm:text-base font-bold border-2 bg-cyan-100 hover:bg-cyan-200 border-cyan-300 text-cyan-900 flex items-center gap-1.5 shadow-xs cursor-pointer">
-                        <span id="timer-toggle-icon">⏱️</span>
-                        <span id="timer-toggle-label">Elapsed Timer: On</span>
-                    </button>
-                </div>
-
-                <!-- Round Progress, Streak, Correct & Incorrect Score Pills -->
-                <div class="flex flex-wrap items-center gap-2.5">
-                    <div class="bg-indigo-100 border-2 border-indigo-300 px-3.5 py-1.5 rounded-2xl flex items-center gap-1.5">
-                        <span class="text-lg">📝</span>
-                        <span class="text-sm font-bold text-indigo-900">Question <span id="q-progress-num" class="text-base">1</span> of <span id="q-progress-total" class="text-base">20</span></span>
-                    </div>
-                    <div class="bg-orange-100 border-2 border-orange-300 px-3.5 py-1.5 rounded-2xl flex items-center gap-1.5">
-                        <span class="text-lg">🔥</span>
-                        <span class="text-sm font-bold text-orange-800">Streak: <span id="streak-count" class="text-base">0</span></span>
-                    </div>
-                    <div class="bg-emerald-100 border-2 border-emerald-300 px-3.5 py-1.5 rounded-2xl flex items-center gap-1.5">
-                        <span class="text-lg">✅</span>
-                        <span class="text-sm font-bold text-emerald-800">Correct: <span id="correct-count" class="text-base">0</span></span>
-                    </div>
-                    <div class="bg-rose-100 border-2 border-rose-300 px-3.5 py-1.5 rounded-2xl flex items-center gap-1.5">
-                        <span class="text-lg">❌</span>
-                        <span class="text-sm font-bold text-rose-800">Incorrect: <span id="incorrect-count" class="text-base">0</span></span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 20-Question Progress Dots Bar -->
-            <div class="bg-white/90 rounded-3xl px-4 py-3 shadow-md border-2 border-indigo-100">
-                <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-600 mb-2">
-                    <span>20-Question Safari Progress</span>
-                    <span id="q-live-elapsed" class="text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-xl border border-indigo-200">Elapsed Time: 0.0s</span>
-                </div>
-                <div id="question-progress-dots" class="grid grid-cols-10 sm:grid-cols-20 gap-1.5">
-                    <!-- 20 progress indicators rendered via JS -->
-                </div>
-            </div>
-
-            <!-- Main Question Card -->
-            <div id="quiz-question-card" class="max-w-2xl mx-auto bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-indigo-200 text-center relative overflow-hidden">
-
-                <!-- Continuous Elapsed Timer Banner (Never stops or interrupts question) -->
-                <div id="quiz-timer-panel" class="mb-5 bg-sky-50/90 border-2 border-sky-200 rounded-2xl p-3 transition-colors">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs sm:text-sm font-extrabold text-sky-800 flex items-center gap-1.5">
-                            <span>⏱️</span>
-                            <span id="timer-status-text">Recording time taken (never stops)</span>
-                        </span>
-                        <span id="timer-display" class="text-sm sm:text-base font-extrabold px-3 py-0.5 rounded-xl bg-white border-2 border-sky-300 text-sky-700">
-                            0.0s
-                        </span>
-                    </div>
-                </div>
-                
-                <!-- Top Action Row inside Question Card: Read Question & Hint -->
-                <div class="flex items-center justify-between mb-4">
-                    <button type="button" onclick="speakCurrentQuestion()" class="bubbly-btn bg-sky-100 hover:bg-sky-200 text-sky-800 border-2 border-sky-300 font-bold px-3.5 py-2 rounded-2xl text-sm flex items-center gap-1.5 cursor-pointer" title="Listen to question">
-                        <span>🔊</span> Read
-                    </button>
-
-                    <button id="hint-btn" type="button" onclick="toggleQuizHint()" class="bubbly-btn bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-300 font-bold px-3.5 py-2 rounded-2xl text-sm flex items-center gap-1.5 cursor-pointer">
-                        <span>💡</span> Need a Hint?
-                    </button>
-                </div>
-
-                <!-- Friendly Mascot & Encouraging Feedback Banner -->
-                <div id="feedback-banner" class="min-h-[52px] flex items-center justify-center mb-3">
-                    <div class="inline-flex items-center gap-2 bg-indigo-50 border-2 border-indigo-200 px-4 py-2 rounded-2xl text-indigo-800 font-bold text-base sm:text-lg">
-                        <span id="mascot-emoji" class="text-2xl">🦊</span>
-                        <span id="feedback-text">You can do it! Tap the right answer!</span>
-                    </div>
-                </div>
-
-                <!-- Big Math Question Display -->
-                <div id="question-box" class="my-6 py-6 px-4 rounded-3xl bg-gradient-to-r from-sky-100 via-indigo-100 to-purple-100 border-4 border-indigo-200 shadow-inner">
-                    <div class="text-5xl sm:text-6xl font-extrabold text-slate-800 tracking-wide flex items-center justify-center gap-3 sm:gap-5">
-                        <span id="q-num1" class="text-sky-600">2</span>
-                        <span class="text-pink-500">×</span>
-                        <span id="q-num2" class="text-purple-600">4</span>
-                        <span class="text-slate-400">=</span>
-                        <span id="q-answer-slot" class="inline-block min-w-[80px] px-3 py-1 rounded-2xl bg-white border-4 border-dashed border-indigo-300 text-indigo-600">?</span>
-                    </div>
-                </div>
-
-                <!-- Gentle Visual Hint Container (Hidden until Hint button clicked) -->
-                <div id="quiz-hint-container" class="hidden mb-6 bg-amber-50/90 border-2 border-amber-300 rounded-2xl p-4 text-left animate-pop">
-                    <div class="flex items-center justify-between mb-2">
-                        <span id="quiz-hint-text" class="font-bold text-amber-900 text-sm sm:text-base">
-                            Count 2 groups of 4:
-                        </span>
-                        <button type="button" onclick="toggleQuizHint()" class="text-xs font-bold text-amber-700 underline cursor-pointer">Hide</button>
-                    </div>
-                    <div id="quiz-visual-array" class="flex flex-col gap-2 max-h-[200px] overflow-y-auto p-2 bg-white rounded-xl border border-amber-200">
-                        <!-- Visual dots for hint -->
-                    </div>
-                </div>
-
-                <!-- 4 Big Multiple Choice Buttons -->
-                <div id="choices-grid" class="grid grid-cols-2 gap-3.5 sm:gap-5">
-                    <!-- 4 buttons injected via JS -->
-                </div>
-
-                <!-- Next Question / See Summary Button -->
-                <div class="mt-6 flex justify-center">
-                    <button id="next-question-btn" type="button" onclick="advanceOrFinishQuiz()" class="bubbly-btn bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-extrabold text-lg sm:text-xl px-8 py-3.5 rounded-3xl shadow-lg border-4 border-emerald-200 flex items-center gap-2 cursor-pointer">
-                        <span id="next-btn-label">Next Question</span>
-                        <span id="next-btn-icon">➡️</span>
-                    </button>
-                </div>
-
-            </div>
-
-            <!-- 20-Question Summary Screen (Shown after Question 20 is completed) -->
-            <div id="quiz-summary-card" class="hidden max-w-4xl mx-auto bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-emerald-300 animate-pop">
-                <div class="text-center mb-6">
-                    <div id="summary-trophy" class="text-5xl sm:text-6xl mb-2 float-icon inline-block">🏆</div>
-                    <h2 id="summary-heading" class="text-2xl sm:text-4xl font-extrabold text-slate-800">
-                        20-Question Safari Complete!
-                    </h2>
-                    <p id="summary-subtitle" class="text-sm sm:text-base font-bold text-slate-600 mt-1">
-                        Great job exploring your times tables! Here is how you did on every question:
-                    </p>
-                </div>
-
-                <!-- Summary Metric Cards -->
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-6">
-                    <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3.5 text-center">
-                        <div class="text-xs sm:text-sm font-bold text-emerald-700">✅ Correct</div>
-                        <div id="summary-correct" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-0.5">0 / 20</div>
-                    </div>
-                    <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3.5 text-center">
-                        <div class="text-xs sm:text-sm font-bold text-rose-700">❌ Incorrect</div>
-                        <div id="summary-incorrect" class="text-2xl sm:text-3xl font-extrabold text-rose-600 mt-0.5">0</div>
-                    </div>
-                    <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3.5 text-center">
-                        <div class="text-xs sm:text-sm font-bold text-sky-800">⏱️ Avg / Question</div>
-                        <div id="summary-avg-all" class="text-2xl sm:text-3xl font-extrabold text-sky-600 mt-0.5">0.0s</div>
-                    </div>
-                    <div class="bg-teal-50 border-2 border-teal-300 rounded-2xl p-3.5 text-center">
-                        <div class="text-xs sm:text-sm font-bold text-teal-800">⚡ Avg Correct</div>
-                        <div id="summary-avg-correct" class="text-2xl sm:text-3xl font-extrabold text-teal-600 mt-0.5">0.0s</div>
-                    </div>
-                    <div class="col-span-2 sm:col-span-1 bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 text-center">
-                        <div class="text-xs sm:text-sm font-bold text-amber-800">🐢 Avg Incorrect</div>
-                        <div id="summary-avg-incorrect" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-0.5">0.0s</div>
-                    </div>
-                </div>
-
-                <!-- Question-by-Question Breakdown Table -->
-                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl overflow-hidden mb-6">
-                    <div class="px-4 py-3 bg-indigo-100/80 border-b-2 border-indigo-200 flex items-center justify-between">
-                        <h3 class="font-extrabold text-indigo-900 text-base sm:text-lg flex items-center gap-2">
-                            <span>📋</span> Question-by-Question Report (All 20)
-                        </h3>
-                        <span class="text-xs font-bold text-indigo-700">Includes time per question</span>
-                    </div>
-                    <div class="max-h-[420px] overflow-y-auto">
-                        <table class="w-full text-left border-collapse">
-                            <thead class="bg-white sticky top-0 z-10 border-b-2 border-slate-200 text-xs sm:text-sm font-extrabold text-slate-600">
-                                <tr>
-                                    <th class="py-2.5 px-3 sm:px-4">#</th>
-                                    <th class="py-2.5 px-3 sm:px-4">Question</th>
-                                    <th class="py-2.5 px-3 sm:px-4">Your Answer</th>
-                                    <th class="py-2.5 px-3 sm:px-4">Status</th>
-                                    <th class="py-2.5 px-3 sm:px-4 text-right">Time Taken</th>
-                                </tr>
-                            </thead>
-                            <tbody id="summary-breakdown-body" class="divide-y divide-slate-200 text-sm sm:text-base font-bold bg-white">
-                                <!-- 20 rows rendered via JS -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Prominent Summary Actions -->
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5">
-                    <button type="button" onclick="startNewTwentyQuestionQuiz()" class="bubbly-btn w-full sm:w-auto bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-extrabold text-lg sm:text-xl px-7 py-3.5 rounded-3xl shadow-lg border-4 border-purple-200 flex items-center justify-center gap-2 cursor-pointer">
-                        <span>🚀</span>
-                        <span>Play Again (New 20-Question Quiz)</span>
-                    </button>
-                    <button type="button" onclick="switchMode('learn')" class="bubbly-btn w-full sm:w-auto bg-sky-100 hover:bg-sky-200 text-sky-900 font-extrabold text-lg sm:text-xl px-7 py-3.5 rounded-3xl shadow-md border-4 border-sky-300 flex items-center justify-center gap-2 cursor-pointer">
-                        <span>📖</span>
-                        <span>Back to Learn Tables</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Custom Non-Intrusive Toast Message Box (Replaces any alert) -->
-    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
-        <div id="toast-content" class="bg-slate-800 text-white font-bold px-5 py-3 rounded-2xl shadow-xl text-sm sm:text-base flex items-center gap-2">
-            <span>✨</span>
-            <span id="toast-text">Message</span>
-        </div>
+      <button
+        id="quizTabBtn"
+        type="button"
+        onclick="switchMode('quiz')"
+        class="btn-bouncy flex items-center gap-2 px-6 py-3 rounded-2xl font-display text-lg font-semibold border-2 shadow-sm cursor-pointer bg-white text-indigo-900 border-indigo-200 hover:bg-indigo-50"
+      >
+        <span aria-hidden="true">🎮</span>
+        <span>20-Question Quiz</span>
+      </button>
     </div>
 
-    <script>
-        /* ==========================================================================
-           STATE & CONFIGURATION
-           ========================================================================== */
-        const QUIZ_TOTAL_QUESTIONS = 20;
+    <!-- LEARN MODE SECTION -->
+    <section id="learnSection" class="space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-indigo-100 shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-xl font-bold text-indigo-900">Pick a Number Table (1 to 20):</h2>
+          <span class="text-sm font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+            Tap any row to hear &amp; see groups!
+          </span>
+        </div>
 
-        const state = {
-            mode: 'learn',              // 'learn' | 'practice'
-            selectedTable: 2,           // 1 to 20
-            multiplierMax: 10,          // 10 or 12
-            quizMaxTable: 20,           // 20 (Random 1-20 default) or 10 (Random 1-10)
-            activeRowMultiplier: 3,     // Highlighted row in Learn mode for visual helper
-            soundEnabled: true,
-            isReadingAll: false,
-            readAllTimeout: null,
-            timerEnabled: true,         // Shows live elapsed timer while continuously recording time taken
-            questionStartTime: 0,       // High-precision timestamp when current question appeared
-            questionElapsedSec: 0,      // Recorded elapsed seconds for current question
-            timerInterval: null,
-            questionIndex: 0,           // 0 to 19 during active 20-question round
-            quizCompleted: false,
-            questionHistory: [],        // Array of 20 recorded question results
-            stars: 0,
-            streak: 0,
-            correctCount: 0,
-            incorrectCount: 0,
-            currentQuestion: {
-                qNumber: 1,
-                a: 2,
-                b: 4,
-                answer: 8,
-                answered: false,
-                firstAttemptWrong: false,
-                chosenAnswers: []
-            }
+        <div id="tableSelectorGrid" class="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-10 gap-2"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 border-2 border-amber-200 shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="text-xs uppercase tracking-wider font-extrabold text-amber-600">Multiplication Table</span>
+              <h3 id="selectedTableHeading" class="text-2xl sm:text-3xl font-bold text-indigo-900">Table of 2</h3>
+            </div>
+            <button
+              type="button"
+              onclick="readWholeTable()"
+              class="btn-bouncy flex items-center gap-2 bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold px-4 py-2.5 rounded-2xl shadow-xs cursor-pointer"
+            >
+              <span aria-hidden="true">🗣️</span>
+              <span>Read All</span>
+            </button>
+          </div>
+
+          <div id="tableRowsList" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 border-2 border-emerald-200 shadow-md sticky top-20">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xl font-bold text-emerald-900">Visual Groups Helper</h3>
+            <span id="visualBadge" class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+              2 × 1 = 2
+            </span>
+          </div>
+
+          <p id="visualExplanation" class="text-slate-700 font-semibold mb-4 text-sm sm:text-base">
+            1 group of 2 makes 2!
+          </p>
+
+          <div id="visualGroupsBox" class="bg-emerald-50/80 border-2 border-dashed border-emerald-300 rounded-2xl p-4 min-h-[180px] flex flex-wrap gap-3 items-center justify-center"></div>
+
+          <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onclick="speakCurrentVisual()"
+              class="btn-bouncy w-full bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-2.5 px-4 rounded-2xl shadow-xs cursor-pointer"
+            >
+              🔊 Say This Fact Out Loud
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ MODE SECTION -->
+    <section id="quizSection" class="hidden space-y-6">
+      <!-- Quiz Setup & Live Stats Card -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-purple-100 shadow-md space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-indigo-900">20-Question Safari Challenge!</h2>
+            <p class="text-sm text-slate-600 font-semibold">
+              Every round has 20 random questions. Time is recorded continuously for every question—no time-up stops!
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="quizPoolSelect" class="text-sm font-bold text-slate-700">Number Pool:</label>
+            <select
+              id="quizPoolSelect"
+              onchange="startNewQuizRound()"
+              class="bg-purple-50 border-2 border-purple-200 text-purple-950 font-bold rounded-xl px-3 py-2 text-sm cursor-pointer focus:outline-none focus:border-purple-500"
+            >
+              <option value="1-20" selected>Random 1 to 20 (All Tables)</option>
+              <option value="1-10">Random 1 to 10 (Starter)</option>
+              <option value="1-5">Random 1 to 5 (Gentle)</option>
+            </select>
+
+            <button
+              type="button"
+              onclick="startNewQuizRound()"
+              class="btn-bouncy bg-purple-600 hover:bg-purple-700 text-white font-extrabold px-4 py-2 rounded-xl text-sm shadow-xs cursor-pointer"
+            >
+              🔄 New 20-Q Round
+            </button>
+          </div>
+        </div>
+
+        <!-- Scoreboard & Continuous Timer Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-2 border-t border-slate-100">
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl px-3 py-2 text-center">
+            <div class="text-xs font-bold text-indigo-600 uppercase">Question</div>
+            <div id="quizProgressText" class="text-lg font-extrabold text-indigo-950">1 / 20</div>
+          </div>
+
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl px-3 py-2 text-center">
+            <div class="text-xs font-bold text-emerald-700 uppercase">✅ Correct</div>
+            <div id="correctCount" class="text-lg font-extrabold text-emerald-900">0</div>
+          </div>
+
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl px-3 py-2 text-center">
+            <div class="text-xs font-bold text-rose-700 uppercase">❌ Incorrect</div>
+            <div id="incorrectCount" class="text-lg font-extrabold text-rose-900">0</div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl px-3 py-2 text-center">
+            <div class="text-xs font-bold text-amber-700 uppercase">🔥 Streak</div>
+            <div id="streakCount" class="text-lg font-extrabold text-amber-900">0</div>
+          </div>
+
+          <div class="col-span-2 sm:col-span-1 bg-sky-50 border border-sky-200 rounded-2xl px-3 py-2 text-center">
+            <div class="text-xs font-bold text-sky-700 uppercase">⏱️ Question Timer</div>
+            <div id="liveQuestionTimer" class="text-lg font-extrabold text-sky-950 tabular-nums">0.0s</div>
+          </div>
+        </div>
+
+        <!-- 20-Step Progress Bar -->
+        <div>
+          <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden border border-slate-200">
+            <div
+              id="roundProgressBar"
+              class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 h-full transition-all duration-300"
+              style="width: 5%;"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Question Card -->
+      <div id="activeQuestionCard" class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-purple-200 shadow-lg text-center space-y-6 animate-pop">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-slate-500">
+          <span id="questionNumberLabel" class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full">Question 1 of 20</span>
+          <span class="bg-sky-100 text-sky-800 px-3 py-1 rounded-full tabular-nums">
+            Elapsed on this question: <strong id="questionTimerBadge">0.0s</strong>
+          </span>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-sm font-extrabold uppercase tracking-wider text-purple-600">What is...</p>
+          <div id="questionPrompt" class="text-5xl sm:text-6xl font-bold text-indigo-950 font-display">
+            4 × 3 = ?
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button
+            type="button"
+            onclick="speakCurrentQuestion()"
+            class="btn-bouncy inline-flex items-center gap-2 bg-indigo-100 hover:bg-indigo-200 text-indigo-900 font-bold px-4 py-2 rounded-full text-sm cursor-pointer"
+          >
+            <span>🔊</span>
+            <span>Read Question</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="toggleHint()"
+            class="btn-bouncy inline-flex items-center gap-2 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-4 py-2 rounded-full text-sm cursor-pointer"
+          >
+            <span>💡</span>
+            <span>Show Hint</span>
+          </button>
+        </div>
+
+        <div id="hintBox" class="hidden max-w-md mx-auto bg-amber-50 border-2 border-amber-300 text-amber-950 rounded-2xl p-3.5 text-sm font-bold"></div>
+
+        <!-- Answer Choices Grid -->
+        <div id="choicesGrid" class="grid grid-cols-2 gap-3 sm:gap-4 max-w-xl mx-auto"></div>
+
+        <!-- Feedback & Next Question Button -->
+        <div id="feedbackArea" class="hidden max-w-xl mx-auto pt-2 space-y-3">
+          <div id="feedbackMessage" class="rounded-2xl p-4 font-bold text-base sm:text-lg"></div>
+          <button
+            id="nextQuestionBtn"
+            type="button"
+            onclick="goToNextQuestion()"
+            class="btn-bouncy w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-8 py-3.5 rounded-2xl text-base shadow-sm cursor-pointer"
+          >
+            Next Question →
+          </button>
+        </div>
+      </div>
+
+      <!-- End-of-Round 20-Question Summary Screen -->
+      <div id="quizSummaryCard" class="hidden bg-white rounded-3xl p-6 sm:p-8 border-2 border-emerald-200 shadow-lg space-y-6 animate-pop">
+        <div class="text-center space-y-2">
+          <div id="summaryMedal" class="text-5xl">🏆</div>
+          <h2 id="summaryTitle" class="text-2xl sm:text-3xl font-bold text-indigo-950">20-Question Safari Complete!</h2>
+          <p id="summarySubtitle" class="text-slate-600 font-semibold">
+            Here is your complete breakdown of right &amp; wrong answers and time taken on every question.
+          </p>
+        </div>
+
+        <!-- Counts Summary -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center">
+            <div class="text-xs font-extrabold uppercase text-emerald-700">Correct</div>
+            <div id="summaryCorrectCount" class="text-3xl font-bold text-emerald-900 mt-1">0</div>
+          </div>
+
+          <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 text-center">
+            <div class="text-xs font-extrabold uppercase text-rose-700">Incorrect</div>
+            <div id="summaryIncorrectCount" class="text-3xl font-bold text-rose-900 mt-1">0</div>
+          </div>
+
+          <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 text-center">
+            <div class="text-xs font-extrabold uppercase text-indigo-700">Accuracy</div>
+            <div id="summaryAccuracy" class="text-3xl font-bold text-indigo-900 mt-1">0%</div>
+          </div>
+
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 text-center">
+            <div class="text-xs font-extrabold uppercase text-amber-700">Total Time</div>
+            <div id="summaryTotalTime" class="text-3xl font-bold text-amber-900 mt-1 tabular-nums">0.0s</div>
+          </div>
+        </div>
+
+        <!-- Average Time Comparison Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 text-center">
+            <div class="text-xs font-extrabold uppercase text-sky-700">⏱️ Overall Avg Time / Question</div>
+            <div id="summaryOverallAvg" class="text-2xl font-bold text-sky-950 mt-1 tabular-nums">0.0s</div>
+          </div>
+
+          <div class="bg-emerald-50/80 border-2 border-emerald-300 rounded-2xl p-4 text-center">
+            <div class="text-xs font-extrabold uppercase text-emerald-800">✅ Avg Time (Correct Questions)</div>
+            <div id="summaryCorrectAvg" class="text-2xl font-bold text-emerald-950 mt-1 tabular-nums">—</div>
+          </div>
+
+          <div class="bg-rose-50/80 border-2 border-rose-300 rounded-2xl p-4 text-center">
+            <div class="text-xs font-extrabold uppercase text-rose-800">❌ Avg Time (Incorrect Questions)</div>
+            <div id="summaryIncorrectAvg" class="text-2xl font-bold text-rose-950 mt-1 tabular-nums">—</div>
+          </div>
+        </div>
+
+        <!-- Question-by-Question Table -->
+        <div>
+          <h3 class="text-lg font-bold text-indigo-950 mb-3">All 20 Questions — Status &amp; Time Taken</h3>
+          <div class="overflow-x-auto border-2 border-slate-100 rounded-2xl">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 font-extrabold border-b border-slate-200">
+                  <th class="py-3 px-3">#</th>
+                  <th class="py-3 px-3">Question</th>
+                  <th class="py-3 px-3">Your Answer</th>
+                  <th class="py-3 px-3">Result</th>
+                  <th class="py-3 px-3 text-right">Time Taken</th>
+                </tr>
+              </thead>
+              <tbody id="summaryTableBody" class="divide-y divide-slate-100 font-semibold"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button
+            type="button"
+            onclick="startNewQuizRound()"
+            class="btn-bouncy bg-purple-600 hover:bg-purple-700 text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-sm cursor-pointer"
+          >
+            🔄 Play Another 20 Questions
+          </button>
+          <button
+            type="button"
+            onclick="switchMode('learn')"
+            class="btn-bouncy bg-indigo-100 hover:bg-indigo-200 text-indigo-950 font-extrabold px-6 py-3.5 rounded-2xl cursor-pointer"
+          >
+            📘 Practice Tables (1–20)
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TOTAL_QUESTIONS = 20;
+    const EMOJIS = ['🦁', '🐼', '🦊', '🐸', '🐢', '🦋', '🍓', '🌟', '🎈', '🐝', '🐬', '🦖'];
+
+    let state = {
+      stars: 0,
+      voiceEnabled: true,
+      selectedTable: 2,
+      selectedMultiplier: 1,
+      quizQuestions: [],
+      quizResults: [],
+      currentQuestionIndex: 0,
+      questionStartTime: null,
+      questionElapsedSeconds: 0,
+      questionAnswered: false,
+      timerIntervalId: null,
+      streak: 0
+    };
+
+    function speakText(text) {
+      if (!state.voiceEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 0.92;
+        utterance.pitch = 1.08;
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {
+        // Ignore speech synthesis errors on restricted devices
+      }
+    }
+
+    function toggleVoice() {
+      state.voiceEnabled = !state.voiceEnabled;
+      document.getElementById('voiceIcon').textContent = state.voiceEnabled ? '🔊' : '🔇';
+      document.getElementById('voiceLabel').textContent = state.voiceEnabled ? 'Voice On' : 'Voice Off';
+      if (state.voiceEnabled) {
+        speakText('Voice turned on!');
+      } else if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function addStars(amount) {
+      state.stars += amount;
+      document.getElementById('starCount').textContent = state.stars;
+    }
+
+    function launchConfetti() {
+      const colors = ['#f59e0b', '#10b981', '#6366f1', '#ec4899', '#06b6d4'];
+      for (let i = 0; i < 24; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDelay = (Math.random() * 0.45) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 2700);
+      }
+    }
+
+    function switchMode(mode) {
+      const learnBtn = document.getElementById('learnTabBtn');
+      const quizBtn = document.getElementById('quizTabBtn');
+      const learnSection = document.getElementById('learnSection');
+      const quizSection = document.getElementById('quizSection');
+
+      if (mode === 'learn') {
+        stopQuestionTimerInterval();
+        learnSection.classList.remove('hidden');
+        quizSection.classList.add('hidden');
+
+        learnBtn.className = 'btn-bouncy flex items-center gap-2 px-6 py-3 rounded-2xl font-display text-lg font-semibold border-2 shadow-sm cursor-pointer bg-indigo-600 text-white border-indigo-700';
+        quizBtn.className = 'btn-bouncy flex items-center gap-2 px-6 py-3 rounded-2xl font-display text-lg font-semibold border-2 shadow-sm cursor-pointer bg-white text-indigo-900 border-indigo-200 hover:bg-indigo-50';
+      } else {
+        learnSection.classList.add('hidden');
+        quizSection.classList.remove('hidden');
+
+        quizBtn.className = 'btn-bouncy flex items-center gap-2 px-6 py-3 rounded-2xl font-display text-lg font-semibold border-2 shadow-sm cursor-pointer bg-purple-600 text-white border-purple-700';
+        learnBtn.className = 'btn-bouncy flex items-center gap-2 px-6 py-3 rounded-2xl font-display text-lg font-semibold border-2 shadow-sm cursor-pointer bg-white text-indigo-900 border-indigo-200 hover:bg-indigo-50';
+
+        if (state.quizQuestions.length === 0) {
+          startNewQuizRound();
+        } else if (state.currentQuestionIndex < TOTAL_QUESTIONS && !state.questionAnswered) {
+          startQuestionTimerInterval();
+        }
+      }
+    }
+
+    // ================= LEARN MODE =================
+    function renderTableSelector() {
+      const grid = document.getElementById('tableSelectorGrid');
+      grid.innerHTML = '';
+      for (let n = 1; n <= 20; n++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = n;
+        const isSelected = state.selectedTable === n;
+        btn.className = isSelected
+          ? 'btn-bouncy py-2.5 rounded-xl font-display font-bold text-lg bg-amber-400 text-amber-950 border-2 border-amber-500 shadow-xs cursor-pointer'
+          : 'btn-bouncy py-2.5 rounded-xl font-display font-bold text-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border-2 border-indigo-200 cursor-pointer';
+        btn.onclick = () => selectTable(n);
+        grid.appendChild(btn);
+      }
+    }
+
+    function selectTable(num) {
+      state.selectedTable = num;
+      state.selectedMultiplier = 1;
+      renderTableSelector();
+      renderTableRows();
+      renderVisualGroups();
+      speakText(`Table of ${num}`);
+    }
+
+    function renderTableRows() {
+      const t = state.selectedTable;
+      document.getElementById('selectedTableHeading').textContent = `Table of ${t}`;
+      const list = document.getElementById('tableRowsList');
+      list.innerHTML = '';
+
+      for (let m = 1; m <= 12; m++) {
+        const answer = t * m;
+        const isActive = state.selectedMultiplier === m;
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = isActive
+          ? 'w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-amber-100 border-2 border-amber-400 text-left font-bold text-indigo-950 shadow-xs cursor-pointer'
+          : 'w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 border-2 border-slate-200 text-left font-bold text-slate-800 cursor-pointer';
+
+        row.innerHTML = `
+          <span class="text-lg sm:text-xl font-display">${t} × ${m} = <span class="text-indigo-700">${answer}</span></span>
+          <span class="text-xs font-extrabold bg-white px-2.5 py-1 rounded-full border border-slate-200 text-slate-600">
+            ${m} ${m === 1 ? 'group' : 'groups'} of ${t}
+          </span>
+        `;
+
+        row.onclick = () => {
+          state.selectedMultiplier = m;
+          renderTableRows();
+          renderVisualGroups();
+          speakText(`${t} times ${m} equals ${answer}`);
         };
+        list.appendChild(row);
+      }
+    }
 
-        // Cheerful color palettes for the 1–20 buttons
-        const buttonColors = [
-            'bg-rose-400 border-rose-500 text-white',
-            'bg-orange-400 border-orange-500 text-white',
-            'bg-amber-400 border-amber-500 text-amber-950',
-            'bg-lime-400 border-lime-500 text-lime-950',
-            'bg-emerald-400 border-emerald-500 text-white',
-            'bg-teal-400 border-teal-500 text-white',
-            'bg-cyan-400 border-cyan-500 text-cyan-950',
-            'bg-sky-400 border-sky-500 text-white',
-            'bg-indigo-400 border-indigo-500 text-white',
-            'bg-purple-400 border-purple-500 text-white'
-        ];
+    function renderVisualGroups() {
+      const groupsCount = state.selectedMultiplier;
+      const itemsPerGroup = state.selectedTable;
+      const total = groupsCount * itemsPerGroup;
+      const emoji = EMOJIS[(itemsPerGroup + groupsCount) % EMOJIS.length];
 
-        // Kid-friendly emojis for the visual group array helper
-        const visualEmojis = ['🍎', '⭐', '🍓', '🐶', '🚀', '🍪', '🎈', '🐢', '🍉', '🦋'];
+      document.getElementById('visualBadge').textContent = `${itemsPerGroup} × ${groupsCount} = ${total}`;
+      document.getElementById('visualExplanation').textContent =
+        `${groupsCount} ${groupsCount === 1 ? 'group' : 'groups'} of ${itemsPerGroup} ${emoji} makes ${total}!`;
 
-        // Encouraging feedback phrases
-        const praisePhrases = [
-            { emoji: '🦁', text: 'Roar-some job! You nailed it!' },
-            { emoji: '🌟', text: 'Superstar! That is completely right!' },
-            { emoji: '🦄', text: 'Magical math skills! Keep going!' },
-            { emoji: '🚀', text: 'Blast off! You are a math whiz!' },
-            { emoji: '🎉', text: 'Yay! Amazing answer!' },
-            { emoji: '🐼', text: 'High five! You got it!' }
-        ];
+      const box = document.getElementById('visualGroupsBox');
+      box.innerHTML = '';
 
-        const tryAgainPhrases = [
-            { emoji: '🦊', text: 'Almost! Give another button a tap!' },
-            { emoji: '🦉', text: 'Good try! Use the Hint button if you want!' },
-            { emoji: '🐶', text: 'Not quite! Let’s try another one!' },
-            { emoji: '🐸', text: 'Hop to another answer—you’ve got this!' }
-        ];
+      const displayGroups = Math.min(groupsCount, 12);
+      const displayItemsPerGroup = Math.min(itemsPerGroup, 20);
 
-        /* ==========================================================================
-           CONTINUOUS QUESTION TIMER (Never stops or expires a question)
-           ========================================================================== */
-        function toggleTimerEnabled() {
-            state.timerEnabled = !state.timerEnabled;
+      for (let g = 0; g < displayGroups; g++) {
+        const groupEl = document.createElement('div');
+        groupEl.className = 'bg-white border-2 border-emerald-200 rounded-xl p-2 flex flex-wrap gap-1 max-w-[115px] justify-center shadow-2xs';
+        for (let i = 0; i < displayItemsPerGroup; i++) {
+          const span = document.createElement('span');
+          span.textContent = emoji;
+          span.className = 'text-base leading-none';
+          groupEl.appendChild(span);
+        }
+        box.appendChild(groupEl);
+      }
 
-            const btn = document.getElementById('timer-toggle-btn');
-            const icon = document.getElementById('timer-toggle-icon');
-            const label = document.getElementById('timer-toggle-label');
-            const panel = document.getElementById('quiz-timer-panel');
+      if (groupsCount > 12 || itemsPerGroup > 20) {
+        const note = document.createElement('div');
+        note.className = 'w-full text-center text-xs font-bold text-emerald-800 mt-1';
+        note.textContent = `Showing preview of ${displayGroups} groups × ${displayItemsPerGroup} items (Total = ${total})`;
+        box.appendChild(note);
+      }
+    }
 
-            btn.setAttribute('aria-pressed', state.timerEnabled ? 'true' : 'false');
+    function readWholeTable() {
+      const t = state.selectedTable;
+      const lines = [];
+      for (let m = 1; m <= 12; m++) {
+        lines.push(`${t} times ${m} is ${t * m}.`);
+      }
+      speakText(`Here is the table of ${t}. ` + lines.join(' '));
+    }
 
-            if (state.timerEnabled) {
-                icon.textContent = '⏱️';
-                label.textContent = 'Elapsed Timer: On';
-                btn.className = 'bubbly-btn ml-0 sm:ml-1 px-3.5 py-1.5 rounded-2xl text-sm sm:text-base font-bold border-2 bg-cyan-100 hover:bg-cyan-200 border-cyan-300 text-cyan-900 flex items-center gap-1.5 shadow-xs cursor-pointer';
-                if (state.mode === 'practice' && !state.quizCompleted) {
-                    panel.classList.remove('hidden');
-                    updateTimerUI();
-                }
-            } else {
-                icon.textContent = '🙈';
-                label.textContent = 'Elapsed Timer: Hidden';
-                btn.className = 'bubbly-btn ml-0 sm:ml-1 px-3.5 py-1.5 rounded-2xl text-sm sm:text-base font-bold border-2 bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-600 flex items-center gap-1.5 shadow-xs cursor-pointer';
-                panel.classList.add('hidden');
-            }
+    function speakCurrentVisual() {
+      const t = state.selectedTable;
+      const m = state.selectedMultiplier;
+      speakText(`${m} groups of ${t} make ${t * m}.`);
+    }
+
+    // ================= 20-QUESTION QUIZ MODE =================
+    function getPoolRange() {
+      const poolVal = document.getElementById('quizPoolSelect').value;
+      if (poolVal === '1-5') return 5;
+      if (poolVal === '1-10') return 10;
+      return 20;
+    }
+
+    function generateTwentyQuestions(maxFactor) {
+      const questions = [];
+      for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+        const a = Math.floor(Math.random() * maxFactor) + 1;
+        const b = Math.floor(Math.random() * maxFactor) + 1;
+        const correctAnswer = a * b;
+        const options = new Set([correctAnswer]);
+
+        while (options.size < 4) {
+          const offsetChoices = [
+            correctAnswer + a,
+            correctAnswer - a,
+            correctAnswer + b,
+            correctAnswer - b,
+            correctAnswer + Math.floor(Math.random() * 10) + 1,
+            Math.max(1, correctAnswer - (Math.floor(Math.random() * 8) + 1))
+          ];
+          const candidate = offsetChoices[Math.floor(Math.random() * offsetChoices.length)];
+          if (candidate > 0 && candidate !== correctAnswer) {
+            options.add(candidate);
+          }
         }
 
-        function startQuestionTimer() {
-            stopQuestionTimer();
-            state.questionStartTime = performance.now();
-            state.questionElapsedSec = 0;
-            updateLiveElapsedUI(0);
-
-            const panel = document.getElementById('quiz-timer-panel');
-            if (!state.timerEnabled) {
-                panel.classList.add('hidden');
-            } else {
-                panel.classList.remove('hidden');
-                updateTimerUI();
-            }
-
-            // Continuously update elapsed time without ever stopping or expiring the question
-            state.timerInterval = setInterval(() => {
-                if (state.mode !== 'practice' || state.quizCompleted) {
-                    return;
-                }
-
-                if (!state.currentQuestion.answered) {
-                    state.questionElapsedSec = (performance.now() - state.questionStartTime) / 1000;
-                    updateLiveElapsedUI(state.questionElapsedSec);
-                    if (state.timerEnabled) {
-                        updateTimerUI();
-                    }
-                }
-            }, 100);
-        }
-
-        function stopQuestionTimer() {
-            if (state.timerInterval) {
-                clearInterval(state.timerInterval);
-                state.timerInterval = null;
-            }
-        }
-
-        function captureElapsedTime() {
-            if (state.questionStartTime > 0) {
-                state.questionElapsedSec = Math.max(0.1, (performance.now() - state.questionStartTime) / 1000);
-            }
-            updateLiveElapsedUI(state.questionElapsedSec);
-            if (state.timerEnabled) {
-                updateTimerUI();
-            }
-            return state.questionElapsedSec;
-        }
-
-        function updateLiveElapsedUI(secondsVal) {
-            const el = document.getElementById('q-live-elapsed');
-            if (el) {
-                el.textContent = `Elapsed Time: ${secondsVal.toFixed(1)}s`;
-            }
-        }
-
-        function updateTimerUI() {
-            const panel = document.getElementById('quiz-timer-panel');
-            const display = document.getElementById('timer-display');
-            const statusText = document.getElementById('timer-status-text');
-
-            if (!panel || !display || !statusText) return;
-
-            display.textContent = `${state.questionElapsedSec.toFixed(1)}s`;
-
-            if (state.currentQuestion.answered) {
-                panel.className = 'mb-5 bg-emerald-50/90 border-2 border-emerald-200 rounded-2xl p-3 transition-colors';
-                statusText.textContent = 'Recorded time taken';
-                display.className = 'text-sm sm:text-base font-extrabold px-3 py-0.5 rounded-xl bg-white border-2 border-emerald-300 text-emerald-700';
-            } else {
-                panel.className = 'mb-5 bg-sky-50/90 border-2 border-sky-200 rounded-2xl p-3 transition-colors';
-                statusText.textContent = 'Recording time taken (never stops)';
-                display.className = 'text-sm sm:text-base font-extrabold px-3 py-0.5 rounded-xl bg-white border-2 border-sky-300 text-sky-700';
-            }
-        }
-
-        function speakText(text, onEndCallback = null) {
-            if (!state.soundEnabled) {
-                if (onEndCallback) onEndCallback();
-                return;
-            }
-            if (!('speechSynthesis' in window)) {
-                showToast('Voice reading is not supported in this browser.');
-                if (onEndCallback) onEndCallback();
-                return;
-            }
-
-            try {
-                window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.rate = 0.92;  // Slightly slower and clearer for young kids
-                utterance.pitch = 1.12; // Warm, friendly pitch
-                if (onEndCallback) {
-                    utterance.onend = onEndCallback;
-                    utterance.onerror = onEndCallback;
-                }
-                window.speechSynthesis.speak(utterance);
-            } catch (e) {
-                if (onEndCallback) onEndCallback();
-            }
-        }
-
-        function showToast(msg) {
-            const box = document.getElementById('toast-box');
-            const text = document.getElementById('toast-text');
-            text.textContent = msg;
-            box.classList.remove('opacity-0');
-            setTimeout(() => {
-                box.classList.add('opacity-0');
-            }, 2500);
-        }
-
-        /* ==========================================================================
-           NAVIGATION & TABS
-           ========================================================================== */
-        function switchMode(newMode) {
-            stopReadingAll();
-            stopQuestionTimer();
-            state.mode = newMode;
-
-            const learnSection = document.getElementById('learn-section');
-            const practiceSection = document.getElementById('practice-section');
-            const tabLearn = document.getElementById('tab-learn');
-            const tabPractice = document.getElementById('tab-practice');
-
-            if (newMode === 'learn') {
-                learnSection.classList.remove('hidden');
-                practiceSection.classList.add('hidden');
-
-                tabLearn.className = 'bubbly-btn py-3.5 sm:py-4 px-4 rounded-3xl font-bold text-lg sm:text-2xl flex items-center justify-center gap-2.5 shadow-md border-4 border-sky-400 bg-sky-500 text-white cursor-pointer';
-                tabLearn.setAttribute('aria-selected', 'true');
-
-                tabPractice.className = 'bubbly-btn py-3.5 sm:py-4 px-4 rounded-3xl font-bold text-lg sm:text-2xl flex items-center justify-center gap-2.5 shadow-md border-4 border-purple-200 bg-white text-purple-700 hover:bg-purple-50 cursor-pointer';
-                tabPractice.setAttribute('aria-selected', 'false');
-            } else {
-                learnSection.classList.add('hidden');
-                practiceSection.classList.remove('hidden');
-
-                tabPractice.className = 'bubbly-btn py-3.5 sm:py-4 px-4 rounded-3xl font-bold text-lg sm:text-2xl flex items-center justify-center gap-2.5 shadow-md border-4 border-purple-500 bg-purple-600 text-white cursor-pointer';
-                tabPractice.setAttribute('aria-selected', 'true');
-
-                tabLearn.className = 'bubbly-btn py-3.5 sm:py-4 px-4 rounded-3xl font-bold text-lg sm:text-2xl flex items-center justify-center gap-2.5 shadow-md border-4 border-sky-200 bg-white text-sky-700 hover:bg-sky-50 cursor-pointer';
-                tabLearn.setAttribute('aria-selected', 'false');
-
-                startNewTwentyQuestionQuiz();
-            }
-        }
-
-        /* ==========================================================================
-           LEARN MODE LOGIC
-           ========================================================================== */
-        function renderNumberGrid() {
-            const grid = document.getElementById('number-grid');
-            grid.innerHTML = '';
-
-            for (let num = 1; num <= 20; num++) {
-                const isSelected = num === state.selectedTable;
-                const colorClass = buttonColors[(num - 1) % buttonColors.length];
-
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.textContent = num;
-                btn.onclick = () => selectTable(num);
-
-                btn.className = `bubbly-btn py-2.5 sm:py-3 rounded-2xl font-extrabold text-lg sm:text-xl border-b-4 shadow-sm cursor-pointer ${colorClass} ${
-                    isSelected ? 'ring-4 ring-slate-800 scale-105' : 'opacity-90 hover:opacity-100'
-                }`;
-                grid.appendChild(btn);
-            }
-        }
-
-        function selectTable(num) {
-            stopReadingAll();
-            state.selectedTable = num;
-            if (state.activeRowMultiplier > state.multiplierMax) {
-                state.activeRowMultiplier = 1;
-            }
-            renderNumberGrid();
-            renderTableRows();
-            updateVisualHelper(state.selectedTable, state.activeRowMultiplier);
-            speakText(`Table of ${num}`);
-        }
-
-        function setMultiplierMax(maxVal) {
-            stopReadingAll();
-            state.multiplierMax = maxVal;
-
-            const btn10 = document.getElementById('range-10-btn');
-            const btn12 = document.getElementById('range-12-btn');
-
-            if (maxVal === 10) {
-                btn10.className = 'px-3 py-1 rounded-xl text-xs sm:text-sm font-bold bg-sky-500 text-white shadow-sm transition cursor-pointer';
-                btn12.className = 'px-3 py-1 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
-            } else {
-                btn12.className = 'px-3 py-1 rounded-xl text-xs sm:text-sm font-bold bg-sky-500 text-white shadow-sm transition cursor-pointer';
-                btn10.className = 'px-3 py-1 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
-            }
-
-            if (state.activeRowMultiplier > maxVal) {
-                state.activeRowMultiplier = maxVal;
-            }
-            renderTableRows();
-            updateVisualHelper(state.selectedTable, state.activeRowMultiplier);
-        }
-
-        function renderTableRows() {
-            const container = document.getElementById('table-rows-container');
-            const heading = document.getElementById('table-heading');
-            const badge = document.getElementById('selected-table-badge');
-
-            const t = state.selectedTable;
-            heading.textContent = `Table of ${t}`;
-            badge.textContent = t;
-            container.innerHTML = '';
-
-            for (let i = 1; i <= state.multiplierMax; i++) {
-                const product = t * i;
-                const isActive = i === state.activeRowMultiplier;
-
-                const row = document.createElement('div');
-                row.id = `table-row-${i}`;
-                row.onclick = () => {
-                    stopReadingAll();
-                    highlightRowAndSpeak(t, i, product);
-                };
-
-                row.className = `bubbly-btn flex items-center justify-between px-4 py-2.5 sm:py-3 rounded-2xl border-2 cursor-pointer transition-colors ${
-                    isActive
-                        ? 'bg-amber-100 border-amber-400 shadow-md'
-                        : 'bg-slate-50/90 hover:bg-sky-50 border-slate-200'
-                }`;
-
-                row.innerHTML = `
-                    <div class="flex items-center gap-2 sm:gap-3 text-xl sm:text-2xl font-extrabold">
-                        <span class="text-sky-600 w-8 text-right">${t}</span>
-                        <span class="text-pink-500">×</span>
-                        <span class="text-purple-600 w-7 text-center">${i}</span>
-                        <span class="text-slate-400">=</span>
-                        <span class="text-emerald-600 bg-white px-3 py-0.5 rounded-xl border-2 border-emerald-200 shadow-xs min-w-[54px] text-center">${product}</span>
-                    </div>
-                    <button type="button" aria-label="Read aloud ${t} times ${i} equals ${product}"
-                        class="w-10 h-10 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center text-lg shadow-xs">
-                        🔊
-                    </button>
-                `;
-
-                container.appendChild(row);
-            }
-        }
-
-        function highlightRowAndSpeak(t, i, product, onComplete = null) {
-            state.activeRowMultiplier = i;
-            renderTableRows();
-            updateVisualHelper(t, i);
-            speakText(`${t} times ${i} equals ${product}`, onComplete);
-        }
-
-        function toggleReadWholeTable() {
-            if (state.isReadingAll) {
-                stopReadingAll();
-                return;
-            }
-            if (!state.soundEnabled) {
-                toggleSound();
-            }
-
-            state.isReadingAll = true;
-            updateReadAllButtonUI(true);
-
-            let currentIdx = 1;
-            const maxIdx = state.multiplierMax;
-            const tableNum = state.selectedTable;
-
-            function readNext() {
-                if (!state.isReadingAll || currentIdx > maxIdx) {
-                    stopReadingAll();
-                    return;
-                }
-                const product = tableNum * currentIdx;
-                highlightRowAndSpeak(tableNum, currentIdx, product, () => {
-                    if (!state.isReadingAll) return;
-                    currentIdx++;
-                    state.readAllTimeout = setTimeout(readNext, 350);
-                });
-            }
-
-            readNext();
-        }
-
-        function stopReadingAll() {
-            state.isReadingAll = false;
-            if (state.readAllTimeout) {
-                clearTimeout(state.readAllTimeout);
-                state.readAllTimeout = null;
-            }
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-            }
-            updateReadAllButtonUI(false);
-        }
-
-        function updateReadAllButtonUI(reading) {
-            const btn = document.getElementById('read-all-btn');
-            const icon = document.getElementById('read-all-icon');
-            const text = document.getElementById('read-all-text');
-            if (!btn) return;
-
-            if (reading) {
-                icon.textContent = '⏹️';
-                text.textContent = 'Stop';
-                btn.classList.remove('bg-amber-400', 'hover:bg-amber-500', 'border-amber-500');
-                btn.classList.add('bg-rose-400', 'hover:bg-rose-500', 'border-rose-500', 'text-white');
-            } else {
-                icon.textContent = '🗣️';
-                text.textContent = 'Read All';
-                btn.classList.add('bg-amber-400', 'hover:bg-amber-500', 'border-amber-500', 'text-amber-950');
-                btn.classList.remove('bg-rose-400', 'hover:bg-rose-500', 'border-rose-500', 'text-white');
-            }
-        }
-
-        /* ==========================================================================
-           VISUAL DOT / GROUP ARRAY HELPER (Shared by Learn Mode & Quiz Hint)
-           ========================================================================== */
-        function renderVisualGroups(containerEl, groups, itemsPerGroup, emoji) {
-            containerEl.innerHTML = '';
-
-            // For very large numbers (e.g. 20 x 12 = 240), render compact colorful dots so it stays super crisp and readable
-            const totalItems = groups * itemsPerGroup;
-            const useCompactDots = totalItems > 100;
-
-            for (let g = 0; g < groups; g++) {
-                const groupRow = document.createElement('div');
-                groupRow.className = 'flex items-center gap-2 bg-white/90 px-2.5 py-1.5 rounded-xl border border-indigo-100 shadow-2xs';
-
-                const label = document.createElement('span');
-                label.className = 'text-xs font-extrabold text-indigo-400 w-6 shrink-0';
-                label.textContent = `#${g + 1}`;
-                groupRow.appendChild(label);
-
-                const itemsWrap = document.createElement('div');
-                itemsWrap.className = 'flex flex-wrap gap-1 items-center';
-
-                for (let item = 0; item < itemsPerGroup; item++) {
-                    if (useCompactDots) {
-                        const dot = document.createElement('span');
-                        dot.className = 'w-3 h-3 rounded-full bg-gradient-to-tr from-pink-500 to-amber-400 inline-block';
-                        itemsWrap.appendChild(dot);
-                    } else {
-                        const span = document.createElement('span');
-                        span.className = totalItems > 50 ? 'text-sm leading-none' : 'text-lg sm:text-xl leading-none';
-                        span.textContent = emoji;
-                        itemsWrap.appendChild(span);
-                    }
-                }
-
-                groupRow.appendChild(itemsWrap);
-                containerEl.appendChild(groupRow);
-            }
-        }
-
-        function updateVisualHelper(a, b) {
-            const box = document.getElementById('visual-array-box');
-            const caption = document.getElementById('visual-caption');
-            const emojiBadge = document.getElementById('visual-emoji-badge');
-
-            const emoji = visualEmojis[(a - 1) % visualEmojis.length];
-            const product = a * b;
-
-            emojiBadge.textContent = emoji;
-            caption.textContent = `${a} ${a === 1 ? 'group' : 'groups'} of ${b} = ${product}`;
-
-            renderVisualGroups(box, a, b, emoji);
-        }
-
-        /* ==========================================================================
-           FRIENDLY OPTIONAL QUIZ TIMER
-           ========================================================================== */
-        function toggleTimerEnabled() {
-            state.timerEnabled = !state.timerEnabled;
-
-            const btn = document.getElementById('timer-toggle-btn');
-            const icon = document.getElementById('timer-toggle-icon');
-            const label = document.getElementById('timer-toggle-label');
-            const panel = document.getElementById('quiz-timer-panel');
-
-            btn.setAttribute('aria-pressed', state.timerEnabled ? 'true' : 'false');
-
-            if (state.timerEnabled) {
-                icon.textContent = '⏱️';
-                label.textContent = 'Timer: On';
-                btn.className = 'bubbly-btn ml-0 sm:ml-1 px-3.5 py-1.5 rounded-2xl text-sm sm:text-base font-bold border-2 bg-cyan-100 hover:bg-cyan-200 border-cyan-300 text-cyan-900 flex items-center gap-1.5 shadow-xs cursor-pointer';
-                panel.classList.remove('hidden');
-                if (state.mode === 'practice' && !state.currentQuestion.answered) {
-                    startQuestionTimer();
-                }
-            } else {
-                stopQuestionTimer();
-                icon.textContent = '🕊️';
-                label.textContent = 'Timer: Off';
-                btn.className = 'bubbly-btn ml-0 sm:ml-1 px-3.5 py-1.5 rounded-2xl text-sm sm:text-base font-bold border-2 bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-600 flex items-center gap-1.5 shadow-xs cursor-pointer';
-                panel.classList.add('hidden');
-            }
-        }
-
-        function startQuestionTimer() {
-            stopQuestionTimer();
-            state.questionStartTime = performance.now();
-            state.questionElapsedSec = 0;
-            updateLiveElapsedUI(0);
-
-            const panel = document.getElementById('quiz-timer-panel');
-            if (!state.timerEnabled) {
-                panel.classList.add('hidden');
-            } else {
-                panel.classList.remove('hidden');
-                state.timeLeft = state.timerDuration;
-                state.timedOut = false;
-                updateTimerUI();
-            }
-
-            state.timerInterval = setInterval(() => {
-                if (state.mode !== 'practice' || state.quizCompleted) {
-                    stopQuestionTimer();
-                    return;
-                }
-
-                // Track exact elapsed time in seconds for this question until answered
-                if (!state.currentQuestion.answered) {
-                    state.questionElapsedSec = (performance.now() - state.questionStartTime) / 1000;
-                    updateLiveElapsedUI(state.questionElapsedSec);
-                }
-
-                if (!state.timerEnabled || state.currentQuestion.answered) {
-                    return;
-                }
-
-                state.timeLeft -= 1;
-                if (state.timeLeft < 0) state.timeLeft = 0;
-                updateTimerUI();
-
-                if (state.timeLeft > 0 && state.timeLeft <= 5) {
-                    // Keep final 5 seconds visual without audio beeps
-                }
-
-                if (state.timeLeft === 0) {
-                    handleTimeUp();
-                }
-            }, 100);
-        }
-
-        function stopQuestionTimer() {
-            if (state.timerInterval) {
-                clearInterval(state.timerInterval);
-                state.timerInterval = null;
-            }
-        }
-
-        function captureElapsedTime() {
-            if (state.questionStartTime > 0) {
-                state.questionElapsedSec = Math.max(0.1, (performance.now() - state.questionStartTime) / 1000);
-            }
-            updateLiveElapsedUI(state.questionElapsedSec);
-            return state.questionElapsedSec;
-        }
-
-        function updateLiveElapsedUI(secondsVal) {
-            const el = document.getElementById('q-live-elapsed');
-            if (el) {
-                el.textContent = `Time on Q: ${secondsVal.toFixed(1)}s`;
-            }
-        }
-
-        function updateTimerUI() {
-            const panel = document.getElementById('quiz-timer-panel');
-            const display = document.getElementById('timer-display');
-            const bar = document.getElementById('timer-progress-bar');
-            const statusText = document.getElementById('timer-status-text');
-
-            if (!panel || !display || !bar || !statusText) return;
-
-            const pct = Math.max(0, Math.min(100, (state.timeLeft / state.timerDuration) * 100));
-            bar.style.width = `${pct}%`;
-            display.textContent = `${state.timeLeft}s`;
-
-            // Reset urgent pulse class before evaluating state
-            display.classList.remove('animate-pulse-urgent');
-
-            if (state.currentQuestion.answered) {
-                panel.className = 'mb-5 bg-emerald-50/90 border-2 border-emerald-200 rounded-2xl p-3 transition-colors';
-                statusText.textContent = 'Awesome speed!';
-                display.className = 'text-sm sm:text-base font-extrabold px-2.5 py-0.5 rounded-xl bg-white border-2 border-emerald-300 text-emerald-700';
-                bar.className = 'h-full rounded-full bg-emerald-400 transition-all duration-300';
-            } else if (state.timeLeft === 0) {
-                panel.className = 'mb-5 bg-amber-50/95 border-2 border-amber-300 rounded-2xl p-3 transition-colors';
-                statusText.textContent = "Time's up—no worries, keep going!";
-                display.className = 'text-sm sm:text-base font-extrabold px-2.5 py-0.5 rounded-xl bg-white border-2 border-amber-400 text-amber-800';
-                bar.className = 'h-full rounded-full bg-amber-400 transition-all duration-300';
-            } else if (state.timeLeft <= 5) {
-                panel.className = 'mb-5 bg-amber-50/95 border-2 border-amber-300 rounded-2xl p-3 transition-colors';
-                statusText.textContent = 'Almost time—pick your answer!';
-                display.className = 'text-sm sm:text-base font-extrabold px-2.5 py-0.5 rounded-xl bg-amber-400 border-2 border-amber-500 text-amber-950 animate-pulse-urgent';
-                bar.className = 'h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-500 transition-all duration-300';
-            } else {
-                panel.className = 'mb-5 bg-sky-50/90 border-2 border-sky-200 rounded-2xl p-3 transition-colors';
-                statusText.textContent = 'Friendly Clock';
-                display.className = 'text-sm sm:text-base font-extrabold px-2.5 py-0.5 rounded-xl bg-white border-2 border-sky-300 text-sky-700';
-                bar.className = 'h-full rounded-full bg-gradient-to-r from-emerald-400 via-sky-400 to-indigo-500 transition-all duration-300';
-            }
-        }
-
-        function handleTimeUp() {
-            if (state.currentQuestion.answered || state.timedOut) return;
-            state.timedOut = true;
-            updateTimerUI();
-            // Gentle encouragement without locking buttons or penalizing stars/streak
-            setFeedback('🐢', "Time's up! Take your time—tap the right answer or use Hint!", 'amber');
-        }
-
-        /* ==========================================================================
-           PRACTICE / 20-QUESTION QUIZ & SUMMARY LOGIC
-           ========================================================================== */
-        function setQuizMaxRange(maxTable) {
-            state.quizMaxTable = maxTable;
-
-            const btn20 = document.getElementById('quiz-range-20-btn');
-            const btn10 = document.getElementById('quiz-range-10-btn');
-
-            if (maxTable === 20) {
-                btn20.className = 'bubbly-btn px-3.5 py-1.5 rounded-xl text-sm sm:text-base font-bold bg-purple-600 text-white shadow-sm cursor-pointer';
-                btn10.className = 'bubbly-btn px-3.5 py-1.5 rounded-xl text-sm sm:text-base font-bold text-purple-800 hover:bg-purple-200/70 cursor-pointer';
-            } else {
-                btn10.className = 'bubbly-btn px-3.5 py-1.5 rounded-xl text-sm sm:text-base font-bold bg-purple-600 text-white shadow-sm cursor-pointer';
-                btn20.className = 'bubbly-btn px-3.5 py-1.5 rounded-xl text-sm sm:text-base font-bold text-purple-800 hover:bg-purple-200/70 cursor-pointer';
-            }
-
-            startNewTwentyQuestionQuiz();
-        }
-
-        function startNewTwentyQuestionQuiz() {
-            stopQuestionTimer();
-            state.questionIndex = 0;
-            state.quizCompleted = false;
-            state.questionHistory = [];
-            state.streak = 0;
-            state.correctCount = 0;
-            state.incorrectCount = 0;
-            updateScoreUI();
-
-            document.getElementById('quiz-summary-card').classList.add('hidden');
-            document.getElementById('quiz-question-card').classList.remove('hidden');
-
-            renderProgressDots();
-            loadQuestionAtIndex(0);
-        }
-
-        function renderProgressDots() {
-            const dotsContainer = document.getElementById('question-progress-dots');
-            dotsContainer.innerHTML = '';
-
-            for (let i = 0; i < QUIZ_TOTAL_QUESTIONS; i++) {
-                const dot = document.createElement('div');
-                dot.id = `q-dot-${i}`;
-                dot.textContent = i + 1;
-                dot.title = `Question ${i + 1}`;
-                dot.className = 'h-7 rounded-xl flex items-center justify-center text-xs font-extrabold border-2 bg-slate-100 border-slate-200 text-slate-500 transition-all';
-                dotsContainer.appendChild(dot);
-            }
-            refreshProgressDotsUI();
-        }
-
-        function refreshProgressDotsUI() {
-            for (let i = 0; i < QUIZ_TOTAL_QUESTIONS; i++) {
-                const dot = document.getElementById(`q-dot-${i}`);
-                if (!dot) continue;
-
-                const record = state.questionHistory[i];
-                const isCurrent = !state.quizCompleted && i === state.questionIndex;
-
-                let cls = 'h-7 rounded-xl flex items-center justify-center text-xs font-extrabold border-2 transition-all ';
-                if (record) {
-                    if (record.status === 'correct') {
-                        cls += 'bg-emerald-400 border-emerald-600 text-white';
-                    } else if (record.status === 'incorrect') {
-                        cls += 'bg-rose-400 border-rose-600 text-white';
-                    } else {
-                        cls += 'bg-amber-300 border-amber-500 text-amber-950';
-                    }
-                } else if (isCurrent) {
-                    cls += 'bg-indigo-600 border-indigo-800 text-white ring-2 ring-indigo-300 scale-105';
-                } else {
-                    cls += 'bg-slate-100 border-slate-200 text-slate-500';
-                }
-
-                dot.className = cls;
-            }
-        }
-
-        function loadQuestionAtIndex(idx) {
-            const maxTable = state.quizMaxTable;
-            let a, b;
-
-            // Pick random factors across 1..maxTable and 1..multiplierMax, avoiding back-to-back repeats
-            do {
-                a = Math.floor(Math.random() * maxTable) + 1;
-                b = Math.floor(Math.random() * state.multiplierMax) + 1;
-            } while (a === state.currentQuestion.a && b === state.currentQuestion.b);
-
-            const answer = a * b;
-            state.questionIndex = idx;
-            state.currentQuestion = {
-                qNumber: idx + 1,
-                a,
-                b,
-                answer,
-                answered: false,
-                firstAttemptWrong: false,
-                chosenAnswers: []
-            };
-
-            document.getElementById('q-progress-num').textContent = idx + 1;
-            document.getElementById('q-progress-total').textContent = QUIZ_TOTAL_QUESTIONS;
-
-            const isLastQuestion = idx === QUIZ_TOTAL_QUESTIONS - 1;
-            document.getElementById('next-btn-label').textContent = isLastQuestion ? 'Finish & See Summary' : 'Next Question';
-            document.getElementById('next-btn-icon').textContent = isLastQuestion ? '🏆' : '➡️';
-
-            // Update DOM
-            document.getElementById('q-num1').textContent = a;
-            document.getElementById('q-num2').textContent = b;
-            const answerSlot = document.getElementById('q-answer-slot');
-            answerSlot.textContent = '?';
-            answerSlot.className = 'inline-block min-w-[80px] px-3 py-1 rounded-2xl bg-white border-4 border-dashed border-indigo-300 text-indigo-600';
-
-            // Hide hint container for fresh question
-            document.getElementById('quiz-hint-container').classList.add('hidden');
-
-            // Reset feedback banner
-            setFeedback('🦊', `Question ${idx + 1} of ${QUIZ_TOTAL_QUESTIONS}: Tap the right answer!`, 'indigo');
-
-            // Generate 4 distinct, kid-realistic multiple choice options
-            const choices = buildMultipleChoices(a, b, answer);
-            renderChoiceButtons(choices);
-            refreshProgressDotsUI();
-
-            // Start per-question timer & elapsed tracker
-            startQuestionTimer();
-        }
-
-        function buildMultipleChoices(a, b, correct) {
-            const options = new Set([correct]);
-
-            // Add plausible nearby multiples (e.g., off by one group) so kids genuinely think
-            const candidates = [
-                correct + a,
-                correct - a,
-                correct + b,
-                correct - b,
-                correct + 1,
-                correct - 1,
-                correct + 2,
-                correct + 10
-            ].filter(n => n > 0 && n !== correct);
-
-            // Shuffle candidates
-            candidates.sort(() => Math.random() - 0.5);
-
-            for (const cand of candidates) {
-                if (options.size < 4) {
-                    options.add(cand);
-                }
-            }
-
-            // Fallback random options if still fewer than 4
-            while (options.size < 4) {
-                const rand = Math.max(1, correct + Math.floor(Math.random() * 15) - 7);
-                options.add(rand);
-            }
-
-            return Array.from(options).sort(() => Math.random() - 0.5);
-        }
-
-        function renderChoiceButtons(choices) {
-            const grid = document.getElementById('choices-grid');
-            grid.innerHTML = '';
-
-            const btnStyles = [
-                'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-800',
-                'bg-purple-50 hover:bg-purple-100 border-purple-300 text-purple-800',
-                'bg-amber-50 hover:bg-amber-100 border-amber-300 text-amber-900',
-                'bg-pink-50 hover:bg-pink-100 border-pink-300 text-pink-800'
-            ];
-
-            choices.forEach((val, idx) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.textContent = val;
-                btn.className = `bubbly-btn py-4 sm:py-5 rounded-3xl font-extrabold text-3xl sm:text-4xl border-4 shadow-md cursor-pointer transition-all ${btnStyles[idx % btnStyles.length]}`;
-                btn.onclick = () => handleChoiceClick(btn, val);
-                grid.appendChild(btn);
-            });
-        }
-
-        function handleChoiceClick(btnElement, chosenValue) {
-            const q = state.currentQuestion;
-            if (q.answered || state.quizCompleted) return;
-
-            q.chosenAnswers.push(chosenValue);
-
-            if (chosenValue === q.answer) {
-                // Correct Answer!
-                q.answered = true;
-                const elapsedSec = captureElapsedTime();
-                stopQuestionTimer();
-                updateTimerUI();
-
-                // Update stats
-                state.stars += 1;
-                state.streak += 1;
-                state.correctCount += 1;
-                updateScoreUI();
-
-                // Record result for this question in the 20-question summary
-                state.questionHistory[state.questionIndex] = {
-                    qNumber: q.qNumber,
-                    a: q.a,
-                    b: q.b,
-                    correctAnswer: q.answer,
-                    userAnswer: chosenValue,
-                    wrongAttempts: q.chosenAnswers.filter(v => v !== q.answer),
-                    status: 'correct',
-                    timeTakenSec: Number(elapsedSec.toFixed(1))
-                };
-                refreshProgressDotsUI();
-
-                // Highlight winning button & answer slot
-                btnElement.className = 'py-4 sm:py-5 rounded-3xl font-extrabold text-3xl sm:text-4xl border-4 border-emerald-500 bg-emerald-400 text-white shadow-lg scale-105 transition-all';
-                const answerSlot = document.getElementById('q-answer-slot');
-                answerSlot.textContent = q.answer;
-                answerSlot.className = 'inline-block min-w-[80px] px-3 py-1 rounded-2xl bg-emerald-400 border-4 border-emerald-500 text-white animate-pop';
-
-                // Disable other buttons gently
-                const allBtns = document.querySelectorAll('#choices-grid button');
-                allBtns.forEach(b => {
-                    if (b !== btnElement) {
-                        b.disabled = true;
-                        b.classList.add('opacity-45');
-                    }
-                });
-
-                // Encouraging message & voice
-                const praise = praisePhrases[Math.floor(Math.random() * praisePhrases.length)];
-                setFeedback(praise.emoji, `${praise.text} (${elapsedSec.toFixed(1)}s)`, 'emerald');
-                speakText(`${q.a} times ${q.b} is ${q.answer}! Great job!`);
-
-                // Launch playful confetti!
-                triggerConfetti();
-
-            } else {
-                // Gentle Wrong Answer Feedback (Let them try again!)
-                state.streak = 0;
-                state.incorrectCount += 1;
-                q.firstAttemptWrong = true;
-                updateScoreUI();
-
-                btnElement.disabled = true;
-                btnElement.className = 'py-4 sm:py-5 rounded-3xl font-extrabold text-3xl sm:text-4xl border-4 border-rose-300 bg-rose-100 text-rose-400 opacity-60 animate-shake cursor-not-allowed';
-
-                const tryMsg = tryAgainPhrases[Math.floor(Math.random() * tryAgainPhrases.length)];
-                setFeedback(tryMsg.emoji, tryMsg.text, 'amber');
-            }
-        }
-
-        function advanceOrFinishQuiz() {
-            if (state.quizCompleted) {
-                showQuizSummary();
-                return;
-            }
-
-            const q = state.currentQuestion;
-            // If kid clicks Next before getting the right answer, record it as Incorrect with elapsed time taken
-            if (!q.answered) {
-                const elapsedSec = captureElapsedTime();
-                stopQuestionTimer();
-                const lastChosen = q.chosenAnswers.length > 0 ? q.chosenAnswers[q.chosenAnswers.length - 1] : null;
-
-                state.questionHistory[state.questionIndex] = {
-                    qNumber: q.qNumber,
-                    a: q.a,
-                    b: q.b,
-                    correctAnswer: q.answer,
-                    userAnswer: lastChosen,
-                    wrongAttempts: q.chosenAnswers.filter(v => v !== q.answer),
-                    status: 'incorrect',
-                    timeTakenSec: Number(elapsedSec.toFixed(1))
-                };
-                refreshProgressDotsUI();
-            }
-
-            if (state.questionIndex + 1 < QUIZ_TOTAL_QUESTIONS) {
-                loadQuestionAtIndex(state.questionIndex + 1);
-            } else {
-                showQuizSummary();
-            }
-        }
-
-        function showQuizSummary() {
-            stopQuestionTimer();
-            state.quizCompleted = true;
-            refreshProgressDotsUI();
-
-            document.getElementById('quiz-question-card').classList.add('hidden');
-            const summaryCard = document.getElementById('quiz-summary-card');
-            summaryCard.classList.remove('hidden');
-
-            const recordedItems = state.questionHistory.filter(Boolean);
-            const correctItems = recordedItems.filter(r => r.status === 'correct');
-            const incorrectItems = recordedItems.filter(r => r.status !== 'correct');
-
-            const totalCorrectQuestions = correctItems.length;
-            const totalIncorrectQuestions = incorrectItems.length;
-
-            const totalTimeSec = recordedItems.reduce((acc, r) => acc + r.timeTakenSec, 0);
-            const correctTimeSec = correctItems.reduce((acc, r) => acc + r.timeTakenSec, 0);
-            const incorrectTimeSec = incorrectItems.reduce((acc, r) => acc + r.timeTakenSec, 0);
-
-            const avgAllSec = recordedItems.length > 0 ? totalTimeSec / recordedItems.length : 0;
-            const avgCorrectSec = correctItems.length > 0 ? correctTimeSec / correctItems.length : 0;
-            const avgIncorrectSec = incorrectItems.length > 0 ? incorrectTimeSec / incorrectItems.length : 0;
-
-            // Trophy & encouraging message based on score
-            const trophyEl = document.getElementById('summary-trophy');
-            const headingEl = document.getElementById('summary-heading');
-            const subtitleEl = document.getElementById('summary-subtitle');
-
-            if (totalCorrectQuestions === QUIZ_TOTAL_QUESTIONS) {
-                trophyEl.textContent = '👑';
-                headingEl.textContent = '20 out of 20! Royal Math Champion!';
-                subtitleEl.textContent = 'Every single question solved! Look at your averages and per-question times below:';
-                triggerConfetti();
-            } else if (totalCorrectQuestions >= 15) {
-                trophyEl.textContent = '🏆';
-                headingEl.textContent = 'Amazing 20-Question Safari!';
-                subtitleEl.textContent = 'Super work! Check out your averages and time taken for each question:';
-                triggerConfetti();
-            } else {
-                trophyEl.textContent = '🌟';
-                headingEl.textContent = '20-Question Practice Complete!';
-                subtitleEl.textContent = 'Every question helps your brain grow! Review your averages and each question below:';
-            }
-
-            document.getElementById('summary-correct').textContent = `${totalCorrectQuestions} / ${QUIZ_TOTAL_QUESTIONS}`;
-            document.getElementById('summary-incorrect').textContent = `${totalIncorrectQuestions}`;
-            document.getElementById('summary-avg-all').textContent = `${avgAllSec.toFixed(1)}s`;
-            document.getElementById('summary-avg-correct').textContent = correctItems.length > 0 ? `${avgCorrectSec.toFixed(1)}s` : '—';
-            document.getElementById('summary-avg-incorrect').textContent = incorrectItems.length > 0 ? `${avgIncorrectSec.toFixed(1)}s` : '—';
-
-            // Populate all 20 question breakdown rows
-            const tbody = document.getElementById('summary-breakdown-body');
-            tbody.innerHTML = '';
-
-            for (let i = 0; i < QUIZ_TOTAL_QUESTIONS; i++) {
-                const rec = state.questionHistory[i];
-                const tr = document.createElement('tr');
-
-                if (!rec) {
-                    tr.className = 'bg-slate-50 text-slate-500';
-                    tr.innerHTML = `
-                        <td class="py-2.5 px-3 sm:px-4">${i + 1}</td>
-                        <td class="py-2.5 px-3 sm:px-4">—</td>
-                        <td class="py-2.5 px-3 sm:px-4">—</td>
-                        <td class="py-2.5 px-3 sm:px-4">Skipped</td>
-                        <td class="py-2.5 px-3 sm:px-4 text-right">0.0s</td>
-                    `;
-                    tbody.appendChild(tr);
-                    continue;
-                }
-
-                const isCorrect = rec.status === 'correct';
-                let statusBadge = '';
-                let answerText = '';
-
-                if (isCorrect) {
-                    tr.className = 'hover:bg-emerald-50/50 transition-colors';
-                    answerText = rec.wrongAttempts.length > 0
-                        ? `<span class="text-emerald-700">${rec.userAnswer}</span> <span class="text-xs text-rose-500">(tried ${rec.wrongAttempts.join(', ')})</span>`
-                        : `<span class="text-emerald-700">${rec.userAnswer}</span>`;
-                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">✅ Correct</span>`;
-                } else {
-                    tr.className = 'hover:bg-rose-50/50 transition-colors';
-                    const triedStr = rec.wrongAttempts.length > 0 ? rec.wrongAttempts.join(', ') : (rec.userAnswer ?? '—');
-                    answerText = `<span class="text-rose-600">${triedStr}</span> <span class="text-xs text-slate-500">(Ans: ${rec.correctAnswer})</span>`;
-                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300">❌ Incorrect</span>`;
-                }
-
-                tr.innerHTML = `
-                    <td class="py-2.5 px-3 sm:px-4 text-slate-500">${rec.qNumber}</td>
-                    <td class="py-2.5 px-3 sm:px-4 text-slate-800">${rec.a} × ${rec.b} = <span class="text-indigo-700">${rec.correctAnswer}</span></td>
-                    <td class="py-2.5 px-3 sm:px-4">${answerText}</td>
-                    <td class="py-2.5 px-3 sm:px-4">${statusBadge}</td>
-                    <td class="py-2.5 px-3 sm:px-4 text-right font-extrabold text-sky-700">${rec.timeTakenSec.toFixed(1)}s</td>
-                `;
-                tbody.appendChild(tr);
-            }
-        }
-
-        function setFeedback(emoji, text, theme) {
-            const banner = document.getElementById('feedback-banner');
-            const colorMap = {
-                indigo: 'bg-indigo-50 border-indigo-200 text-indigo-800',
-                emerald: 'bg-emerald-100 border-emerald-400 text-emerald-900',
-                amber: 'bg-amber-100 border-amber-300 text-amber-900'
-            };
-            banner.innerHTML = `
-                <div class="inline-flex items-center gap-2 border-2 px-4 py-2 rounded-2xl font-bold text-base sm:text-lg animate-pop ${colorMap[theme] || colorMap.indigo}">
-                    <span class="text-2xl">${emoji}</span>
-                    <span>${text}</span>
-                </div>
-            `;
-        }
-
-        function toggleQuizHint() {
-            const hintBox = document.getElementById('quiz-hint-container');
-            const hintText = document.getElementById('quiz-hint-text');
-            const hintArray = document.getElementById('quiz-visual-array');
-
-            if (!hintBox.classList.contains('hidden')) {
-                hintBox.classList.add('hidden');
-                return;
-            }
-
-            const { a, b } = state.currentQuestion;
-            const emoji = visualEmojis[(a - 1) % visualEmojis.length];
-            hintText.textContent = `💡 Count ${a} ${a === 1 ? 'group' : 'groups'} of ${b} ${emoji}:`;
-            renderVisualGroups(hintArray, a, b, emoji);
-            hintBox.classList.remove('hidden');
-        }
-
-        function speakCurrentQuestion() {
-            const { a, b, answer, answered } = state.currentQuestion;
-            if (answered) {
-                speakText(`${a} times ${b} equals ${answer}`);
-            } else {
-                speakText(`What is ${a} times ${b}?`);
-            }
-        }
-
-        function updateScoreUI() {
-            document.getElementById('total-stars').textContent = state.stars;
-            document.getElementById('streak-count').textContent = state.streak;
-            document.getElementById('correct-count').textContent = state.correctCount;
-            document.getElementById('incorrect-count').textContent = state.incorrectCount;
-        }
-
-        function triggerConfetti() {
-            if (typeof confetti === 'function') {
-                confetti({
-                    particleCount: 55,
-                    spread: 70,
-                    origin: { y: 0.65 },
-                    colors: ['#38BDF8', '#FACC15', '#F472B6', '#34D399', '#A78BFA']
-                });
-            }
-        }
-
-        /* ==========================================================================
-           INITIALIZATION
-           ========================================================================== */
-        window.addEventListener('DOMContentLoaded', () => {
-            renderNumberGrid();
-            renderTableRows();
-            updateVisualHelper(state.selectedTable, state.activeRowMultiplier);
+        const shuffledOptions = Array.from(options).sort(() => Math.random() - 0.5);
+        questions.push({
+          index: i + 1,
+          a,
+          b,
+          answer: correctAnswer,
+          options: shuffledOptions
         });
-    </script>
+      }
+      return questions;
+    }
+
+    function startNewQuizRound() {
+      stopQuestionTimerInterval();
+      const maxFactor = getPoolRange();
+      state.quizQuestions = generateTwentyQuestions(maxFactor);
+      state.quizResults = [];
+      state.currentQuestionIndex = 0;
+      state.streak = 0;
+      state.questionAnswered = false;
+
+      updateScoreboardCounts();
+      document.getElementById('quizSummaryCard').classList.add('hidden');
+      document.getElementById('activeQuestionCard').classList.remove('hidden');
+
+      loadQuestion(0);
+    }
+
+    function loadQuestion(idx) {
+      state.currentQuestionIndex = idx;
+      state.questionAnswered = false;
+      state.questionStartTime = performance.now();
+      state.questionElapsedSeconds = 0;
+
+      const q = state.quizQuestions[idx];
+      document.getElementById('quizProgressText').textContent = `${idx + 1} / ${TOTAL_QUESTIONS}`;
+      document.getElementById('questionNumberLabel').textContent = `Question ${idx + 1} of ${TOTAL_QUESTIONS}`;
+      document.getElementById('questionPrompt').textContent = `${q.a} × ${q.b} = ?`;
+      document.getElementById('roundProgressBar').style.width = `${((idx + 1) / TOTAL_QUESTIONS) * 100}%`;
+
+      document.getElementById('liveQuestionTimer').textContent = '0.0s';
+      document.getElementById('questionTimerBadge').textContent = '0.0s';
+
+      const hintBox = document.getElementById('hintBox');
+      hintBox.classList.add('hidden');
+      hintBox.textContent = `Think of ${q.a} groups of ${q.b} (or ${q.b} groups of ${q.a}). For example, ${q.a} × 1 = ${q.a}!`;
+
+      const feedbackArea = document.getElementById('feedbackArea');
+      feedbackArea.classList.add('hidden');
+
+      const choicesGrid = document.getElementById('choicesGrid');
+      choicesGrid.innerHTML = '';
+
+      q.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = opt;
+        btn.dataset.value = opt;
+        btn.className = 'btn-bouncy py-5 rounded-2xl font-display text-3xl font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-950 border-2 border-indigo-200 shadow-xs cursor-pointer';
+        btn.onclick = () => submitAnswer(opt, btn);
+        choicesGrid.appendChild(btn);
+      });
+
+      startQuestionTimerInterval();
+      speakText(`Question ${idx + 1}. What is ${q.a} times ${q.b}?`);
+    }
+
+    function startQuestionTimerInterval() {
+      stopQuestionTimerInterval();
+      state.timerIntervalId = setInterval(() => {
+        if (state.questionAnswered || state.questionStartTime === null) return;
+        const elapsed = (performance.now() - state.questionStartTime) / 1000;
+        state.questionElapsedSeconds = elapsed;
+        const formatted = `${elapsed.toFixed(1)}s`;
+        document.getElementById('liveQuestionTimer').textContent = formatted;
+        document.getElementById('questionTimerBadge').textContent = formatted;
+      }, 100);
+    }
+
+    function stopQuestionTimerInterval() {
+      if (state.timerIntervalId !== null) {
+        clearInterval(state.timerIntervalId);
+        state.timerIntervalId = null;
+      }
+    }
+
+    function toggleHint() {
+      const hintBox = document.getElementById('hintBox');
+      hintBox.classList.toggle('hidden');
+      if (!hintBox.classList.contains('hidden')) {
+        speakText(hintBox.textContent);
+      }
+    }
+
+    function speakCurrentQuestion() {
+      const q = state.quizQuestions[state.currentQuestionIndex];
+      if (q) speakText(`What is ${q.a} times ${q.b}?`);
+    }
+
+    function submitAnswer(selectedValue, clickedBtn) {
+      if (state.questionAnswered) return;
+      state.questionAnswered = true;
+
+      const elapsedSeconds = state.questionStartTime !== null
+        ? Math.max(0.1, (performance.now() - state.questionStartTime) / 1000)
+        : state.questionElapsedSeconds;
+      state.questionElapsedSeconds = elapsedSeconds;
+      stopQuestionTimerInterval();
+
+      const formattedTime = `${elapsedSeconds.toFixed(1)}s`;
+      document.getElementById('liveQuestionTimer').textContent = formattedTime;
+      document.getElementById('questionTimerBadge').textContent = formattedTime;
+
+      const q = state.quizQuestions[state.currentQuestionIndex];
+      const isCorrect = Number(selectedValue) === q.answer;
+
+      state.quizResults.push({
+        number: q.index,
+        prompt: `${q.a} × ${q.b}`,
+        correctAnswer: q.answer,
+        userAnswer: Number(selectedValue),
+        isCorrect,
+        timeTaken: elapsedSeconds
+      });
+
+      const allButtons = document.querySelectorAll('#choicesGrid button');
+      allButtons.forEach((b) => {
+        b.disabled = true;
+        b.classList.remove('cursor-pointer', 'hover:bg-indigo-100');
+        const val = Number(b.dataset.value);
+        if (val === q.answer) {
+          b.className = 'py-5 rounded-2xl font-display text-3xl font-bold bg-emerald-500 text-white border-2 border-emerald-600 shadow-sm';
+        } else if (b === clickedBtn && !isCorrect) {
+          b.className = 'py-5 rounded-2xl font-display text-3xl font-bold bg-rose-500 text-white border-2 border-rose-600 shadow-sm';
+        } else {
+          b.className = 'py-5 rounded-2xl font-display text-3xl font-bold bg-slate-100 text-slate-400 border-2 border-slate-200 opacity-70';
+        }
+      });
+
+      const feedbackArea = document.getElementById('feedbackArea');
+      const feedbackMsg = document.getElementById('feedbackMessage');
+      const nextBtn = document.getElementById('nextQuestionBtn');
+
+      if (isCorrect) {
+        state.streak += 1;
+        addStars(1);
+        feedbackMsg.className = 'rounded-2xl p-4 font-bold text-base sm:text-lg bg-emerald-100 border-2 border-emerald-300 text-emerald-950';
+        feedbackMsg.textContent = `🎉 Awesome! ${q.a} × ${q.b} = ${q.answer} in ${formattedTime}! (+1 ⭐)`;
+        speakText(`Awesome! ${q.a} times ${q.b} is ${q.answer}.`);
+      } else {
+        state.streak = 0;
+        feedbackMsg.className = 'rounded-2xl p-4 font-bold text-base sm:text-lg bg-rose-100 border-2 border-rose-300 text-rose-950';
+        feedbackMsg.textContent = `💪 Good try! ${q.a} × ${q.b} = ${q.answer} (Time: ${formattedTime}). Keep going!`;
+        speakText(`Good try! ${q.a} times ${q.b} equals ${q.answer}.`);
+      }
+
+      nextBtn.textContent =
+        state.currentQuestionIndex === TOTAL_QUESTIONS - 1
+          ? 'See 20-Question Summary →'
+          : 'Next Question →';
+
+      updateScoreboardCounts();
+      feedbackArea.classList.remove('hidden');
+    }
+
+    function updateScoreboardCounts() {
+      const correct = state.quizResults.filter((r) => r.isCorrect).length;
+      const incorrect = state.quizResults.filter((r) => !r.isCorrect).length;
+      document.getElementById('correctCount').textContent = correct;
+      document.getElementById('incorrectCount').textContent = incorrect;
+      document.getElementById('streakCount').textContent = state.streak;
+    }
+
+    function goToNextQuestion() {
+      if (state.currentQuestionIndex + 1 < TOTAL_QUESTIONS) {
+        loadQuestion(state.currentQuestionIndex + 1);
+      } else {
+        showQuizSummary();
+      }
+    }
+
+    function showQuizSummary() {
+      stopQuestionTimerInterval();
+      document.getElementById('activeQuestionCard').classList.add('hidden');
+      document.getElementById('quizSummaryCard').classList.remove('hidden');
+
+      const results = state.quizResults;
+      const correctItems = results.filter((r) => r.isCorrect);
+      const incorrectItems = results.filter((r) => !r.isCorrect);
+
+      const correctCount = correctItems.length;
+      const incorrectCount = incorrectItems.length;
+      const accuracy = Math.round((correctCount / TOTAL_QUESTIONS) * 100);
+
+      const totalTime = results.reduce((sum, r) => sum + r.timeTaken, 0);
+      const overallAvg = totalTime / TOTAL_QUESTIONS;
+      const correctAvg = correctCount > 0
+        ? `${(correctItems.reduce((sum, r) => sum + r.timeTaken, 0) / correctCount).toFixed(1)}s`
+        : '—';
+      const incorrectAvg = incorrectCount > 0
+        ? `${(incorrectItems.reduce((sum, r) => sum + r.timeTaken, 0) / incorrectCount).toFixed(1)}s`
+        : '—';
+
+      document.getElementById('summaryCorrectCount').textContent = correctCount;
+      document.getElementById('summaryIncorrectCount').textContent = incorrectCount;
+      document.getElementById('summaryAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('summaryTotalTime').textContent = `${totalTime.toFixed(1)}s`;
+
+      document.getElementById('summaryOverallAvg').textContent = `${overallAvg.toFixed(1)}s`;
+      document.getElementById('summaryCorrectAvg').textContent = correctAvg;
+      document.getElementById('summaryIncorrectAvg').textContent = incorrectAvg;
+
+      if (accuracy >= 80) {
+        document.getElementById('summaryMedal').textContent = '🏆';
+        document.getElementById('summaryTitle').textContent = 'Superstar Safari Finish!';
+        launchConfetti();
+      } else if (accuracy >= 50) {
+        document.getElementById('summaryMedal').textContent = '🌟';
+        document.getElementById('summaryTitle').textContent = 'Great 20-Question Effort!';
+      } else {
+        document.getElementById('summaryMedal').textContent = '🦁';
+        document.getElementById('summaryTitle').textContent = '20-Question Round Complete!';
+      }
+
+      const tbody = document.getElementById('summaryTableBody');
+      tbody.innerHTML = '';
+
+      results.forEach((item) => {
+        const tr = document.createElement('tr');
+        tr.className = item.isCorrect ? 'bg-emerald-50/40' : 'bg-rose-50/40';
+
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 text-slate-600">${item.number}</td>
+          <td class="py-2.5 px-3 font-display text-base text-indigo-950">${item.prompt} = ${item.correctAnswer}</td>
+          <td class="py-2.5 px-3 ${item.isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+            ${item.userAnswer}
+          </td>
+          <td class="py-2.5 px-3">
+            ${
+              item.isCorrect
+                ? '<span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-full text-xs font-extrabold">✅ Correct</span>'
+                : '<span class="inline-flex items-center gap-1 bg-rose-100 text-rose-900 px-2.5 py-0.5 rounded-full text-xs font-extrabold">❌ Incorrect</span>'
+            }
+          </td>
+          <td class="py-2.5 px-3 text-right font-bold text-slate-800 tabular-nums">${item.timeTaken.toFixed(1)}s</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      speakText(`Round finished! You got ${correctCount} out of ${TOTAL_QUESTIONS} correct.`);
+    }
+
+    // Initialize app
+    renderTableSelector();
+    renderTableRows();
+    renderVisualGroups();
+  </script>
 </body>
 </html>
