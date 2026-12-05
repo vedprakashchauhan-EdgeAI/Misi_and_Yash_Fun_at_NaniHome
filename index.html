@@ -10,8 +10,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Tone.js for playful sound effects without external audio files -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
     <!-- Canvas Confetti for celebratory star/confetti bursts -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
@@ -61,6 +59,14 @@
             animation: gentleShake 0.4s ease-in-out;
         }
 
+        @keyframes pulseUrgent {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        .animate-pulse-urgent {
+            animation: pulseUrgent 0.7s ease-in-out infinite;
+        }
+
         /* Custom scrollbar for visual dot box */
         ::-webkit-scrollbar {
             width: 8px;
@@ -105,7 +111,7 @@
                 </div>
 
                 <!-- Sound Effects Toggle -->
-                <button id="sound-toggle-btn" onclick="toggleSound()" class="bubbly-btn flex items-center gap-2 bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-300 text-emerald-800 font-bold px-3.5 py-2 rounded-2xl shadow-sm cursor-pointer" aria-label="Toggle Sound">
+                <button id="sound-toggle-btn" type="button" onclick="toggleSound()" class="bubbly-btn flex items-center gap-2 bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-300 text-emerald-800 font-bold px-3.5 py-2 rounded-2xl shadow-sm cursor-pointer" aria-label="Toggle Sound">
                     <span id="sound-icon" class="text-xl">🔊</span>
                     <span id="sound-label" class="hidden sm:inline text-sm">Sound On</span>
                 </button>
@@ -114,13 +120,13 @@
 
         <!-- Big Mode Switcher Tabs -->
         <nav class="mt-5 grid grid-cols-2 gap-3 sm:gap-5 max-w-2xl mx-auto" role="tablist">
-            <button id="tab-learn" onclick="switchMode('learn')" role="tab" aria-selected="true"
+            <button id="tab-learn" type="button" onclick="switchMode('learn')" role="tab" aria-selected="true"
                 class="bubbly-btn py-3.5 sm:py-4 px-4 rounded-3xl font-bold text-lg sm:text-2xl flex items-center justify-center gap-2.5 shadow-md border-4 border-sky-400 bg-sky-500 text-white cursor-pointer">
                 <span class="text-2xl sm:text-3xl">📖</span>
                 <span>Learn Tables</span>
             </button>
 
-            <button id="tab-practice" onclick="switchMode('practice')" role="tab" aria-selected="false"
+            <button id="tab-practice" type="button" onclick="switchMode('practice')" role="tab" aria-selected="false"
                 class="bubbly-btn py-3.5 sm:py-4 px-4 rounded-3xl font-bold text-lg sm:text-2xl flex items-center justify-center gap-2.5 shadow-md border-4 border-purple-200 bg-white text-purple-700 hover:bg-purple-50 cursor-pointer">
                 <span class="text-2xl sm:text-3xl">🚀</span>
                 <span>Quiz Game</span>
@@ -144,10 +150,10 @@
                     </h2>
                     <!-- Toggle 1-10 vs 1-12 -->
                     <div class="inline-flex bg-slate-100 p-1 rounded-2xl border-2 border-slate-200">
-                        <button id="range-10-btn" onclick="setMultiplierMax(10)" class="px-3 py-1 rounded-xl text-xs sm:text-sm font-bold bg-sky-500 text-white shadow-sm transition cursor-pointer">
+                        <button id="range-10-btn" type="button" onclick="setMultiplierMax(10)" class="px-3 py-1 rounded-xl text-xs sm:text-sm font-bold bg-sky-500 text-white shadow-sm transition cursor-pointer">
                             Up to × 10
                         </button>
-                        <button id="range-12-btn" onclick="setMultiplierMax(12)" class="px-3 py-1 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                        <button id="range-12-btn" type="button" onclick="setMultiplierMax(12)" class="px-3 py-1 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
                             Up to × 12
                         </button>
                     </div>
@@ -180,7 +186,7 @@
                         </div>
 
                         <!-- Read Whole Table Button -->
-                        <button id="read-all-btn" onclick="toggleReadWholeTable()" class="bubbly-btn bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold px-4 py-2.5 rounded-2xl shadow-md border-2 border-amber-500 flex items-center gap-2 text-sm sm:text-base cursor-pointer">
+                        <button id="read-all-btn" type="button" onclick="toggleReadWholeTable()" class="bubbly-btn bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold px-4 py-2.5 rounded-2xl shadow-md border-2 border-amber-500 flex items-center gap-2 text-sm sm:text-base cursor-pointer">
                             <span id="read-all-icon">🗣️</span>
                             <span id="read-all-text">Read All</span>
                         </button>
@@ -222,7 +228,7 @@
         <!-- ========================================================= -->
         <section id="practice-section" class="hidden space-y-6 animate-pop">
             
-            <!-- Quiz Range Toggle & Score Bar -->
+            <!-- Quiz Range Toggle, Timer Toggle & Scoreboard Bar -->
             <div class="bg-white/95 rounded-3xl p-4 sm:p-5 shadow-lg border-4 border-purple-200 flex flex-wrap items-center justify-between gap-4">
                 <div class="flex flex-wrap items-center gap-2.5">
                     <span class="font-bold text-slate-700 text-base sm:text-lg flex items-center gap-1.5">
@@ -236,31 +242,70 @@
                             🌟 1 to 10
                         </button>
                     </div>
+
+                    <!-- Friendly Optional Timer Toggle -->
+                    <button id="timer-toggle-btn" type="button" onclick="toggleTimerEnabled()" aria-pressed="true"
+                        class="bubbly-btn ml-0 sm:ml-1 px-3.5 py-1.5 rounded-2xl text-sm sm:text-base font-bold border-2 bg-cyan-100 hover:bg-cyan-200 border-cyan-300 text-cyan-900 flex items-center gap-1.5 shadow-xs cursor-pointer">
+                        <span id="timer-toggle-icon">⏱️</span>
+                        <span id="timer-toggle-label">Elapsed Timer: On</span>
+                    </button>
                 </div>
 
-                <!-- Streak & Score Pill -->
-                <div class="flex items-center gap-3">
+                <!-- Round Progress, Streak, Correct & Incorrect Score Pills -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <div class="bg-indigo-100 border-2 border-indigo-300 px-3.5 py-1.5 rounded-2xl flex items-center gap-1.5">
+                        <span class="text-lg">📝</span>
+                        <span class="text-sm font-bold text-indigo-900">Question <span id="q-progress-num" class="text-base">1</span> of <span id="q-progress-total" class="text-base">20</span></span>
+                    </div>
                     <div class="bg-orange-100 border-2 border-orange-300 px-3.5 py-1.5 rounded-2xl flex items-center gap-1.5">
                         <span class="text-lg">🔥</span>
                         <span class="text-sm font-bold text-orange-800">Streak: <span id="streak-count" class="text-base">0</span></span>
                     </div>
                     <div class="bg-emerald-100 border-2 border-emerald-300 px-3.5 py-1.5 rounded-2xl flex items-center gap-1.5">
                         <span class="text-lg">✅</span>
-                        <span class="text-sm font-bold text-emerald-800">Solved: <span id="solved-count" class="text-base">0</span></span>
+                        <span class="text-sm font-bold text-emerald-800">Correct: <span id="correct-count" class="text-base">0</span></span>
+                    </div>
+                    <div class="bg-rose-100 border-2 border-rose-300 px-3.5 py-1.5 rounded-2xl flex items-center gap-1.5">
+                        <span class="text-lg">❌</span>
+                        <span class="text-sm font-bold text-rose-800">Incorrect: <span id="incorrect-count" class="text-base">0</span></span>
                     </div>
                 </div>
             </div>
 
+            <!-- 20-Question Progress Dots Bar -->
+            <div class="bg-white/90 rounded-3xl px-4 py-3 shadow-md border-2 border-indigo-100">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-600 mb-2">
+                    <span>20-Question Safari Progress</span>
+                    <span id="q-live-elapsed" class="text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-xl border border-indigo-200">Elapsed Time: 0.0s</span>
+                </div>
+                <div id="question-progress-dots" class="grid grid-cols-10 sm:grid-cols-20 gap-1.5">
+                    <!-- 20 progress indicators rendered via JS -->
+                </div>
+            </div>
+
             <!-- Main Question Card -->
-            <div class="max-w-2xl mx-auto bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-indigo-200 text-center relative overflow-hidden">
+            <div id="quiz-question-card" class="max-w-2xl mx-auto bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-indigo-200 text-center relative overflow-hidden">
+
+                <!-- Continuous Elapsed Timer Banner (Never stops or interrupts question) -->
+                <div id="quiz-timer-panel" class="mb-5 bg-sky-50/90 border-2 border-sky-200 rounded-2xl p-3 transition-colors">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-extrabold text-sky-800 flex items-center gap-1.5">
+                            <span>⏱️</span>
+                            <span id="timer-status-text">Recording time taken (never stops)</span>
+                        </span>
+                        <span id="timer-display" class="text-sm sm:text-base font-extrabold px-3 py-0.5 rounded-xl bg-white border-2 border-sky-300 text-sky-700">
+                            0.0s
+                        </span>
+                    </div>
+                </div>
                 
                 <!-- Top Action Row inside Question Card: Read Question & Hint -->
                 <div class="flex items-center justify-between mb-4">
-                    <button onclick="speakCurrentQuestion()" class="bubbly-btn bg-sky-100 hover:bg-sky-200 text-sky-800 border-2 border-sky-300 font-bold px-3.5 py-2 rounded-2xl text-sm flex items-center gap-1.5 cursor-pointer" title="Listen to question">
+                    <button type="button" onclick="speakCurrentQuestion()" class="bubbly-btn bg-sky-100 hover:bg-sky-200 text-sky-800 border-2 border-sky-300 font-bold px-3.5 py-2 rounded-2xl text-sm flex items-center gap-1.5 cursor-pointer" title="Listen to question">
                         <span>🔊</span> Read
                     </button>
 
-                    <button id="hint-btn" onclick="toggleQuizHint()" class="bubbly-btn bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-300 font-bold px-3.5 py-2 rounded-2xl text-sm flex items-center gap-1.5 cursor-pointer">
+                    <button id="hint-btn" type="button" onclick="toggleQuizHint()" class="bubbly-btn bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-300 font-bold px-3.5 py-2 rounded-2xl text-sm flex items-center gap-1.5 cursor-pointer">
                         <span>💡</span> Need a Hint?
                     </button>
                 </div>
@@ -269,7 +314,7 @@
                 <div id="feedback-banner" class="min-h-[52px] flex items-center justify-center mb-3">
                     <div class="inline-flex items-center gap-2 bg-indigo-50 border-2 border-indigo-200 px-4 py-2 rounded-2xl text-indigo-800 font-bold text-base sm:text-lg">
                         <span id="mascot-emoji" class="text-2xl">🦊</span>
-                        <span id="feedback-text">You can do it! Pick the right answer!</span>
+                        <span id="feedback-text">You can do it! Tap the right answer!</span>
                     </div>
                 </div>
 
@@ -290,7 +335,7 @@
                         <span id="quiz-hint-text" class="font-bold text-amber-900 text-sm sm:text-base">
                             Count 2 groups of 4:
                         </span>
-                        <button onclick="toggleQuizHint()" class="text-xs font-bold text-amber-700 underline cursor-pointer">Hide</button>
+                        <button type="button" onclick="toggleQuizHint()" class="text-xs font-bold text-amber-700 underline cursor-pointer">Hide</button>
                     </div>
                     <div id="quiz-visual-array" class="flex flex-col gap-2 max-h-[200px] overflow-y-auto p-2 bg-white rounded-xl border border-amber-200">
                         <!-- Visual dots for hint -->
@@ -302,14 +347,89 @@
                     <!-- 4 buttons injected via JS -->
                 </div>
 
-                <!-- Next Question Button (Appears after answering correctly or lets kid skip) -->
+                <!-- Next Question / See Summary Button -->
                 <div class="mt-6 flex justify-center">
-                    <button id="next-question-btn" onclick="generateQuestion()" class="bubbly-btn bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-extrabold text-lg sm:text-xl px-8 py-3.5 rounded-3xl shadow-lg border-4 border-emerald-200 flex items-center gap-2 cursor-pointer">
-                        <span>Next Question</span>
-                        <span>➡️</span>
+                    <button id="next-question-btn" type="button" onclick="advanceOrFinishQuiz()" class="bubbly-btn bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-extrabold text-lg sm:text-xl px-8 py-3.5 rounded-3xl shadow-lg border-4 border-emerald-200 flex items-center gap-2 cursor-pointer">
+                        <span id="next-btn-label">Next Question</span>
+                        <span id="next-btn-icon">➡️</span>
                     </button>
                 </div>
 
+            </div>
+
+            <!-- 20-Question Summary Screen (Shown after Question 20 is completed) -->
+            <div id="quiz-summary-card" class="hidden max-w-4xl mx-auto bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-emerald-300 animate-pop">
+                <div class="text-center mb-6">
+                    <div id="summary-trophy" class="text-5xl sm:text-6xl mb-2 float-icon inline-block">🏆</div>
+                    <h2 id="summary-heading" class="text-2xl sm:text-4xl font-extrabold text-slate-800">
+                        20-Question Safari Complete!
+                    </h2>
+                    <p id="summary-subtitle" class="text-sm sm:text-base font-bold text-slate-600 mt-1">
+                        Great job exploring your times tables! Here is how you did on every question:
+                    </p>
+                </div>
+
+                <!-- Summary Metric Cards -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-6">
+                    <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3.5 text-center">
+                        <div class="text-xs sm:text-sm font-bold text-emerald-700">✅ Correct</div>
+                        <div id="summary-correct" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-0.5">0 / 20</div>
+                    </div>
+                    <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3.5 text-center">
+                        <div class="text-xs sm:text-sm font-bold text-rose-700">❌ Incorrect</div>
+                        <div id="summary-incorrect" class="text-2xl sm:text-3xl font-extrabold text-rose-600 mt-0.5">0</div>
+                    </div>
+                    <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3.5 text-center">
+                        <div class="text-xs sm:text-sm font-bold text-sky-800">⏱️ Avg / Question</div>
+                        <div id="summary-avg-all" class="text-2xl sm:text-3xl font-extrabold text-sky-600 mt-0.5">0.0s</div>
+                    </div>
+                    <div class="bg-teal-50 border-2 border-teal-300 rounded-2xl p-3.5 text-center">
+                        <div class="text-xs sm:text-sm font-bold text-teal-800">⚡ Avg Correct</div>
+                        <div id="summary-avg-correct" class="text-2xl sm:text-3xl font-extrabold text-teal-600 mt-0.5">0.0s</div>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1 bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 text-center">
+                        <div class="text-xs sm:text-sm font-bold text-amber-800">🐢 Avg Incorrect</div>
+                        <div id="summary-avg-incorrect" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-0.5">0.0s</div>
+                    </div>
+                </div>
+
+                <!-- Question-by-Question Breakdown Table -->
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl overflow-hidden mb-6">
+                    <div class="px-4 py-3 bg-indigo-100/80 border-b-2 border-indigo-200 flex items-center justify-between">
+                        <h3 class="font-extrabold text-indigo-900 text-base sm:text-lg flex items-center gap-2">
+                            <span>📋</span> Question-by-Question Report (All 20)
+                        </h3>
+                        <span class="text-xs font-bold text-indigo-700">Includes time per question</span>
+                    </div>
+                    <div class="max-h-[420px] overflow-y-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-white sticky top-0 z-10 border-b-2 border-slate-200 text-xs sm:text-sm font-extrabold text-slate-600">
+                                <tr>
+                                    <th class="py-2.5 px-3 sm:px-4">#</th>
+                                    <th class="py-2.5 px-3 sm:px-4">Question</th>
+                                    <th class="py-2.5 px-3 sm:px-4">Your Answer</th>
+                                    <th class="py-2.5 px-3 sm:px-4">Status</th>
+                                    <th class="py-2.5 px-3 sm:px-4 text-right">Time Taken</th>
+                                </tr>
+                            </thead>
+                            <tbody id="summary-breakdown-body" class="divide-y divide-slate-200 text-sm sm:text-base font-bold bg-white">
+                                <!-- 20 rows rendered via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Prominent Summary Actions -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5">
+                    <button type="button" onclick="startNewTwentyQuestionQuiz()" class="bubbly-btn w-full sm:w-auto bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-extrabold text-lg sm:text-xl px-7 py-3.5 rounded-3xl shadow-lg border-4 border-purple-200 flex items-center justify-center gap-2 cursor-pointer">
+                        <span>🚀</span>
+                        <span>Play Again (New 20-Question Quiz)</span>
+                    </button>
+                    <button type="button" onclick="switchMode('learn')" class="bubbly-btn w-full sm:w-auto bg-sky-100 hover:bg-sky-200 text-sky-900 font-extrabold text-lg sm:text-xl px-7 py-3.5 rounded-3xl shadow-md border-4 border-sky-300 flex items-center justify-center gap-2 cursor-pointer">
+                        <span>📖</span>
+                        <span>Back to Learn Tables</span>
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -327,6 +447,8 @@
         /* ==========================================================================
            STATE & CONFIGURATION
            ========================================================================== */
+        const QUIZ_TOTAL_QUESTIONS = 20;
+
         const state = {
             mode: 'learn',              // 'learn' | 'practice'
             selectedTable: 2,           // 1 to 20
@@ -336,14 +458,25 @@
             soundEnabled: true,
             isReadingAll: false,
             readAllTimeout: null,
+            timerEnabled: true,         // Shows live elapsed timer while continuously recording time taken
+            questionStartTime: 0,       // High-precision timestamp when current question appeared
+            questionElapsedSec: 0,      // Recorded elapsed seconds for current question
+            timerInterval: null,
+            questionIndex: 0,           // 0 to 19 during active 20-question round
+            quizCompleted: false,
+            questionHistory: [],        // Array of 20 recorded question results
             stars: 0,
             streak: 0,
-            solved: 0,
+            correctCount: 0,
+            incorrectCount: 0,
             currentQuestion: {
+                qNumber: 1,
                 a: 2,
                 b: 4,
                 answer: 8,
-                answered: false
+                answered: false,
+                firstAttemptWrong: false,
+                chosenAnswers: []
             }
         };
 
@@ -382,71 +515,106 @@
         ];
 
         /* ==========================================================================
-           AUDIO ENGINE (Tone.js Synthesizer + Web Speech API)
+           CONTINUOUS QUESTION TIMER (Never stops or expires a question)
            ========================================================================== */
-        let synth = null;
+        function toggleTimerEnabled() {
+            state.timerEnabled = !state.timerEnabled;
 
-        function initAudio() {
-            if (!synth && typeof Tone !== 'undefined') {
-                try {
-                    synth = new Tone.PolySynth(Tone.Synth, {
-                        oscillator: { type: 'triangle' },
-                        envelope: { attack: 0.02, decay: 0.15, sustain: 0.1, release: 0.4 }
-                    }).toDestination();
-                    synth.volume.value = -8;
-                } catch (e) {
-                    console.warn('Audio context init skipped:', e);
+            const btn = document.getElementById('timer-toggle-btn');
+            const icon = document.getElementById('timer-toggle-icon');
+            const label = document.getElementById('timer-toggle-label');
+            const panel = document.getElementById('quiz-timer-panel');
+
+            btn.setAttribute('aria-pressed', state.timerEnabled ? 'true' : 'false');
+
+            if (state.timerEnabled) {
+                icon.textContent = '⏱️';
+                label.textContent = 'Elapsed Timer: On';
+                btn.className = 'bubbly-btn ml-0 sm:ml-1 px-3.5 py-1.5 rounded-2xl text-sm sm:text-base font-bold border-2 bg-cyan-100 hover:bg-cyan-200 border-cyan-300 text-cyan-900 flex items-center gap-1.5 shadow-xs cursor-pointer';
+                if (state.mode === 'practice' && !state.quizCompleted) {
+                    panel.classList.remove('hidden');
+                    updateTimerUI();
                 }
-            }
-        }
-
-        function playSound(type) {
-            if (!state.soundEnabled) return;
-            initAudio();
-            if (!synth) return;
-
-            try {
-                if (Tone.context.state !== 'running') {
-                    Tone.start();
-                }
-                const now = Tone.now();
-                if (type === 'pop') {
-                    synth.triggerAttackRelease('C5', '32n', now);
-                } else if (type === 'select') {
-                    synth.triggerAttackRelease(['E5', 'G5'], '16n', now);
-                } else if (type === 'correct') {
-                    synth.triggerAttackRelease('C5', '16n', now);
-                    synth.triggerAttackRelease('E5', '16n', now + 0.09);
-                    synth.triggerAttackRelease('G5', '16n', now + 0.18);
-                    synth.triggerAttackRelease('C6', '8n', now + 0.27);
-                } else if (type === 'wrong') {
-                    synth.triggerAttackRelease('E4', '16n', now);
-                    synth.triggerAttackRelease('C4', '8n', now + 0.12);
-                }
-            } catch (e) {
-                // Fail silently if browser blocks audio
-            }
-        }
-
-        function toggleSound() {
-            state.soundEnabled = !state.soundEnabled;
-            const btn = document.getElementById('sound-toggle-btn');
-            const icon = document.getElementById('sound-icon');
-            const label = document.getElementById('sound-label');
-
-            if (state.soundEnabled) {
-                icon.textContent = '🔊';
-                label.textContent = 'Sound On';
-                btn.classList.remove('bg-slate-200', 'border-slate-300', 'text-slate-600');
-                btn.classList.add('bg-emerald-100', 'border-emerald-300', 'text-emerald-800');
-                playSound('pop');
             } else {
-                stopReadingAll();
-                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-                icon.textContent = '🔇';
-                label.textContent = 'Muted';
-                btn.classList.remove('bg-emerald-100', 'border-emerald-300', 'text-emerald-800');
-                btn.classList.add('bg-slate-200', 'border-slate-300', 'text-slate-600');
+                icon.textContent = '🙈';
+                label.textContent = 'Elapsed Timer: Hidden';
+                btn.className = 'bubbly-btn ml-0 sm:ml-1 px-3.5 py-1.5 rounded-2xl text-sm sm:text-base font-bold border-2 bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-600 flex items-center gap-1.5 shadow-xs cursor-pointer';
+                panel.classList.add('hidden');
+            }
+        }
+
+        function startQuestionTimer() {
+            stopQuestionTimer();
+            state.questionStartTime = performance.now();
+            state.questionElapsedSec = 0;
+            updateLiveElapsedUI(0);
+
+            const panel = document.getElementById('quiz-timer-panel');
+            if (!state.timerEnabled) {
+                panel.classList.add('hidden');
+            } else {
+                panel.classList.remove('hidden');
+                updateTimerUI();
+            }
+
+            // Continuously update elapsed time without ever stopping or expiring the question
+            state.timerInterval = setInterval(() => {
+                if (state.mode !== 'practice' || state.quizCompleted) {
+                    return;
+                }
+
+                if (!state.currentQuestion.answered) {
+                    state.questionElapsedSec = (performance.now() - state.questionStartTime) / 1000;
+                    updateLiveElapsedUI(state.questionElapsedSec);
+                    if (state.timerEnabled) {
+                        updateTimerUI();
+                    }
+                }
+            }, 100);
+        }
+
+        function stopQuestionTimer() {
+            if (state.timerInterval) {
+                clearInterval(state.timerInterval);
+                state.timerInterval = null;
+            }
+        }
+
+        function captureElapsedTime() {
+            if (state.questionStartTime > 0) {
+                state.questionElapsedSec = Math.max(0.1, (performance.now() - state.questionStartTime) / 1000);
+            }
+            updateLiveElapsedUI(state.questionElapsedSec);
+            if (state.timerEnabled) {
+                updateTimerUI();
+            }
+            return state.questionElapsedSec;
+        }
+
+        function updateLiveElapsedUI(secondsVal) {
+            const el = document.getElementById('q-live-elapsed');
+            if (el) {
+                el.textContent = `Elapsed Time: ${secondsVal.toFixed(1)}s`;
+            }
+        }
+
+        function updateTimerUI() {
+            const panel = document.getElementById('quiz-timer-panel');
+            const display = document.getElementById('timer-display');
+            const statusText = document.getElementById('timer-status-text');
+
+            if (!panel || !display || !statusText) return;
+
+            display.textContent = `${state.questionElapsedSec.toFixed(1)}s`;
+
+            if (state.currentQuestion.answered) {
+                panel.className = 'mb-5 bg-emerald-50/90 border-2 border-emerald-200 rounded-2xl p-3 transition-colors';
+                statusText.textContent = 'Recorded time taken';
+                display.className = 'text-sm sm:text-base font-extrabold px-3 py-0.5 rounded-xl bg-white border-2 border-emerald-300 text-emerald-700';
+            } else {
+                panel.className = 'mb-5 bg-sky-50/90 border-2 border-sky-200 rounded-2xl p-3 transition-colors';
+                statusText.textContent = 'Recording time taken (never stops)';
+                display.className = 'text-sm sm:text-base font-extrabold px-3 py-0.5 rounded-xl bg-white border-2 border-sky-300 text-sky-700';
             }
         }
 
@@ -490,8 +658,8 @@
            NAVIGATION & TABS
            ========================================================================== */
         function switchMode(newMode) {
-            playSound('pop');
             stopReadingAll();
+            stopQuestionTimer();
             state.mode = newMode;
 
             const learnSection = document.getElementById('learn-section');
@@ -518,7 +686,7 @@
                 tabLearn.className = 'bubbly-btn py-3.5 sm:py-4 px-4 rounded-3xl font-bold text-lg sm:text-2xl flex items-center justify-center gap-2.5 shadow-md border-4 border-sky-200 bg-white text-sky-700 hover:bg-sky-50 cursor-pointer';
                 tabLearn.setAttribute('aria-selected', 'false');
 
-                generateQuestion();
+                startNewTwentyQuestionQuiz();
             }
         }
 
@@ -547,7 +715,6 @@
 
         function selectTable(num) {
             stopReadingAll();
-            playSound('select');
             state.selectedTable = num;
             if (state.activeRowMultiplier > state.multiplierMax) {
                 state.activeRowMultiplier = 1;
@@ -560,7 +727,6 @@
 
         function setMultiplierMax(maxVal) {
             stopReadingAll();
-            playSound('pop');
             state.multiplierMax = maxVal;
 
             const btn10 = document.getElementById('range-10-btn');
@@ -751,13 +917,154 @@
         }
 
         /* ==========================================================================
-           PRACTICE / QUIZ MODE LOGIC
+           FRIENDLY OPTIONAL QUIZ TIMER
+           ========================================================================== */
+        function toggleTimerEnabled() {
+            state.timerEnabled = !state.timerEnabled;
+
+            const btn = document.getElementById('timer-toggle-btn');
+            const icon = document.getElementById('timer-toggle-icon');
+            const label = document.getElementById('timer-toggle-label');
+            const panel = document.getElementById('quiz-timer-panel');
+
+            btn.setAttribute('aria-pressed', state.timerEnabled ? 'true' : 'false');
+
+            if (state.timerEnabled) {
+                icon.textContent = '⏱️';
+                label.textContent = 'Timer: On';
+                btn.className = 'bubbly-btn ml-0 sm:ml-1 px-3.5 py-1.5 rounded-2xl text-sm sm:text-base font-bold border-2 bg-cyan-100 hover:bg-cyan-200 border-cyan-300 text-cyan-900 flex items-center gap-1.5 shadow-xs cursor-pointer';
+                panel.classList.remove('hidden');
+                if (state.mode === 'practice' && !state.currentQuestion.answered) {
+                    startQuestionTimer();
+                }
+            } else {
+                stopQuestionTimer();
+                icon.textContent = '🕊️';
+                label.textContent = 'Timer: Off';
+                btn.className = 'bubbly-btn ml-0 sm:ml-1 px-3.5 py-1.5 rounded-2xl text-sm sm:text-base font-bold border-2 bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-600 flex items-center gap-1.5 shadow-xs cursor-pointer';
+                panel.classList.add('hidden');
+            }
+        }
+
+        function startQuestionTimer() {
+            stopQuestionTimer();
+            state.questionStartTime = performance.now();
+            state.questionElapsedSec = 0;
+            updateLiveElapsedUI(0);
+
+            const panel = document.getElementById('quiz-timer-panel');
+            if (!state.timerEnabled) {
+                panel.classList.add('hidden');
+            } else {
+                panel.classList.remove('hidden');
+                state.timeLeft = state.timerDuration;
+                state.timedOut = false;
+                updateTimerUI();
+            }
+
+            state.timerInterval = setInterval(() => {
+                if (state.mode !== 'practice' || state.quizCompleted) {
+                    stopQuestionTimer();
+                    return;
+                }
+
+                // Track exact elapsed time in seconds for this question until answered
+                if (!state.currentQuestion.answered) {
+                    state.questionElapsedSec = (performance.now() - state.questionStartTime) / 1000;
+                    updateLiveElapsedUI(state.questionElapsedSec);
+                }
+
+                if (!state.timerEnabled || state.currentQuestion.answered) {
+                    return;
+                }
+
+                state.timeLeft -= 1;
+                if (state.timeLeft < 0) state.timeLeft = 0;
+                updateTimerUI();
+
+                if (state.timeLeft > 0 && state.timeLeft <= 5) {
+                    // Keep final 5 seconds visual without audio beeps
+                }
+
+                if (state.timeLeft === 0) {
+                    handleTimeUp();
+                }
+            }, 100);
+        }
+
+        function stopQuestionTimer() {
+            if (state.timerInterval) {
+                clearInterval(state.timerInterval);
+                state.timerInterval = null;
+            }
+        }
+
+        function captureElapsedTime() {
+            if (state.questionStartTime > 0) {
+                state.questionElapsedSec = Math.max(0.1, (performance.now() - state.questionStartTime) / 1000);
+            }
+            updateLiveElapsedUI(state.questionElapsedSec);
+            return state.questionElapsedSec;
+        }
+
+        function updateLiveElapsedUI(secondsVal) {
+            const el = document.getElementById('q-live-elapsed');
+            if (el) {
+                el.textContent = `Time on Q: ${secondsVal.toFixed(1)}s`;
+            }
+        }
+
+        function updateTimerUI() {
+            const panel = document.getElementById('quiz-timer-panel');
+            const display = document.getElementById('timer-display');
+            const bar = document.getElementById('timer-progress-bar');
+            const statusText = document.getElementById('timer-status-text');
+
+            if (!panel || !display || !bar || !statusText) return;
+
+            const pct = Math.max(0, Math.min(100, (state.timeLeft / state.timerDuration) * 100));
+            bar.style.width = `${pct}%`;
+            display.textContent = `${state.timeLeft}s`;
+
+            // Reset urgent pulse class before evaluating state
+            display.classList.remove('animate-pulse-urgent');
+
+            if (state.currentQuestion.answered) {
+                panel.className = 'mb-5 bg-emerald-50/90 border-2 border-emerald-200 rounded-2xl p-3 transition-colors';
+                statusText.textContent = 'Awesome speed!';
+                display.className = 'text-sm sm:text-base font-extrabold px-2.5 py-0.5 rounded-xl bg-white border-2 border-emerald-300 text-emerald-700';
+                bar.className = 'h-full rounded-full bg-emerald-400 transition-all duration-300';
+            } else if (state.timeLeft === 0) {
+                panel.className = 'mb-5 bg-amber-50/95 border-2 border-amber-300 rounded-2xl p-3 transition-colors';
+                statusText.textContent = "Time's up—no worries, keep going!";
+                display.className = 'text-sm sm:text-base font-extrabold px-2.5 py-0.5 rounded-xl bg-white border-2 border-amber-400 text-amber-800';
+                bar.className = 'h-full rounded-full bg-amber-400 transition-all duration-300';
+            } else if (state.timeLeft <= 5) {
+                panel.className = 'mb-5 bg-amber-50/95 border-2 border-amber-300 rounded-2xl p-3 transition-colors';
+                statusText.textContent = 'Almost time—pick your answer!';
+                display.className = 'text-sm sm:text-base font-extrabold px-2.5 py-0.5 rounded-xl bg-amber-400 border-2 border-amber-500 text-amber-950 animate-pulse-urgent';
+                bar.className = 'h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-500 transition-all duration-300';
+            } else {
+                panel.className = 'mb-5 bg-sky-50/90 border-2 border-sky-200 rounded-2xl p-3 transition-colors';
+                statusText.textContent = 'Friendly Clock';
+                display.className = 'text-sm sm:text-base font-extrabold px-2.5 py-0.5 rounded-xl bg-white border-2 border-sky-300 text-sky-700';
+                bar.className = 'h-full rounded-full bg-gradient-to-r from-emerald-400 via-sky-400 to-indigo-500 transition-all duration-300';
+            }
+        }
+
+        function handleTimeUp() {
+            if (state.currentQuestion.answered || state.timedOut) return;
+            state.timedOut = true;
+            updateTimerUI();
+            // Gentle encouragement without locking buttons or penalizing stars/streak
+            setFeedback('🐢', "Time's up! Take your time—tap the right answer or use Hint!", 'amber');
+        }
+
+        /* ==========================================================================
+           PRACTICE / 20-QUESTION QUIZ & SUMMARY LOGIC
            ========================================================================== */
         function setQuizMaxRange(maxTable) {
-            playSound('pop');
             state.quizMaxTable = maxTable;
-            state.streak = 0;
-            updateScoreUI();
 
             const btn20 = document.getElementById('quiz-range-20-btn');
             const btn10 = document.getElementById('quiz-range-10-btn');
@@ -770,10 +1077,69 @@
                 btn20.className = 'bubbly-btn px-3.5 py-1.5 rounded-xl text-sm sm:text-base font-bold text-purple-800 hover:bg-purple-200/70 cursor-pointer';
             }
 
-            generateQuestion();
+            startNewTwentyQuestionQuiz();
         }
 
-        function generateQuestion() {
+        function startNewTwentyQuestionQuiz() {
+            stopQuestionTimer();
+            state.questionIndex = 0;
+            state.quizCompleted = false;
+            state.questionHistory = [];
+            state.streak = 0;
+            state.correctCount = 0;
+            state.incorrectCount = 0;
+            updateScoreUI();
+
+            document.getElementById('quiz-summary-card').classList.add('hidden');
+            document.getElementById('quiz-question-card').classList.remove('hidden');
+
+            renderProgressDots();
+            loadQuestionAtIndex(0);
+        }
+
+        function renderProgressDots() {
+            const dotsContainer = document.getElementById('question-progress-dots');
+            dotsContainer.innerHTML = '';
+
+            for (let i = 0; i < QUIZ_TOTAL_QUESTIONS; i++) {
+                const dot = document.createElement('div');
+                dot.id = `q-dot-${i}`;
+                dot.textContent = i + 1;
+                dot.title = `Question ${i + 1}`;
+                dot.className = 'h-7 rounded-xl flex items-center justify-center text-xs font-extrabold border-2 bg-slate-100 border-slate-200 text-slate-500 transition-all';
+                dotsContainer.appendChild(dot);
+            }
+            refreshProgressDotsUI();
+        }
+
+        function refreshProgressDotsUI() {
+            for (let i = 0; i < QUIZ_TOTAL_QUESTIONS; i++) {
+                const dot = document.getElementById(`q-dot-${i}`);
+                if (!dot) continue;
+
+                const record = state.questionHistory[i];
+                const isCurrent = !state.quizCompleted && i === state.questionIndex;
+
+                let cls = 'h-7 rounded-xl flex items-center justify-center text-xs font-extrabold border-2 transition-all ';
+                if (record) {
+                    if (record.status === 'correct') {
+                        cls += 'bg-emerald-400 border-emerald-600 text-white';
+                    } else if (record.status === 'incorrect') {
+                        cls += 'bg-rose-400 border-rose-600 text-white';
+                    } else {
+                        cls += 'bg-amber-300 border-amber-500 text-amber-950';
+                    }
+                } else if (isCurrent) {
+                    cls += 'bg-indigo-600 border-indigo-800 text-white ring-2 ring-indigo-300 scale-105';
+                } else {
+                    cls += 'bg-slate-100 border-slate-200 text-slate-500';
+                }
+
+                dot.className = cls;
+            }
+        }
+
+        function loadQuestionAtIndex(idx) {
             const maxTable = state.quizMaxTable;
             let a, b;
 
@@ -784,7 +1150,23 @@
             } while (a === state.currentQuestion.a && b === state.currentQuestion.b);
 
             const answer = a * b;
-            state.currentQuestion = { a, b, answer, answered: false };
+            state.questionIndex = idx;
+            state.currentQuestion = {
+                qNumber: idx + 1,
+                a,
+                b,
+                answer,
+                answered: false,
+                firstAttemptWrong: false,
+                chosenAnswers: []
+            };
+
+            document.getElementById('q-progress-num').textContent = idx + 1;
+            document.getElementById('q-progress-total').textContent = QUIZ_TOTAL_QUESTIONS;
+
+            const isLastQuestion = idx === QUIZ_TOTAL_QUESTIONS - 1;
+            document.getElementById('next-btn-label').textContent = isLastQuestion ? 'Finish & See Summary' : 'Next Question';
+            document.getElementById('next-btn-icon').textContent = isLastQuestion ? '🏆' : '➡️';
 
             // Update DOM
             document.getElementById('q-num1').textContent = a;
@@ -797,11 +1179,15 @@
             document.getElementById('quiz-hint-container').classList.add('hidden');
 
             // Reset feedback banner
-            setFeedback('🦊', 'You can do it! Tap the right answer!', 'indigo');
+            setFeedback('🦊', `Question ${idx + 1} of ${QUIZ_TOTAL_QUESTIONS}: Tap the right answer!`, 'indigo');
 
             // Generate 4 distinct, kid-realistic multiple choice options
             const choices = buildMultipleChoices(a, b, answer);
             renderChoiceButtons(choices);
+            refreshProgressDotsUI();
+
+            // Start per-question timer & elapsed tracker
+            startQuestionTimer();
         }
 
         function buildMultipleChoices(a, b, correct) {
@@ -860,18 +1246,35 @@
 
         function handleChoiceClick(btnElement, chosenValue) {
             const q = state.currentQuestion;
-            if (q.answered) return;
+            if (q.answered || state.quizCompleted) return;
+
+            q.chosenAnswers.push(chosenValue);
 
             if (chosenValue === q.answer) {
                 // Correct Answer!
                 q.answered = true;
-                playSound('correct');
+                const elapsedSec = captureElapsedTime();
+                stopQuestionTimer();
+                updateTimerUI();
 
                 // Update stats
                 state.stars += 1;
                 state.streak += 1;
-                state.solved += 1;
+                state.correctCount += 1;
                 updateScoreUI();
+
+                // Record result for this question in the 20-question summary
+                state.questionHistory[state.questionIndex] = {
+                    qNumber: q.qNumber,
+                    a: q.a,
+                    b: q.b,
+                    correctAnswer: q.answer,
+                    userAnswer: chosenValue,
+                    wrongAttempts: q.chosenAnswers.filter(v => v !== q.answer),
+                    status: 'correct',
+                    timeTakenSec: Number(elapsedSec.toFixed(1))
+                };
+                refreshProgressDotsUI();
 
                 // Highlight winning button & answer slot
                 btnElement.className = 'py-4 sm:py-5 rounded-3xl font-extrabold text-3xl sm:text-4xl border-4 border-emerald-500 bg-emerald-400 text-white shadow-lg scale-105 transition-all';
@@ -890,7 +1293,7 @@
 
                 // Encouraging message & voice
                 const praise = praisePhrases[Math.floor(Math.random() * praisePhrases.length)];
-                setFeedback(praise.emoji, praise.text, 'emerald');
+                setFeedback(praise.emoji, `${praise.text} (${elapsedSec.toFixed(1)}s)`, 'emerald');
                 speakText(`${q.a} times ${q.b} is ${q.answer}! Great job!`);
 
                 // Launch playful confetti!
@@ -898,8 +1301,9 @@
 
             } else {
                 // Gentle Wrong Answer Feedback (Let them try again!)
-                playSound('wrong');
                 state.streak = 0;
+                state.incorrectCount += 1;
+                q.firstAttemptWrong = true;
                 updateScoreUI();
 
                 btnElement.disabled = true;
@@ -907,6 +1311,139 @@
 
                 const tryMsg = tryAgainPhrases[Math.floor(Math.random() * tryAgainPhrases.length)];
                 setFeedback(tryMsg.emoji, tryMsg.text, 'amber');
+            }
+        }
+
+        function advanceOrFinishQuiz() {
+            if (state.quizCompleted) {
+                showQuizSummary();
+                return;
+            }
+
+            const q = state.currentQuestion;
+            // If kid clicks Next before getting the right answer, record it as Incorrect with elapsed time taken
+            if (!q.answered) {
+                const elapsedSec = captureElapsedTime();
+                stopQuestionTimer();
+                const lastChosen = q.chosenAnswers.length > 0 ? q.chosenAnswers[q.chosenAnswers.length - 1] : null;
+
+                state.questionHistory[state.questionIndex] = {
+                    qNumber: q.qNumber,
+                    a: q.a,
+                    b: q.b,
+                    correctAnswer: q.answer,
+                    userAnswer: lastChosen,
+                    wrongAttempts: q.chosenAnswers.filter(v => v !== q.answer),
+                    status: 'incorrect',
+                    timeTakenSec: Number(elapsedSec.toFixed(1))
+                };
+                refreshProgressDotsUI();
+            }
+
+            if (state.questionIndex + 1 < QUIZ_TOTAL_QUESTIONS) {
+                loadQuestionAtIndex(state.questionIndex + 1);
+            } else {
+                showQuizSummary();
+            }
+        }
+
+        function showQuizSummary() {
+            stopQuestionTimer();
+            state.quizCompleted = true;
+            refreshProgressDotsUI();
+
+            document.getElementById('quiz-question-card').classList.add('hidden');
+            const summaryCard = document.getElementById('quiz-summary-card');
+            summaryCard.classList.remove('hidden');
+
+            const recordedItems = state.questionHistory.filter(Boolean);
+            const correctItems = recordedItems.filter(r => r.status === 'correct');
+            const incorrectItems = recordedItems.filter(r => r.status !== 'correct');
+
+            const totalCorrectQuestions = correctItems.length;
+            const totalIncorrectQuestions = incorrectItems.length;
+
+            const totalTimeSec = recordedItems.reduce((acc, r) => acc + r.timeTakenSec, 0);
+            const correctTimeSec = correctItems.reduce((acc, r) => acc + r.timeTakenSec, 0);
+            const incorrectTimeSec = incorrectItems.reduce((acc, r) => acc + r.timeTakenSec, 0);
+
+            const avgAllSec = recordedItems.length > 0 ? totalTimeSec / recordedItems.length : 0;
+            const avgCorrectSec = correctItems.length > 0 ? correctTimeSec / correctItems.length : 0;
+            const avgIncorrectSec = incorrectItems.length > 0 ? incorrectTimeSec / incorrectItems.length : 0;
+
+            // Trophy & encouraging message based on score
+            const trophyEl = document.getElementById('summary-trophy');
+            const headingEl = document.getElementById('summary-heading');
+            const subtitleEl = document.getElementById('summary-subtitle');
+
+            if (totalCorrectQuestions === QUIZ_TOTAL_QUESTIONS) {
+                trophyEl.textContent = '👑';
+                headingEl.textContent = '20 out of 20! Royal Math Champion!';
+                subtitleEl.textContent = 'Every single question solved! Look at your averages and per-question times below:';
+                triggerConfetti();
+            } else if (totalCorrectQuestions >= 15) {
+                trophyEl.textContent = '🏆';
+                headingEl.textContent = 'Amazing 20-Question Safari!';
+                subtitleEl.textContent = 'Super work! Check out your averages and time taken for each question:';
+                triggerConfetti();
+            } else {
+                trophyEl.textContent = '🌟';
+                headingEl.textContent = '20-Question Practice Complete!';
+                subtitleEl.textContent = 'Every question helps your brain grow! Review your averages and each question below:';
+            }
+
+            document.getElementById('summary-correct').textContent = `${totalCorrectQuestions} / ${QUIZ_TOTAL_QUESTIONS}`;
+            document.getElementById('summary-incorrect').textContent = `${totalIncorrectQuestions}`;
+            document.getElementById('summary-avg-all').textContent = `${avgAllSec.toFixed(1)}s`;
+            document.getElementById('summary-avg-correct').textContent = correctItems.length > 0 ? `${avgCorrectSec.toFixed(1)}s` : '—';
+            document.getElementById('summary-avg-incorrect').textContent = incorrectItems.length > 0 ? `${avgIncorrectSec.toFixed(1)}s` : '—';
+
+            // Populate all 20 question breakdown rows
+            const tbody = document.getElementById('summary-breakdown-body');
+            tbody.innerHTML = '';
+
+            for (let i = 0; i < QUIZ_TOTAL_QUESTIONS; i++) {
+                const rec = state.questionHistory[i];
+                const tr = document.createElement('tr');
+
+                if (!rec) {
+                    tr.className = 'bg-slate-50 text-slate-500';
+                    tr.innerHTML = `
+                        <td class="py-2.5 px-3 sm:px-4">${i + 1}</td>
+                        <td class="py-2.5 px-3 sm:px-4">—</td>
+                        <td class="py-2.5 px-3 sm:px-4">—</td>
+                        <td class="py-2.5 px-3 sm:px-4">Skipped</td>
+                        <td class="py-2.5 px-3 sm:px-4 text-right">0.0s</td>
+                    `;
+                    tbody.appendChild(tr);
+                    continue;
+                }
+
+                const isCorrect = rec.status === 'correct';
+                let statusBadge = '';
+                let answerText = '';
+
+                if (isCorrect) {
+                    tr.className = 'hover:bg-emerald-50/50 transition-colors';
+                    answerText = rec.wrongAttempts.length > 0
+                        ? `<span class="text-emerald-700">${rec.userAnswer}</span> <span class="text-xs text-rose-500">(tried ${rec.wrongAttempts.join(', ')})</span>`
+                        : `<span class="text-emerald-700">${rec.userAnswer}</span>`;
+                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">✅ Correct</span>`;
+                } else {
+                    tr.className = 'hover:bg-rose-50/50 transition-colors';
+                    const triedStr = rec.wrongAttempts.length > 0 ? rec.wrongAttempts.join(', ') : (rec.userAnswer ?? '—');
+                    answerText = `<span class="text-rose-600">${triedStr}</span> <span class="text-xs text-slate-500">(Ans: ${rec.correctAnswer})</span>`;
+                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300">❌ Incorrect</span>`;
+                }
+
+                tr.innerHTML = `
+                    <td class="py-2.5 px-3 sm:px-4 text-slate-500">${rec.qNumber}</td>
+                    <td class="py-2.5 px-3 sm:px-4 text-slate-800">${rec.a} × ${rec.b} = <span class="text-indigo-700">${rec.correctAnswer}</span></td>
+                    <td class="py-2.5 px-3 sm:px-4">${answerText}</td>
+                    <td class="py-2.5 px-3 sm:px-4">${statusBadge}</td>
+                    <td class="py-2.5 px-3 sm:px-4 text-right font-extrabold text-sky-700">${rec.timeTakenSec.toFixed(1)}s</td>
+                `;
+                tbody.appendChild(tr);
             }
         }
 
@@ -926,7 +1463,6 @@
         }
 
         function toggleQuizHint() {
-            playSound('pop');
             const hintBox = document.getElementById('quiz-hint-container');
             const hintText = document.getElementById('quiz-hint-text');
             const hintArray = document.getElementById('quiz-visual-array');
@@ -955,7 +1491,8 @@
         function updateScoreUI() {
             document.getElementById('total-stars').textContent = state.stars;
             document.getElementById('streak-count').textContent = state.streak;
-            document.getElementById('solved-count').textContent = state.solved;
+            document.getElementById('correct-count').textContent = state.correctCount;
+            document.getElementById('incorrect-count').textContent = state.incorrectCount;
         }
 
         function triggerConfetti() {
