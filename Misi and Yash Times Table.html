@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Times Table Safari (1-20) - Fun Multiplication for Kids!</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (super friendly, rounded font for kids) & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tone.js for playful sound effects without external audio files -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Canvas Confetti for celebratory star/confetti bursts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* Custom animations and kid-friendly typography */
+        body {
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #FEF9C3 0%, #E0F2FE 50%, #FCE7F3 100%);
+            min-height: 100vh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .bubbly-btn {
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+        }
+        .bubbly-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+        .bubbly-btn:active {
+            transform: translateY(2px) scale(0.97);
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(3deg); }
+        }
+        .float-icon {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0; }
+            70% { transform: scale(1.04); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: gentleShake 0.4s ease-in-out;
+        }
+
+        /* Custom scrollbar for visual dot box */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #93C5FD;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-12">
+
+    <!-- Top Header & Controls -->
+    <header class="max-w-5xl mx-auto pt-4 px-4 sm:px-6">
+        <div class="bg-white/90 backdrop-blur-md rounded-3xl shadow-lg border-4 border-sky-200 p-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
+            <!-- Brand Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-tr from-amber-400 to-orange-500 flex items-center justify-center text-white text-2xl sm:text-3xl shadow-md float-icon">
+                    🦁
+                </div>
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-sky-600 via-indigo-600 to-pink-600 bg-clip-text text-transparent">
+                        Times Table Safari
+                    </h1>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-500">
+                        Play &amp; Learn Multiplication 1 to 20!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Star Counter & Sound Toggle -->
+            <div class="flex items-center gap-3 ml-auto sm:ml-0">
+                <!-- Total Stars Badge -->
+                <div class="flex items-center gap-2 bg-amber-100 border-2 border-amber-300 px-3.5 py-2 rounded-2xl shadow-sm" title="Stars Earned">
+                    <span class="text-xl sm:text-2xl">⭐</span>
+                    <span id="total-stars" class="text-lg sm:text-xl font-bold text-amber-800">0</span>
+                </div>
+
+                <!-- Sound Effects Toggle -->
+                <button id="sound-toggle-btn" onclick="toggleSound()" class="bubbly-btn flex items-center gap-2 bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-300 text-emerald-800 font-bold px-3.5 py-2 rounded-2xl shadow-sm cursor-pointer" aria-label="Toggle Sound">
+                    <span id="sound-icon" class="text-xl">🔊</span>
+                    <span id="sound-label" class="hidden sm:inline text-sm">Sound On</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Big Mode Switcher Tabs -->
+        <nav class="mt-5 grid grid-cols-2 gap-3 sm:gap-5 max-w-2xl mx-auto" role="tablist">
+            <button id="tab-learn" onclick="switchMode('learn')" role="tab" aria-selected="true"
+                class="bubbly-btn py-3.5 sm:py-4 px-4 rounded-3xl font-bold text-lg sm:text-2xl flex items-center justify-center gap-2.5 shadow-md border-4 border-sky-400 bg-sky-500 text-white cursor-pointer">
+                <span class="text-2xl sm:text-3xl">📖</span>
+                <span>Learn Tables</span>
+            </button>
+
+            <button id="tab-practice" onclick="switchMode('practice')" role="tab" aria-selected="false"
+                class="bubbly-btn py-3.5 sm:py-4 px-4 rounded-3xl font-bold text-lg sm:text-2xl flex items-center justify-center gap-2.5 shadow-md border-4 border-purple-200 bg-white text-purple-700 hover:bg-purple-50 cursor-pointer">
+                <span class="text-2xl sm:text-3xl">🚀</span>
+                <span>Quiz Game</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-5xl mx-auto mt-6 px-4 sm:px-6">
+
+        <!-- ========================================================= -->
+        <!-- MODE 1: LEARN MODE                                        -->
+        <!-- ========================================================= -->
+        <section id="learn-section" class="space-y-6 animate-pop">
+            
+            <!-- Number Picker Card (1 to 20) -->
+            <div class="bg-white/95 rounded-3xl p-4 sm:p-6 shadow-lg border-4 border-amber-200">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-700 flex items-center gap-2">
+                        <span>🎯</span> Pick a Number (1 to 20):
+                    </h2>
+                    <!-- Toggle 1-10 vs 1-12 -->
+                    <div class="inline-flex bg-slate-100 p-1 rounded-2xl border-2 border-slate-200">
+                        <button id="range-10-btn" onclick="setMultiplierMax(10)" class="px-3 py-1 rounded-xl text-xs sm:text-sm font-bold bg-sky-500 text-white shadow-sm transition cursor-pointer">
+                            Up to × 10
+                        </button>
+                        <button id="range-12-btn" onclick="setMultiplierMax(12)" class="px-3 py-1 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                            Up to × 12
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 1 to 20 Colorful Number Grid -->
+                <div id="number-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2 sm:gap-2.5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Table Display & Visual Array Helper Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Left/Main Column: Multiplication Table Rows -->
+                <div class="lg:col-span-7 bg-white/95 rounded-3xl p-4 sm:p-6 shadow-lg border-4 border-sky-200">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b-2 border-dashed border-sky-100">
+                        <div class="flex items-center gap-3">
+                            <span id="selected-table-badge" class="w-12 h-12 rounded-2xl bg-sky-500 text-white font-extrabold text-2xl flex items-center justify-center shadow-md">
+                                2
+                            </span>
+                            <div>
+                                <h3 id="table-heading" class="text-xl sm:text-2xl font-bold text-slate-800">
+                                    Table of 2
+                                </h3>
+                                <p class="text-xs sm:text-sm font-semibold text-slate-500">
+                                    Tap any row to hear &amp; see it!
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Read Whole Table Button -->
+                        <button id="read-all-btn" onclick="toggleReadWholeTable()" class="bubbly-btn bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold px-4 py-2.5 rounded-2xl shadow-md border-2 border-amber-500 flex items-center gap-2 text-sm sm:text-base cursor-pointer">
+                            <span id="read-all-icon">🗣️</span>
+                            <span id="read-all-text">Read All</span>
+                        </button>
+                    </div>
+
+                    <!-- Rows Container -->
+                    <div id="table-rows-container" class="space-y-2.5">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Right Column: Visual Dot/Group Array Helper -->
+                <div class="lg:col-span-5 bg-white/95 rounded-3xl p-5 sm:p-6 shadow-lg border-4 border-pink-200 lg:sticky lg:top-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-lg sm:text-xl font-bold text-pink-700 flex items-center gap-2">
+                            <span>👀</span> Picture Helper
+                        </h3>
+                        <span id="visual-emoji-badge" class="text-2xl bg-pink-100 px-2.5 py-1 rounded-xl">🍎</span>
+                    </div>
+                    <p id="visual-caption" class="text-base sm:text-lg font-bold text-slate-700 bg-pink-50 border-2 border-pink-200 rounded-2xl p-3 text-center mb-4">
+                        2 groups of 3 = 6
+                    </p>
+
+                    <!-- Visual Array Box -->
+                    <div id="visual-array-box" class="bg-gradient-to-b from-sky-50 to-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 min-h-[220px] max-h-[380px] overflow-y-auto flex flex-col gap-2.5 justify-center">
+                        <!-- Groups of visual items rendered here -->
+                    </div>
+
+                    <p class="text-xs text-center font-semibold text-slate-400 mt-3">
+                        Tip: Multiplication is just adding equal groups!
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODE 2: PRACTICE / QUIZ MODE                              -->
+        <!-- ========================================================= -->
+        <section id="practice-section" class="hidden space-y-6 animate-pop">
+            
+            <!-- Quiz Range Toggle & Score Bar -->
+            <div class="bg-white/95 rounded-3xl p-4 sm:p-5 shadow-lg border-4 border-purple-200 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="font-bold text-slate-700 text-base sm:text-lg flex items-center gap-1.5">
+                        <span>🎲</span> Random Mix:
+                    </span>
+                    <div class="inline-flex bg-purple-100 p-1.5 rounded-2xl border-2 border-purple-200 gap-1">
+                        <button id="quiz-range-20-btn" type="button" onclick="setQuizMaxRange(20)" class="bubbly-btn px-3.5 py-1.5 rounded-xl text-sm sm:text-base font-bold bg-purple-600 text-white shadow-sm cursor-pointer">
+                            🚀 1 to 20
+                        </button>
+                        <button id="quiz-range-10-btn" type="button" onclick="setQuizMaxRange(10)" class="bubbly-btn px-3.5 py-1.5 rounded-xl text-sm sm:text-base font-bold text-purple-800 hover:bg-purple-200/70 cursor-pointer">
+                            🌟 1 to 10
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Streak & Score Pill -->
+                <div class="flex items-center gap-3">
+                    <div class="bg-orange-100 border-2 border-orange-300 px-3.5 py-1.5 rounded-2xl flex items-center gap-1.5">
+                        <span class="text-lg">🔥</span>
+                        <span class="text-sm font-bold text-orange-800">Streak: <span id="streak-count" class="text-base">0</span></span>
+                    </div>
+                    <div class="bg-emerald-100 border-2 border-emerald-300 px-3.5 py-1.5 rounded-2xl flex items-center gap-1.5">
+                        <span class="text-lg">✅</span>
+                        <span class="text-sm font-bold text-emerald-800">Solved: <span id="solved-count" class="text-base">0</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Question Card -->
+            <div class="max-w-2xl mx-auto bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-indigo-200 text-center relative overflow-hidden">
+                
+                <!-- Top Action Row inside Question Card: Read Question & Hint -->
+                <div class="flex items-center justify-between mb-4">
+                    <button onclick="speakCurrentQuestion()" class="bubbly-btn bg-sky-100 hover:bg-sky-200 text-sky-800 border-2 border-sky-300 font-bold px-3.5 py-2 rounded-2xl text-sm flex items-center gap-1.5 cursor-pointer" title="Listen to question">
+                        <span>🔊</span> Read
+                    </button>
+
+                    <button id="hint-btn" onclick="toggleQuizHint()" class="bubbly-btn bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-300 font-bold px-3.5 py-2 rounded-2xl text-sm flex items-center gap-1.5 cursor-pointer">
+                        <span>💡</span> Need a Hint?
+                    </button>
+                </div>
+
+                <!-- Friendly Mascot & Encouraging Feedback Banner -->
+                <div id="feedback-banner" class="min-h-[52px] flex items-center justify-center mb-3">
+                    <div class="inline-flex items-center gap-2 bg-indigo-50 border-2 border-indigo-200 px-4 py-2 rounded-2xl text-indigo-800 font-bold text-base sm:text-lg">
+                        <span id="mascot-emoji" class="text-2xl">🦊</span>
+                        <span id="feedback-text">You can do it! Pick the right answer!</span>
+                    </div>
+                </div>
+
+                <!-- Big Math Question Display -->
+                <div id="question-box" class="my-6 py-6 px-4 rounded-3xl bg-gradient-to-r from-sky-100 via-indigo-100 to-purple-100 border-4 border-indigo-200 shadow-inner">
+                    <div class="text-5xl sm:text-6xl font-extrabold text-slate-800 tracking-wide flex items-center justify-center gap-3 sm:gap-5">
+                        <span id="q-num1" class="text-sky-600">2</span>
+                        <span class="text-pink-500">×</span>
+                        <span id="q-num2" class="text-purple-600">4</span>
+                        <span class="text-slate-400">=</span>
+                        <span id="q-answer-slot" class="inline-block min-w-[80px] px-3 py-1 rounded-2xl bg-white border-4 border-dashed border-indigo-300 text-indigo-600">?</span>
+                    </div>
+                </div>
+
+                <!-- Gentle Visual Hint Container (Hidden until Hint button clicked) -->
+                <div id="quiz-hint-container" class="hidden mb-6 bg-amber-50/90 border-2 border-amber-300 rounded-2xl p-4 text-left animate-pop">
+                    <div class="flex items-center justify-between mb-2">
+                        <span id="quiz-hint-text" class="font-bold text-amber-900 text-sm sm:text-base">
+                            Count 2 groups of 4:
+                        </span>
+                        <button onclick="toggleQuizHint()" class="text-xs font-bold text-amber-700 underline cursor-pointer">Hide</button>
+                    </div>
+                    <div id="quiz-visual-array" class="flex flex-col gap-2 max-h-[200px] overflow-y-auto p-2 bg-white rounded-xl border border-amber-200">
+                        <!-- Visual dots for hint -->
+                    </div>
+                </div>
+
+                <!-- 4 Big Multiple Choice Buttons -->
+                <div id="choices-grid" class="grid grid-cols-2 gap-3.5 sm:gap-5">
+                    <!-- 4 buttons injected via JS -->
+                </div>
+
+                <!-- Next Question Button (Appears after answering correctly or lets kid skip) -->
+                <div class="mt-6 flex justify-center">
+                    <button id="next-question-btn" onclick="generateQuestion()" class="bubbly-btn bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-extrabold text-lg sm:text-xl px-8 py-3.5 rounded-3xl shadow-lg border-4 border-emerald-200 flex items-center gap-2 cursor-pointer">
+                        <span>Next Question</span>
+                        <span>➡️</span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Non-Intrusive Toast Message Box (Replaces any alert) -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+        <div id="toast-content" class="bg-slate-800 text-white font-bold px-5 py-3 rounded-2xl shadow-xl text-sm sm:text-base flex items-center gap-2">
+            <span>✨</span>
+            <span id="toast-text">Message</span>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           STATE & CONFIGURATION
+           ========================================================================== */
+        const state = {
+            mode: 'learn',              // 'learn' | 'practice'
+            selectedTable: 2,           // 1 to 20
+            multiplierMax: 10,          // 10 or 12
+            quizMaxTable: 20,           // 20 (Random 1-20 default) or 10 (Random 1-10)
+            activeRowMultiplier: 3,     // Highlighted row in Learn mode for visual helper
+            soundEnabled: true,
+            isReadingAll: false,
+            readAllTimeout: null,
+            stars: 0,
+            streak: 0,
+            solved: 0,
+            currentQuestion: {
+                a: 2,
+                b: 4,
+                answer: 8,
+                answered: false
+            }
+        };
+
+        // Cheerful color palettes for the 1–20 buttons
+        const buttonColors = [
+            'bg-rose-400 border-rose-500 text-white',
+            'bg-orange-400 border-orange-500 text-white',
+            'bg-amber-400 border-amber-500 text-amber-950',
+            'bg-lime-400 border-lime-500 text-lime-950',
+            'bg-emerald-400 border-emerald-500 text-white',
+            'bg-teal-400 border-teal-500 text-white',
+            'bg-cyan-400 border-cyan-500 text-cyan-950',
+            'bg-sky-400 border-sky-500 text-white',
+            'bg-indigo-400 border-indigo-500 text-white',
+            'bg-purple-400 border-purple-500 text-white'
+        ];
+
+        // Kid-friendly emojis for the visual group array helper
+        const visualEmojis = ['🍎', '⭐', '🍓', '🐶', '🚀', '🍪', '🎈', '🐢', '🍉', '🦋'];
+
+        // Encouraging feedback phrases
+        const praisePhrases = [
+            { emoji: '🦁', text: 'Roar-some job! You nailed it!' },
+            { emoji: '🌟', text: 'Superstar! That is completely right!' },
+            { emoji: '🦄', text: 'Magical math skills! Keep going!' },
+            { emoji: '🚀', text: 'Blast off! You are a math whiz!' },
+            { emoji: '🎉', text: 'Yay! Amazing answer!' },
+            { emoji: '🐼', text: 'High five! You got it!' }
+        ];
+
+        const tryAgainPhrases = [
+            { emoji: '🦊', text: 'Almost! Give another button a tap!' },
+            { emoji: '🦉', text: 'Good try! Use the Hint button if you want!' },
+            { emoji: '🐶', text: 'Not quite! Let’s try another one!' },
+            { emoji: '🐸', text: 'Hop to another answer—you’ve got this!' }
+        ];
+
+        /* ==========================================================================
+           AUDIO ENGINE (Tone.js Synthesizer + Web Speech API)
+           ========================================================================== */
+        let synth = null;
+
+        function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                try {
+                    synth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.02, decay: 0.15, sustain: 0.1, release: 0.4 }
+                    }).toDestination();
+                    synth.volume.value = -8;
+                } catch (e) {
+                    console.warn('Audio context init skipped:', e);
+                }
+            }
+        }
+
+        function playSound(type) {
+            if (!state.soundEnabled) return;
+            initAudio();
+            if (!synth) return;
+
+            try {
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                const now = Tone.now();
+                if (type === 'pop') {
+                    synth.triggerAttackRelease('C5', '32n', now);
+                } else if (type === 'select') {
+                    synth.triggerAttackRelease(['E5', 'G5'], '16n', now);
+                } else if (type === 'correct') {
+                    synth.triggerAttackRelease('C5', '16n', now);
+                    synth.triggerAttackRelease('E5', '16n', now + 0.09);
+                    synth.triggerAttackRelease('G5', '16n', now + 0.18);
+                    synth.triggerAttackRelease('C6', '8n', now + 0.27);
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease('E4', '16n', now);
+                    synth.triggerAttackRelease('C4', '8n', now + 0.12);
+                }
+            } catch (e) {
+                // Fail silently if browser blocks audio
+            }
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            const icon = document.getElementById('sound-icon');
+            const label = document.getElementById('sound-label');
+
+            if (state.soundEnabled) {
+                icon.textContent = '🔊';
+                label.textContent = 'Sound On';
+                btn.classList.remove('bg-slate-200', 'border-slate-300', 'text-slate-600');
+                btn.classList.add('bg-emerald-100', 'border-emerald-300', 'text-emerald-800');
+                playSound('pop');
+            } else {
+                stopReadingAll();
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                icon.textContent = '🔇';
+                label.textContent = 'Muted';
+                btn.classList.remove('bg-emerald-100', 'border-emerald-300', 'text-emerald-800');
+                btn.classList.add('bg-slate-200', 'border-slate-300', 'text-slate-600');
+            }
+        }
+
+        function speakText(text, onEndCallback = null) {
+            if (!state.soundEnabled) {
+                if (onEndCallback) onEndCallback();
+                return;
+            }
+            if (!('speechSynthesis' in window)) {
+                showToast('Voice reading is not supported in this browser.');
+                if (onEndCallback) onEndCallback();
+                return;
+            }
+
+            try {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.92;  // Slightly slower and clearer for young kids
+                utterance.pitch = 1.12; // Warm, friendly pitch
+                if (onEndCallback) {
+                    utterance.onend = onEndCallback;
+                    utterance.onerror = onEndCallback;
+                }
+                window.speechSynthesis.speak(utterance);
+            } catch (e) {
+                if (onEndCallback) onEndCallback();
+            }
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-text');
+            text.textContent = msg;
+            box.classList.remove('opacity-0');
+            setTimeout(() => {
+                box.classList.add('opacity-0');
+            }, 2500);
+        }
+
+        /* ==========================================================================
+           NAVIGATION & TABS
+           ========================================================================== */
+        function switchMode(newMode) {
+            playSound('pop');
+            stopReadingAll();
+            state.mode = newMode;
+
+            const learnSection = document.getElementById('learn-section');
+            const practiceSection = document.getElementById('practice-section');
+            const tabLearn = document.getElementById('tab-learn');
+            const tabPractice = document.getElementById('tab-practice');
+
+            if (newMode === 'learn') {
+                learnSection.classList.remove('hidden');
+                practiceSection.classList.add('hidden');
+
+                tabLearn.className = 'bubbly-btn py-3.5 sm:py-4 px-4 rounded-3xl font-bold text-lg sm:text-2xl flex items-center justify-center gap-2.5 shadow-md border-4 border-sky-400 bg-sky-500 text-white cursor-pointer';
+                tabLearn.setAttribute('aria-selected', 'true');
+
+                tabPractice.className = 'bubbly-btn py-3.5 sm:py-4 px-4 rounded-3xl font-bold text-lg sm:text-2xl flex items-center justify-center gap-2.5 shadow-md border-4 border-purple-200 bg-white text-purple-700 hover:bg-purple-50 cursor-pointer';
+                tabPractice.setAttribute('aria-selected', 'false');
+            } else {
+                learnSection.classList.add('hidden');
+                practiceSection.classList.remove('hidden');
+
+                tabPractice.className = 'bubbly-btn py-3.5 sm:py-4 px-4 rounded-3xl font-bold text-lg sm:text-2xl flex items-center justify-center gap-2.5 shadow-md border-4 border-purple-500 bg-purple-600 text-white cursor-pointer';
+                tabPractice.setAttribute('aria-selected', 'true');
+
+                tabLearn.className = 'bubbly-btn py-3.5 sm:py-4 px-4 rounded-3xl font-bold text-lg sm:text-2xl flex items-center justify-center gap-2.5 shadow-md border-4 border-sky-200 bg-white text-sky-700 hover:bg-sky-50 cursor-pointer';
+                tabLearn.setAttribute('aria-selected', 'false');
+
+                generateQuestion();
+            }
+        }
+
+        /* ==========================================================================
+           LEARN MODE LOGIC
+           ========================================================================== */
+        function renderNumberGrid() {
+            const grid = document.getElementById('number-grid');
+            grid.innerHTML = '';
+
+            for (let num = 1; num <= 20; num++) {
+                const isSelected = num === state.selectedTable;
+                const colorClass = buttonColors[(num - 1) % buttonColors.length];
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = num;
+                btn.onclick = () => selectTable(num);
+
+                btn.className = `bubbly-btn py-2.5 sm:py-3 rounded-2xl font-extrabold text-lg sm:text-xl border-b-4 shadow-sm cursor-pointer ${colorClass} ${
+                    isSelected ? 'ring-4 ring-slate-800 scale-105' : 'opacity-90 hover:opacity-100'
+                }`;
+                grid.appendChild(btn);
+            }
+        }
+
+        function selectTable(num) {
+            stopReadingAll();
+            playSound('select');
+            state.selectedTable = num;
+            if (state.activeRowMultiplier > state.multiplierMax) {
+                state.activeRowMultiplier = 1;
+            }
+            renderNumberGrid();
+            renderTableRows();
+            updateVisualHelper(state.selectedTable, state.activeRowMultiplier);
+            speakText(`Table of ${num}`);
+        }
+
+        function setMultiplierMax(maxVal) {
+            stopReadingAll();
+            playSound('pop');
+            state.multiplierMax = maxVal;
+
+            const btn10 = document.getElementById('range-10-btn');
+            const btn12 = document.getElementById('range-12-btn');
+
+            if (maxVal === 10) {
+                btn10.className = 'px-3 py-1 rounded-xl text-xs sm:text-sm font-bold bg-sky-500 text-white shadow-sm transition cursor-pointer';
+                btn12.className = 'px-3 py-1 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+            } else {
+                btn12.className = 'px-3 py-1 rounded-xl text-xs sm:text-sm font-bold bg-sky-500 text-white shadow-sm transition cursor-pointer';
+                btn10.className = 'px-3 py-1 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+            }
+
+            if (state.activeRowMultiplier > maxVal) {
+                state.activeRowMultiplier = maxVal;
+            }
+            renderTableRows();
+            updateVisualHelper(state.selectedTable, state.activeRowMultiplier);
+        }
+
+        function renderTableRows() {
+            const container = document.getElementById('table-rows-container');
+            const heading = document.getElementById('table-heading');
+            const badge = document.getElementById('selected-table-badge');
+
+            const t = state.selectedTable;
+            heading.textContent = `Table of ${t}`;
+            badge.textContent = t;
+            container.innerHTML = '';
+
+            for (let i = 1; i <= state.multiplierMax; i++) {
+                const product = t * i;
+                const isActive = i === state.activeRowMultiplier;
+
+                const row = document.createElement('div');
+                row.id = `table-row-${i}`;
+                row.onclick = () => {
+                    stopReadingAll();
+                    highlightRowAndSpeak(t, i, product);
+                };
+
+                row.className = `bubbly-btn flex items-center justify-between px-4 py-2.5 sm:py-3 rounded-2xl border-2 cursor-pointer transition-colors ${
+                    isActive
+                        ? 'bg-amber-100 border-amber-400 shadow-md'
+                        : 'bg-slate-50/90 hover:bg-sky-50 border-slate-200'
+                }`;
+
+                row.innerHTML = `
+                    <div class="flex items-center gap-2 sm:gap-3 text-xl sm:text-2xl font-extrabold">
+                        <span class="text-sky-600 w-8 text-right">${t}</span>
+                        <span class="text-pink-500">×</span>
+                        <span class="text-purple-600 w-7 text-center">${i}</span>
+                        <span class="text-slate-400">=</span>
+                        <span class="text-emerald-600 bg-white px-3 py-0.5 rounded-xl border-2 border-emerald-200 shadow-xs min-w-[54px] text-center">${product}</span>
+                    </div>
+                    <button type="button" aria-label="Read aloud ${t} times ${i} equals ${product}"
+                        class="w-10 h-10 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center text-lg shadow-xs">
+                        🔊
+                    </button>
+                `;
+
+                container.appendChild(row);
+            }
+        }
+
+        function highlightRowAndSpeak(t, i, product, onComplete = null) {
+            state.activeRowMultiplier = i;
+            renderTableRows();
+            updateVisualHelper(t, i);
+            speakText(`${t} times ${i} equals ${product}`, onComplete);
+        }
+
+        function toggleReadWholeTable() {
+            if (state.isReadingAll) {
+                stopReadingAll();
+                return;
+            }
+            if (!state.soundEnabled) {
+                toggleSound();
+            }
+
+            state.isReadingAll = true;
+            updateReadAllButtonUI(true);
+
+            let currentIdx = 1;
+            const maxIdx = state.multiplierMax;
+            const tableNum = state.selectedTable;
+
+            function readNext() {
+                if (!state.isReadingAll || currentIdx > maxIdx) {
+                    stopReadingAll();
+                    return;
+                }
+                const product = tableNum * currentIdx;
+                highlightRowAndSpeak(tableNum, currentIdx, product, () => {
+                    if (!state.isReadingAll) return;
+                    currentIdx++;
+                    state.readAllTimeout = setTimeout(readNext, 350);
+                });
+            }
+
+            readNext();
+        }
+
+        function stopReadingAll() {
+            state.isReadingAll = false;
+            if (state.readAllTimeout) {
+                clearTimeout(state.readAllTimeout);
+                state.readAllTimeout = null;
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            updateReadAllButtonUI(false);
+        }
+
+        function updateReadAllButtonUI(reading) {
+            const btn = document.getElementById('read-all-btn');
+            const icon = document.getElementById('read-all-icon');
+            const text = document.getElementById('read-all-text');
+            if (!btn) return;
+
+            if (reading) {
+                icon.textContent = '⏹️';
+                text.textContent = 'Stop';
+                btn.classList.remove('bg-amber-400', 'hover:bg-amber-500', 'border-amber-500');
+                btn.classList.add('bg-rose-400', 'hover:bg-rose-500', 'border-rose-500', 'text-white');
+            } else {
+                icon.textContent = '🗣️';
+                text.textContent = 'Read All';
+                btn.classList.add('bg-amber-400', 'hover:bg-amber-500', 'border-amber-500', 'text-amber-950');
+                btn.classList.remove('bg-rose-400', 'hover:bg-rose-500', 'border-rose-500', 'text-white');
+            }
+        }
+
+        /* ==========================================================================
+           VISUAL DOT / GROUP ARRAY HELPER (Shared by Learn Mode & Quiz Hint)
+           ========================================================================== */
+        function renderVisualGroups(containerEl, groups, itemsPerGroup, emoji) {
+            containerEl.innerHTML = '';
+
+            // For very large numbers (e.g. 20 x 12 = 240), render compact colorful dots so it stays super crisp and readable
+            const totalItems = groups * itemsPerGroup;
+            const useCompactDots = totalItems > 100;
+
+            for (let g = 0; g < groups; g++) {
+                const groupRow = document.createElement('div');
+                groupRow.className = 'flex items-center gap-2 bg-white/90 px-2.5 py-1.5 rounded-xl border border-indigo-100 shadow-2xs';
+
+                const label = document.createElement('span');
+                label.className = 'text-xs font-extrabold text-indigo-400 w-6 shrink-0';
+                label.textContent = `#${g + 1}`;
+                groupRow.appendChild(label);
+
+                const itemsWrap = document.createElement('div');
+                itemsWrap.className = 'flex flex-wrap gap-1 items-center';
+
+                for (let item = 0; item < itemsPerGroup; item++) {
+                    if (useCompactDots) {
+                        const dot = document.createElement('span');
+                        dot.className = 'w-3 h-3 rounded-full bg-gradient-to-tr from-pink-500 to-amber-400 inline-block';
+                        itemsWrap.appendChild(dot);
+                    } else {
+                        const span = document.createElement('span');
+                        span.className = totalItems > 50 ? 'text-sm leading-none' : 'text-lg sm:text-xl leading-none';
+                        span.textContent = emoji;
+                        itemsWrap.appendChild(span);
+                    }
+                }
+
+                groupRow.appendChild(itemsWrap);
+                containerEl.appendChild(groupRow);
+            }
+        }
+
+        function updateVisualHelper(a, b) {
+            const box = document.getElementById('visual-array-box');
+            const caption = document.getElementById('visual-caption');
+            const emojiBadge = document.getElementById('visual-emoji-badge');
+
+            const emoji = visualEmojis[(a - 1) % visualEmojis.length];
+            const product = a * b;
+
+            emojiBadge.textContent = emoji;
+            caption.textContent = `${a} ${a === 1 ? 'group' : 'groups'} of ${b} = ${product}`;
+
+            renderVisualGroups(box, a, b, emoji);
+        }
+
+        /* ==========================================================================
+           PRACTICE / QUIZ MODE LOGIC
+           ========================================================================== */
+        function setQuizMaxRange(maxTable) {
+            playSound('pop');
+            state.quizMaxTable = maxTable;
+            state.streak = 0;
+            updateScoreUI();
+
+            const btn20 = document.getElementById('quiz-range-20-btn');
+            const btn10 = document.getElementById('quiz-range-10-btn');
+
+            if (maxTable === 20) {
+                btn20.className = 'bubbly-btn px-3.5 py-1.5 rounded-xl text-sm sm:text-base font-bold bg-purple-600 text-white shadow-sm cursor-pointer';
+                btn10.className = 'bubbly-btn px-3.5 py-1.5 rounded-xl text-sm sm:text-base font-bold text-purple-800 hover:bg-purple-200/70 cursor-pointer';
+            } else {
+                btn10.className = 'bubbly-btn px-3.5 py-1.5 rounded-xl text-sm sm:text-base font-bold bg-purple-600 text-white shadow-sm cursor-pointer';
+                btn20.className = 'bubbly-btn px-3.5 py-1.5 rounded-xl text-sm sm:text-base font-bold text-purple-800 hover:bg-purple-200/70 cursor-pointer';
+            }
+
+            generateQuestion();
+        }
+
+        function generateQuestion() {
+            const maxTable = state.quizMaxTable;
+            let a, b;
+
+            // Pick random factors across 1..maxTable and 1..multiplierMax, avoiding back-to-back repeats
+            do {
+                a = Math.floor(Math.random() * maxTable) + 1;
+                b = Math.floor(Math.random() * state.multiplierMax) + 1;
+            } while (a === state.currentQuestion.a && b === state.currentQuestion.b);
+
+            const answer = a * b;
+            state.currentQuestion = { a, b, answer, answered: false };
+
+            // Update DOM
+            document.getElementById('q-num1').textContent = a;
+            document.getElementById('q-num2').textContent = b;
+            const answerSlot = document.getElementById('q-answer-slot');
+            answerSlot.textContent = '?';
+            answerSlot.className = 'inline-block min-w-[80px] px-3 py-1 rounded-2xl bg-white border-4 border-dashed border-indigo-300 text-indigo-600';
+
+            // Hide hint container for fresh question
+            document.getElementById('quiz-hint-container').classList.add('hidden');
+
+            // Reset feedback banner
+            setFeedback('🦊', 'You can do it! Tap the right answer!', 'indigo');
+
+            // Generate 4 distinct, kid-realistic multiple choice options
+            const choices = buildMultipleChoices(a, b, answer);
+            renderChoiceButtons(choices);
+        }
+
+        function buildMultipleChoices(a, b, correct) {
+            const options = new Set([correct]);
+
+            // Add plausible nearby multiples (e.g., off by one group) so kids genuinely think
+            const candidates = [
+                correct + a,
+                correct - a,
+                correct + b,
+                correct - b,
+                correct + 1,
+                correct - 1,
+                correct + 2,
+                correct + 10
+            ].filter(n => n > 0 && n !== correct);
+
+            // Shuffle candidates
+            candidates.sort(() => Math.random() - 0.5);
+
+            for (const cand of candidates) {
+                if (options.size < 4) {
+                    options.add(cand);
+                }
+            }
+
+            // Fallback random options if still fewer than 4
+            while (options.size < 4) {
+                const rand = Math.max(1, correct + Math.floor(Math.random() * 15) - 7);
+                options.add(rand);
+            }
+
+            return Array.from(options).sort(() => Math.random() - 0.5);
+        }
+
+        function renderChoiceButtons(choices) {
+            const grid = document.getElementById('choices-grid');
+            grid.innerHTML = '';
+
+            const btnStyles = [
+                'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-800',
+                'bg-purple-50 hover:bg-purple-100 border-purple-300 text-purple-800',
+                'bg-amber-50 hover:bg-amber-100 border-amber-300 text-amber-900',
+                'bg-pink-50 hover:bg-pink-100 border-pink-300 text-pink-800'
+            ];
+
+            choices.forEach((val, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = val;
+                btn.className = `bubbly-btn py-4 sm:py-5 rounded-3xl font-extrabold text-3xl sm:text-4xl border-4 shadow-md cursor-pointer transition-all ${btnStyles[idx % btnStyles.length]}`;
+                btn.onclick = () => handleChoiceClick(btn, val);
+                grid.appendChild(btn);
+            });
+        }
+
+        function handleChoiceClick(btnElement, chosenValue) {
+            const q = state.currentQuestion;
+            if (q.answered) return;
+
+            if (chosenValue === q.answer) {
+                // Correct Answer!
+                q.answered = true;
+                playSound('correct');
+
+                // Update stats
+                state.stars += 1;
+                state.streak += 1;
+                state.solved += 1;
+                updateScoreUI();
+
+                // Highlight winning button & answer slot
+                btnElement.className = 'py-4 sm:py-5 rounded-3xl font-extrabold text-3xl sm:text-4xl border-4 border-emerald-500 bg-emerald-400 text-white shadow-lg scale-105 transition-all';
+                const answerSlot = document.getElementById('q-answer-slot');
+                answerSlot.textContent = q.answer;
+                answerSlot.className = 'inline-block min-w-[80px] px-3 py-1 rounded-2xl bg-emerald-400 border-4 border-emerald-500 text-white animate-pop';
+
+                // Disable other buttons gently
+                const allBtns = document.querySelectorAll('#choices-grid button');
+                allBtns.forEach(b => {
+                    if (b !== btnElement) {
+                        b.disabled = true;
+                        b.classList.add('opacity-45');
+                    }
+                });
+
+                // Encouraging message & voice
+                const praise = praisePhrases[Math.floor(Math.random() * praisePhrases.length)];
+                setFeedback(praise.emoji, praise.text, 'emerald');
+                speakText(`${q.a} times ${q.b} is ${q.answer}! Great job!`);
+
+                // Launch playful confetti!
+                triggerConfetti();
+
+            } else {
+                // Gentle Wrong Answer Feedback (Let them try again!)
+                playSound('wrong');
+                state.streak = 0;
+                updateScoreUI();
+
+                btnElement.disabled = true;
+                btnElement.className = 'py-4 sm:py-5 rounded-3xl font-extrabold text-3xl sm:text-4xl border-4 border-rose-300 bg-rose-100 text-rose-400 opacity-60 animate-shake cursor-not-allowed';
+
+                const tryMsg = tryAgainPhrases[Math.floor(Math.random() * tryAgainPhrases.length)];
+                setFeedback(tryMsg.emoji, tryMsg.text, 'amber');
+            }
+        }
+
+        function setFeedback(emoji, text, theme) {
+            const banner = document.getElementById('feedback-banner');
+            const colorMap = {
+                indigo: 'bg-indigo-50 border-indigo-200 text-indigo-800',
+                emerald: 'bg-emerald-100 border-emerald-400 text-emerald-900',
+                amber: 'bg-amber-100 border-amber-300 text-amber-900'
+            };
+            banner.innerHTML = `
+                <div class="inline-flex items-center gap-2 border-2 px-4 py-2 rounded-2xl font-bold text-base sm:text-lg animate-pop ${colorMap[theme] || colorMap.indigo}">
+                    <span class="text-2xl">${emoji}</span>
+                    <span>${text}</span>
+                </div>
+            `;
+        }
+
+        function toggleQuizHint() {
+            playSound('pop');
+            const hintBox = document.getElementById('quiz-hint-container');
+            const hintText = document.getElementById('quiz-hint-text');
+            const hintArray = document.getElementById('quiz-visual-array');
+
+            if (!hintBox.classList.contains('hidden')) {
+                hintBox.classList.add('hidden');
+                return;
+            }
+
+            const { a, b } = state.currentQuestion;
+            const emoji = visualEmojis[(a - 1) % visualEmojis.length];
+            hintText.textContent = `💡 Count ${a} ${a === 1 ? 'group' : 'groups'} of ${b} ${emoji}:`;
+            renderVisualGroups(hintArray, a, b, emoji);
+            hintBox.classList.remove('hidden');
+        }
+
+        function speakCurrentQuestion() {
+            const { a, b, answer, answered } = state.currentQuestion;
+            if (answered) {
+                speakText(`${a} times ${b} equals ${answer}`);
+            } else {
+                speakText(`What is ${a} times ${b}?`);
+            }
+        }
+
+        function updateScoreUI() {
+            document.getElementById('total-stars').textContent = state.stars;
+            document.getElementById('streak-count').textContent = state.streak;
+            document.getElementById('solved-count').textContent = state.solved;
+        }
+
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 55,
+                    spread: 70,
+                    origin: { y: 0.65 },
+                    colors: ['#38BDF8', '#FACC15', '#F472B6', '#34D399', '#A78BFA']
+                });
+            }
+        }
+
+        /* ==========================================================================
+           INITIALIZATION
+           ========================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            renderNumberGrid();
+            renderTableRows();
+            updateVisualHelper(state.selectedTable, state.activeRowMultiplier);
+        });
+    </script>
+</body>
+</html>
