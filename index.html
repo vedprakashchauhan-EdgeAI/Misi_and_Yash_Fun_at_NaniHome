@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Times Table Safari (1-20) - Fun Multiplication for Kids!</title>
+  <title>Safari Learning Hub (1-20 Maths & English Quiz)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,13 +18,6 @@
     h1, h2, h3, .font-display {
       font-family: 'Fredoka', sans-serif;
     }
-    .card-pop {
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .card-pop:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.14);
-    }
     .btn-bouncy {
       transition: transform 0.12s ease, filter 0.15s ease;
     }
@@ -32,21 +25,21 @@
       transform: scale(0.96);
     }
     @keyframes popIn {
-      0% { transform: scale(0.92); opacity: 0; }
+      0% { transform: scale(0.94); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
     .animate-pop {
-      animation: popIn 0.22s ease-out forwards;
+      animation: popIn 0.2s ease-out forwards;
     }
     .confetti-piece {
       position: fixed;
       top: -12px;
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       border-radius: 3px;
       z-index: 60;
       pointer-events: none;
-      animation: fall 2.2s linear forwards;
+      animation: fall 2.1s linear forwards;
     }
     @keyframes fall {
       0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
@@ -55,117 +48,126 @@
   </style>
 </head>
 <body class="antialiased selection:bg-amber-200">
-  <!-- Compact Top Header with Stats -->
+  <!-- Compact Top Header -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-amber-200 shadow-2xs">
-    <div class="max-w-5xl mx-auto px-2.5 sm:px-4 py-1.5 sm:py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="text-xl sm:text-3xl shrink-0" aria-hidden="true">🦁</span>
+    <div class="max-w-5xl mx-auto px-2.5 sm:px-4 py-1.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span class="text-lg sm:text-2xl shrink-0" aria-hidden="true">🦁</span>
         <div class="truncate">
-          <h1 class="text-sm sm:text-xl font-bold text-indigo-900 leading-tight truncate">
-            Times Table Safari <span class="text-amber-500">(1–20)</span>
+          <h1 class="text-xs sm:text-lg font-bold text-indigo-900 leading-tight truncate">
+            Safari Explorer <span class="text-amber-500">Maths &amp; English</span>
           </h1>
-          <p class="hidden sm:block text-xs text-slate-600 font-semibold">Fun multiplication for explorers under 9!</p>
+          <p class="hidden sm:block text-[11px] text-slate-600 font-semibold">Tables 1–20, 20-Q Maths &amp; 20-Q Word Quizzes</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-        <div class="flex items-center gap-1 bg-amber-100 border border-amber-300 text-amber-900 px-2 sm:px-3 py-1 rounded-full font-bold text-xs sm:text-sm">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="flex items-center gap-1 bg-amber-100 border border-amber-300 text-amber-900 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full font-bold text-xs">
           <span aria-hidden="true">⭐</span>
           <span id="starCount">0</span>
-          <span class="hidden md:inline">Stars</span>
         </div>
 
         <button
           id="voiceToggleBtn"
           type="button"
           onclick="toggleVoice()"
-          class="btn-bouncy flex items-center gap-1 bg-indigo-100 hover:bg-indigo-200 border border-indigo-300 text-indigo-900 px-2 sm:px-3 py-1 rounded-full font-bold text-xs sm:text-sm cursor-pointer"
+          class="btn-bouncy flex items-center gap-1 bg-indigo-100 hover:bg-indigo-200 border border-indigo-300 text-indigo-900 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full font-bold text-xs cursor-pointer"
           title="Toggle voice reading"
         >
           <span id="voiceIcon" aria-hidden="true">🔊</span>
-          <span id="voiceLabel" class="hidden xs:inline sm:inline">Voice</span>
+          <span id="voiceLabel" class="hidden sm:inline">Voice</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- Main Container -->
-  <main class="max-w-5xl mx-auto px-2.5 sm:px-4 py-2 sm:py-5">
-    <!-- Compact Mode Switcher -->
-    <div class="flex justify-center gap-2 mb-2.5 sm:mb-5">
+  <main class="max-w-5xl mx-auto px-2 sm:px-4 py-1.5 sm:py-4">
+    <!-- Top Section Switcher -->
+    <div class="flex justify-center gap-1.5 sm:gap-2 mb-2 sm:mb-4">
       <button
         id="learnTabBtn"
         type="button"
-        onclick="switchMode('learn')"
-        class="btn-bouncy flex items-center gap-1.5 px-3.5 sm:px-5 py-1.5 sm:py-2.5 rounded-xl sm:rounded-2xl font-display text-xs sm:text-base font-semibold border shadow-2xs cursor-pointer bg-indigo-600 text-white border-indigo-700"
+        onclick="switchTopSection('learn')"
+        class="btn-bouncy flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-indigo-600 text-white border-indigo-700"
       >
         <span aria-hidden="true">📘</span>
-        <span>Learn Tables</span>
+        <span>Learn 1–20</span>
       </button>
 
       <button
-        id="quizTabBtn"
+        id="mathsQuizTabBtn"
         type="button"
-        onclick="switchMode('quiz')"
-        class="btn-bouncy flex items-center gap-1.5 px-3.5 sm:px-5 py-1.5 sm:py-2.5 rounded-xl sm:rounded-2xl font-display text-xs sm:text-base font-semibold border shadow-2xs cursor-pointer bg-white text-indigo-900 border-indigo-200 hover:bg-indigo-50"
+        onclick="switchTopSection('mathsQuiz')"
+        class="btn-bouncy flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-white text-indigo-900 border-indigo-200 hover:bg-indigo-50"
       >
-        <span aria-hidden="true">🎮</span>
-        <span>20-Question Quiz</span>
+        <span aria-hidden="true">🧮</span>
+        <span>Maths Quiz</span>
+      </button>
+
+      <button
+        id="englishQuizTabBtn"
+        type="button"
+        onclick="switchTopSection('englishQuiz')"
+        class="btn-bouncy flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-white text-teal-900 border-teal-200 hover:bg-teal-50"
+      >
+        <span aria-hidden="true">📚</span>
+        <span>English Quiz</span>
       </button>
     </div>
 
-    <!-- LEARN MODE SECTION -->
-    <section id="learnSection" class="space-y-4 sm:space-y-6">
-      <div class="bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 border border-indigo-100 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h2 class="text-base sm:text-xl font-bold text-indigo-900">Pick a Number Table (1 to 20):</h2>
-          <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
-            Tap any row to hear &amp; see groups!
+    <!-- ==================== LEARN TABLES SECTION ==================== -->
+    <section id="learnSection" class="space-y-3 sm:space-y-5">
+      <div class="bg-white rounded-2xl p-3 sm:p-5 border border-indigo-100 shadow-2xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <h2 class="text-sm sm:text-lg font-bold text-indigo-900">Pick a Number Table (1 to 20):</h2>
+          <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+            Tap any row to hear &amp; see groups
           </span>
         </div>
 
-        <div id="tableSelectorGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 sm:gap-2"></div>
+        <div id="tableSelectorGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5"></div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
-        <div class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-amber-200 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 items-start">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-3.5 sm:p-5 border border-amber-200 shadow-2xs">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
             <div>
-              <span class="text-[11px] uppercase tracking-wider font-extrabold text-amber-600">Multiplication Table</span>
-              <h3 id="selectedTableHeading" class="text-xl sm:text-2xl font-bold text-indigo-900">Table of 2</h3>
+              <span class="text-[10px] uppercase tracking-wider font-extrabold text-amber-600">Multiplication Table</span>
+              <h3 id="selectedTableHeading" class="text-lg sm:text-2xl font-bold text-indigo-900">Table of 2</h3>
             </div>
             <button
               type="button"
               onclick="readWholeTable()"
-              class="btn-bouncy flex items-center gap-1.5 bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold px-3.5 py-2 rounded-xl text-xs sm:text-sm cursor-pointer"
+              class="btn-bouncy flex items-center gap-1 bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold px-3 py-1.5 rounded-xl text-xs cursor-pointer"
             >
               <span aria-hidden="true">🗣️</span>
               <span>Read All</span>
             </button>
           </div>
 
-          <div id="tableRowsList" class="space-y-2 max-h-[420px] sm:max-h-[520px] overflow-y-auto pr-1"></div>
+          <div id="tableRowsList" class="space-y-1.5 max-h-[380px] sm:max-h-[480px] overflow-y-auto pr-1"></div>
         </div>
 
-        <div class="lg:col-span-5 bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-emerald-200 shadow-sm lg:sticky lg:top-20">
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="text-base sm:text-xl font-bold text-emerald-900">Visual Groups Helper</h3>
-            <span id="visualBadge" class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">
+        <div class="lg:col-span-5 bg-white rounded-2xl p-3.5 sm:p-5 border border-emerald-200 shadow-2xs lg:sticky lg:top-16">
+          <div class="flex items-center justify-between mb-1.5">
+            <h3 class="text-sm sm:text-lg font-bold text-emerald-900">Visual Groups Helper</h3>
+            <span id="visualBadge" class="text-[11px] font-extrabold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
               2 × 1 = 2
             </span>
           </div>
 
-          <p id="visualExplanation" class="text-slate-700 font-semibold mb-3 text-xs sm:text-sm">
+          <p id="visualExplanation" class="text-slate-700 font-semibold mb-2.5 text-xs sm:text-sm">
             1 group of 2 makes 2!
           </p>
 
-          <div id="visualGroupsBox" class="bg-emerald-50/80 border border-dashed border-emerald-300 rounded-2xl p-3 min-h-[140px] flex flex-wrap gap-2 items-center justify-center"></div>
+          <div id="visualGroupsBox" class="bg-emerald-50/80 border border-dashed border-emerald-300 rounded-xl p-2.5 min-h-[120px] flex flex-wrap gap-2 items-center justify-center"></div>
 
-          <div class="mt-3 pt-3 border-t border-slate-100">
+          <div class="mt-2.5 pt-2.5 border-t border-slate-100">
             <button
               type="button"
               onclick="speakCurrentVisual()"
-              class="btn-bouncy w-full bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-2 px-3 rounded-xl text-xs sm:text-sm cursor-pointer"
+              class="btn-bouncy w-full bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-2 px-3 rounded-xl text-xs cursor-pointer"
             >
               🔊 Say This Fact Out Loud
             </button>
@@ -174,96 +176,94 @@
       </div>
     </section>
 
-    <!-- QUIZ MODE SECTION -->
-    <section id="quizSection" class="hidden space-y-2.5 sm:space-y-4">
-      <!-- Top Stats & Compact Controls Card -->
-      <div class="bg-white rounded-2xl sm:rounded-3xl p-2.5 sm:p-4 border border-purple-100 shadow-sm space-y-2">
+    <!-- ==================== 20-QUESTION MATHS QUIZ SECTION ==================== -->
+    <section id="mathsQuizSection" class="hidden space-y-1.5 sm:space-y-3">
+      <!-- Compact Top Stats & Controls -->
+      <div class="bg-white rounded-2xl px-2.5 py-2 sm:px-4 sm:py-3 border border-purple-100 shadow-2xs space-y-1.5">
         <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5 min-w-0">
+          <div class="flex items-center gap-1.5">
             <label for="quizPoolSelect" class="sr-only">Number Pool</label>
             <select
               id="quizPoolSelect"
-              onchange="startNewQuizRound()"
-              class="bg-purple-50 border border-purple-200 text-purple-950 font-bold rounded-lg px-2 py-1 text-[11px] sm:text-xs cursor-pointer focus:outline-none focus:border-purple-500"
+              onchange="startNewMathsQuizRound()"
+              class="bg-purple-50 border border-purple-200 text-purple-950 font-bold rounded-lg px-2 py-0.5 text-[11px] sm:text-xs cursor-pointer focus:outline-none focus:border-purple-500"
             >
               <option value="1-20" selected>Pool: 1–20</option>
               <option value="1-10">Pool: 1–10</option>
               <option value="1-5">Pool: 1–5</option>
             </select>
-            <span class="hidden md:inline text-xs text-slate-500 font-semibold">Continuous timer • No time-up stops</span>
+            <span class="hidden md:inline text-[11px] text-slate-500 font-semibold">20 questions • Continuous timer • No time-up stops</span>
           </div>
 
           <button
             type="button"
-            onclick="startNewQuizRound()"
-            class="btn-bouncy shrink-0 bg-purple-600 hover:bg-purple-700 text-white font-extrabold px-2.5 sm:px-3.5 py-1 rounded-lg text-[11px] sm:text-xs cursor-pointer"
+            onclick="startNewMathsQuizRound()"
+            class="btn-bouncy shrink-0 bg-purple-600 hover:bg-purple-700 text-white font-extrabold px-2.5 py-0.5 sm:py-1 rounded-lg text-[11px] sm:text-xs cursor-pointer"
           >
             🔄 New 20-Q
           </button>
         </div>
 
-        <!-- Compact Stats Row on Top -->
         <div class="grid grid-cols-5 gap-1 sm:gap-2">
-          <div class="bg-indigo-50 border border-indigo-200 rounded-xl px-1.5 py-1 sm:py-1.5 text-center">
-            <div class="text-[9px] sm:text-[11px] font-extrabold text-indigo-600 uppercase leading-none">Q #</div>
-            <div id="quizProgressText" class="text-xs sm:text-base font-extrabold text-indigo-950 mt-0.5 tabular-nums">1/20</div>
+          <div class="bg-indigo-50 border border-indigo-200 rounded-lg px-1 py-1 text-center">
+            <div class="text-[9px] sm:text-[10px] font-extrabold text-indigo-600 uppercase leading-none">Q #</div>
+            <div id="mathsProgressText" class="text-xs sm:text-sm font-extrabold text-indigo-950 mt-0.5 tabular-nums">1/20</div>
           </div>
 
-          <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-1.5 py-1 sm:py-1.5 text-center">
-            <div class="text-[9px] sm:text-[11px] font-extrabold text-emerald-700 uppercase leading-none">✅ Right</div>
-            <div id="correctCount" class="text-xs sm:text-base font-extrabold text-emerald-900 mt-0.5 tabular-nums">0</div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-lg px-1 py-1 text-center">
+            <div class="text-[9px] sm:text-[10px] font-extrabold text-emerald-700 uppercase leading-none">✅ Right</div>
+            <div id="mathsCorrectCount" class="text-xs sm:text-sm font-extrabold text-emerald-900 mt-0.5 tabular-nums">0</div>
           </div>
 
-          <div class="bg-rose-50 border border-rose-200 rounded-xl px-1.5 py-1 sm:py-1.5 text-center">
-            <div class="text-[9px] sm:text-[11px] font-extrabold text-rose-700 uppercase leading-none">❌ Wrong</div>
-            <div id="incorrectCount" class="text-xs sm:text-base font-extrabold text-rose-900 mt-0.5 tabular-nums">0</div>
+          <div class="bg-rose-50 border border-rose-200 rounded-lg px-1 py-1 text-center">
+            <div class="text-[9px] sm:text-[10px] font-extrabold text-rose-700 uppercase leading-none">❌ Wrong</div>
+            <div id="mathsIncorrectCount" class="text-xs sm:text-sm font-extrabold text-rose-900 mt-0.5 tabular-nums">0</div>
           </div>
 
-          <div class="bg-amber-50 border border-amber-200 rounded-xl px-1.5 py-1 sm:py-1.5 text-center">
-            <div class="text-[9px] sm:text-[11px] font-extrabold text-amber-700 uppercase leading-none">🔥 Streak</div>
-            <div id="streakCount" class="text-xs sm:text-base font-extrabold text-amber-900 mt-0.5 tabular-nums">0</div>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg px-1 py-1 text-center">
+            <div class="text-[9px] sm:text-[10px] font-extrabold text-amber-700 uppercase leading-none">🔥 Streak</div>
+            <div id="mathsStreakCount" class="text-xs sm:text-sm font-extrabold text-amber-900 mt-0.5 tabular-nums">0</div>
           </div>
 
-          <div class="bg-sky-50 border border-sky-200 rounded-xl px-1.5 py-1 sm:py-1.5 text-center">
-            <div class="text-[9px] sm:text-[11px] font-extrabold text-sky-700 uppercase leading-none">⏱️ Timer</div>
-            <div id="liveQuestionTimer" class="text-xs sm:text-base font-extrabold text-sky-950 mt-0.5 tabular-nums">0.0s</div>
+          <div class="bg-sky-50 border border-sky-200 rounded-lg px-1 py-1 text-center">
+            <div class="text-[9px] sm:text-[10px] font-extrabold text-sky-700 uppercase leading-none">⏱️ Timer</div>
+            <div id="mathsLiveTimer" class="text-xs sm:text-sm font-extrabold text-sky-950 mt-0.5 tabular-nums">0.0s</div>
           </div>
         </div>
 
-        <!-- Thin 20-Step Progress Bar -->
-        <div class="w-full bg-slate-100 rounded-full h-1.5 sm:h-2 overflow-hidden">
+        <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
           <div
-            id="roundProgressBar"
+            id="mathsProgressBar"
             class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 h-full transition-all duration-300"
             style="width: 5%;"
           ></div>
         </div>
       </div>
 
-      <!-- Centered Question Stage -->
+      <!-- Tightly Framed Active Maths Question Card -->
       <div
-        id="activeQuestionCard"
-        class="bg-white rounded-2xl sm:rounded-3xl px-3.5 py-4 sm:p-6 border border-purple-200 shadow-md flex flex-col items-center justify-center text-center min-h-[calc(100vh-235px)] sm:min-h-[380px] space-y-3 sm:space-y-4 animate-pop"
+        id="mathsActiveCard"
+        class="bg-white rounded-2xl px-3 py-3 sm:px-6 sm:py-5 border border-purple-200 shadow-2xs flex flex-col items-center justify-between text-center min-h-[340px] sm:min-h-[370px] space-y-2.5 animate-pop"
       >
-        <div class="w-full max-w-md flex items-center justify-between gap-2 text-[11px] sm:text-xs font-bold text-slate-500">
-          <span id="questionNumberLabel" class="bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full">Question 1 of 20</span>
-          <span class="bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full tabular-nums">
-            Time: <strong id="questionTimerBadge">0.0s</strong>
+        <div class="w-full max-w-md flex items-center justify-between gap-2 text-[11px] font-bold text-slate-500">
+          <span id="mathsQuestionLabel" class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">Question 1 of 20</span>
+          <span class="bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full tabular-nums">
+            Time: <strong id="mathsTimerBadge">0.0s</strong>
           </span>
         </div>
 
-        <div class="my-auto py-1 space-y-1">
-          <p class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-purple-600">What is...</p>
-          <div id="questionPrompt" class="text-3xl sm:text-5xl font-bold text-indigo-950 font-display leading-tight">
+        <div class="my-auto py-1">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-purple-600">What is...</p>
+          <div id="mathsQuestionPrompt" class="text-3xl sm:text-5xl font-bold text-indigo-950 font-display leading-tight mt-0.5">
             4 × 3 = ?
           </div>
         </div>
 
-        <div class="flex flex-wrap justify-center gap-2">
+        <div class="flex justify-center gap-2">
           <button
             type="button"
-            onclick="speakCurrentQuestion()"
-            class="btn-bouncy inline-flex items-center gap-1 bg-indigo-100 hover:bg-indigo-200 text-indigo-900 font-bold px-3 py-1 rounded-full text-[11px] sm:text-xs cursor-pointer"
+            onclick="speakCurrentMathsQuestion()"
+            class="btn-bouncy inline-flex items-center gap-1 bg-indigo-100 hover:bg-indigo-200 text-indigo-900 font-bold px-2.5 py-1 rounded-full text-[11px] cursor-pointer"
           >
             <span>🔊</span>
             <span>Read</span>
@@ -271,118 +271,303 @@
 
           <button
             type="button"
-            onclick="toggleHint()"
-            class="btn-bouncy inline-flex items-center gap-1 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-3 py-1 rounded-full text-[11px] sm:text-xs cursor-pointer"
+            onclick="toggleMathsHint()"
+            class="btn-bouncy inline-flex items-center gap-1 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-2.5 py-1 rounded-full text-[11px] cursor-pointer"
           >
             <span>💡</span>
             <span>Hint</span>
           </button>
         </div>
 
-        <div id="hintBox" class="hidden max-w-sm w-full bg-amber-50 border border-amber-300 text-amber-950 rounded-xl p-2 text-xs font-bold"></div>
+        <div id="mathsHintBox" class="hidden max-w-sm w-full bg-amber-50 border border-amber-300 text-amber-950 rounded-xl px-2.5 py-1.5 text-xs font-bold"></div>
 
-        <!-- Answer Choices Grid -->
-        <div id="choicesGrid" class="grid grid-cols-2 gap-2 sm:gap-3 w-full max-w-md"></div>
+        <div id="mathsChoicesGrid" class="grid grid-cols-2 gap-2 w-full max-w-md"></div>
 
-        <!-- Feedback & Next Question Button -->
-        <div id="feedbackArea" class="hidden w-full max-w-md space-y-2 pt-1">
-          <div id="feedbackMessage" class="rounded-xl p-2.5 font-bold text-xs sm:text-sm"></div>
+        <div id="mathsFeedbackArea" class="hidden w-full max-w-md space-y-1.5 pt-1">
+          <div id="mathsFeedbackMessage" class="rounded-xl px-2.5 py-2 font-bold text-xs sm:text-sm"></div>
           <button
-            id="nextQuestionBtn"
+            id="mathsNextBtn"
             type="button"
-            onclick="goToNextQuestion()"
-            class="btn-bouncy w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-2xs cursor-pointer"
+            onclick="goToNextMathsQuestion()"
+            class="btn-bouncy w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer"
           >
             Next Question →
           </button>
         </div>
       </div>
 
-      <!-- End-of-Round 20-Question Summary Screen -->
-      <div id="quizSummaryCard" class="hidden bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-emerald-200 shadow-md space-y-4 animate-pop">
-        <div class="text-center space-y-1">
-          <div id="summaryMedal" class="text-3xl sm:text-4xl">🏆</div>
-          <h2 id="summaryTitle" class="text-lg sm:text-2xl font-bold text-indigo-950">20-Question Safari Complete!</h2>
-          <p id="summarySubtitle" class="text-xs sm:text-sm text-slate-600 font-semibold">
-            Breakdown of right &amp; wrong answers and time taken on every question.
-          </p>
+      <!-- Maths 20-Question Summary Screen -->
+      <div id="mathsSummaryCard" class="hidden bg-white rounded-2xl p-3.5 sm:p-6 border border-emerald-200 shadow-2xs space-y-3.5 animate-pop">
+        <div class="text-center space-y-0.5">
+          <div id="mathsSummaryMedal" class="text-3xl">🏆</div>
+          <h2 id="mathsSummaryTitle" class="text-lg sm:text-2xl font-bold text-indigo-950">20-Question Maths Complete!</h2>
+          <p class="text-xs text-slate-600 font-semibold">Right &amp; wrong answers, averages, and time taken on each question.</p>
         </div>
 
-        <!-- Counts Summary -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-center">
-            <div class="text-[10px] sm:text-xs font-extrabold uppercase text-emerald-700">Correct</div>
-            <div id="summaryCorrectCount" class="text-xl sm:text-2xl font-bold text-emerald-900 mt-0.5">0</div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2 text-center">
+            <div class="text-[10px] font-extrabold uppercase text-emerald-700">Correct</div>
+            <div id="mathsSummaryCorrect" class="text-lg sm:text-2xl font-bold text-emerald-900">0</div>
           </div>
-
-          <div class="bg-rose-50 border border-rose-200 rounded-xl p-2.5 text-center">
-            <div class="text-[10px] sm:text-xs font-extrabold uppercase text-rose-700">Incorrect</div>
-            <div id="summaryIncorrectCount" class="text-xl sm:text-2xl font-bold text-rose-900 mt-0.5">0</div>
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-2 text-center">
+            <div class="text-[10px] font-extrabold uppercase text-rose-700">Incorrect</div>
+            <div id="mathsSummaryIncorrect" class="text-lg sm:text-2xl font-bold text-rose-900">0</div>
           </div>
-
-          <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2.5 text-center">
-            <div class="text-[10px] sm:text-xs font-extrabold uppercase text-indigo-700">Accuracy</div>
-            <div id="summaryAccuracy" class="text-xl sm:text-2xl font-bold text-indigo-900 mt-0.5">0%</div>
+          <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2 text-center">
+            <div class="text-[10px] font-extrabold uppercase text-indigo-700">Accuracy</div>
+            <div id="mathsSummaryAccuracy" class="text-lg sm:text-2xl font-bold text-indigo-900">0%</div>
           </div>
-
-          <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-center">
-            <div class="text-[10px] sm:text-xs font-extrabold uppercase text-amber-700">Total Time</div>
-            <div id="summaryTotalTime" class="text-xl sm:text-2xl font-bold text-amber-900 mt-0.5 tabular-nums">0.0s</div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-2 text-center">
+            <div class="text-[10px] font-extrabold uppercase text-amber-700">Total Time</div>
+            <div id="mathsSummaryTotalTime" class="text-lg sm:text-2xl font-bold text-amber-900 tabular-nums">0.0s</div>
           </div>
         </div>
 
-        <!-- Average Time Comparison Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5 text-center">
-            <div class="text-[10px] sm:text-xs font-extrabold uppercase text-sky-700">⏱️ Overall Avg / Question</div>
-            <div id="summaryOverallAvg" class="text-base sm:text-xl font-bold text-sky-950 mt-0.5 tabular-nums">0.0s</div>
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-2 text-center">
+            <div class="text-[10px] font-extrabold uppercase text-sky-700">⏱️ Overall Avg / Question</div>
+            <div id="mathsSummaryOverallAvg" class="text-sm sm:text-lg font-bold text-sky-950 tabular-nums">0.0s</div>
           </div>
-
-          <div class="bg-emerald-50/80 border border-emerald-300 rounded-xl p-2.5 text-center">
-            <div class="text-[10px] sm:text-xs font-extrabold uppercase text-emerald-800">✅ Avg Time (Correct)</div>
-            <div id="summaryCorrectAvg" class="text-base sm:text-xl font-bold text-emerald-950 mt-0.5 tabular-nums">—</div>
+          <div class="bg-emerald-50/80 border border-emerald-300 rounded-xl p-2 text-center">
+            <div class="text-[10px] font-extrabold uppercase text-emerald-800">✅ Avg Time (Correct)</div>
+            <div id="mathsSummaryCorrectAvg" class="text-sm sm:text-lg font-bold text-emerald-950 tabular-nums">—</div>
           </div>
-
-          <div class="bg-rose-50/80 border border-rose-300 rounded-xl p-2.5 text-center">
-            <div class="text-[10px] sm:text-xs font-extrabold uppercase text-rose-800">❌ Avg Time (Incorrect)</div>
-            <div id="summaryIncorrectAvg" class="text-base sm:text-xl font-bold text-rose-950 mt-0.5 tabular-nums">—</div>
+          <div class="bg-rose-50/80 border border-rose-300 rounded-xl p-2 text-center">
+            <div class="text-[10px] font-extrabold uppercase text-rose-800">❌ Avg Time (Incorrect)</div>
+            <div id="mathsSummaryIncorrectAvg" class="text-sm sm:text-lg font-bold text-rose-950 tabular-nums">—</div>
           </div>
         </div>
 
-        <!-- Question-by-Question Table -->
-        <div>
-          <h3 class="text-sm sm:text-base font-bold text-indigo-950 mb-2">All 20 Questions — Status &amp; Time Taken</h3>
-          <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead>
-                <tr class="bg-slate-100 text-slate-700 font-extrabold border-b border-slate-200">
-                  <th class="py-2 px-2.5">#</th>
-                  <th class="py-2 px-2.5">Question</th>
-                  <th class="py-2 px-2.5">Answer</th>
-                  <th class="py-2 px-2.5">Result</th>
-                  <th class="py-2 px-2.5 text-right">Time</th>
-                </tr>
-              </thead>
-              <tbody id="summaryTableBody" class="divide-y divide-slate-100 font-semibold"></tbody>
-            </table>
-          </div>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 font-extrabold border-b border-slate-200">
+                <th class="py-2 px-2">#</th>
+                <th class="py-2 px-2">Question</th>
+                <th class="py-2 px-2">Your Answer</th>
+                <th class="py-2 px-2">Result</th>
+                <th class="py-2 px-2 text-right">Time</th>
+              </tr>
+            </thead>
+            <tbody id="mathsSummaryTableBody" class="divide-y divide-slate-100 font-semibold"></tbody>
+          </table>
         </div>
 
-        <!-- Action Buttons -->
-        <div class="flex flex-wrap justify-center gap-2 pt-1">
+        <div class="flex flex-wrap justify-center gap-2">
           <button
             type="button"
-            onclick="startNewQuizRound()"
-            class="btn-bouncy bg-purple-600 hover:bg-purple-700 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer"
+            onclick="startNewMathsQuizRound()"
+            class="btn-bouncy bg-purple-600 hover:bg-purple-700 text-white font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer"
           >
-            🔄 Play Another 20 Questions
+            🔄 Play Another 20 Maths Questions
           </button>
           <button
             type="button"
-            onclick="switchMode('learn')"
-            class="btn-bouncy bg-indigo-100 hover:bg-indigo-200 text-indigo-950 font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer"
+            onclick="switchTopSection('englishQuiz')"
+            class="btn-bouncy bg-teal-100 hover:bg-teal-200 text-teal-950 font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer"
           >
-            📘 Practice Tables (1–20)
+            📚 Try English Quiz
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 20-QUESTION ENGLISH QUIZ SECTION ==================== -->
+    <section id="englishQuizSection" class="hidden space-y-1.5 sm:space-y-3">
+      <!-- Compact Top Section Picker, Stats & Timer -->
+      <div class="bg-white rounded-2xl px-2.5 py-2 sm:px-4 sm:py-3 border border-teal-100 shadow-2xs space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <!-- Synonyms vs Antonyms Toggle -->
+          <div class="inline-flex rounded-lg bg-teal-50 p-0.5 border border-teal-200">
+            <button
+              id="synonymModeBtn"
+              type="button"
+              onclick="selectEnglishType('synonyms')"
+              class="px-2.5 py-0.5 rounded-md font-extrabold text-[11px] sm:text-xs cursor-pointer transition bg-teal-600 text-white"
+            >
+              Synonyms (Same)
+            </button>
+            <button
+              id="antonymModeBtn"
+              type="button"
+              onclick="selectEnglishType('antonyms')"
+              class="px-2.5 py-0.5 rounded-md font-extrabold text-[11px] sm:text-xs cursor-pointer transition text-teal-900 hover:bg-teal-100"
+            >
+              Antonyms (Opposite)
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onclick="startNewEnglishQuizRound()"
+            class="btn-bouncy shrink-0 bg-teal-600 hover:bg-teal-700 text-white font-extrabold px-2.5 py-0.5 sm:py-1 rounded-lg text-[11px] sm:text-xs cursor-pointer"
+          >
+            🔄 New 20-Q
+          </button>
+        </div>
+
+        <div class="grid grid-cols-5 gap-1 sm:gap-2">
+          <div class="bg-indigo-50 border border-indigo-200 rounded-lg px-1 py-1 text-center">
+            <div class="text-[9px] sm:text-[10px] font-extrabold text-indigo-600 uppercase leading-none">Q #</div>
+            <div id="engProgressText" class="text-xs sm:text-sm font-extrabold text-indigo-950 mt-0.5 tabular-nums">1/20</div>
+          </div>
+
+          <div class="bg-emerald-50 border border-emerald-200 rounded-lg px-1 py-1 text-center">
+            <div class="text-[9px] sm:text-[10px] font-extrabold text-emerald-700 uppercase leading-none">✅ Right</div>
+            <div id="engCorrectCount" class="text-xs sm:text-sm font-extrabold text-emerald-900 mt-0.5 tabular-nums">0</div>
+          </div>
+
+          <div class="bg-rose-50 border border-rose-200 rounded-lg px-1 py-1 text-center">
+            <div class="text-[9px] sm:text-[10px] font-extrabold text-rose-700 uppercase leading-none">❌ Wrong</div>
+            <div id="engIncorrectCount" class="text-xs sm:text-sm font-extrabold text-rose-900 mt-0.5 tabular-nums">0</div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-lg px-1 py-1 text-center">
+            <div class="text-[9px] sm:text-[10px] font-extrabold text-amber-700 uppercase leading-none">🔥 Streak</div>
+            <div id="engStreakCount" class="text-xs sm:text-sm font-extrabold text-amber-900 mt-0.5 tabular-nums">0</div>
+          </div>
+
+          <div class="bg-sky-50 border border-sky-200 rounded-lg px-1 py-1 text-center">
+            <div class="text-[9px] sm:text-[10px] font-extrabold text-sky-700 uppercase leading-none">⏱️ Timer</div>
+            <div id="engLiveTimer" class="text-xs sm:text-sm font-extrabold text-sky-950 mt-0.5 tabular-nums">0.0s</div>
+          </div>
+        </div>
+
+        <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+          <div
+            id="engProgressBar"
+            class="bg-gradient-to-r from-teal-500 via-emerald-500 to-cyan-500 h-full transition-all duration-300"
+            style="width: 5%;"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Active English Question Card -->
+      <div
+        id="engActiveCard"
+        class="bg-white rounded-2xl px-3 py-3 sm:px-6 sm:py-5 border border-teal-200 shadow-2xs flex flex-col items-center justify-between text-center min-h-[360px] sm:min-h-[390px] space-y-2.5 animate-pop"
+      >
+        <div class="w-full max-w-lg flex items-center justify-between gap-2 text-[11px] font-bold text-slate-500">
+          <span id="engQuestionLabel" class="bg-teal-100 text-teal-900 px-2 py-0.5 rounded-full">
+            Synonyms • Q 1 of 20
+          </span>
+          <span class="bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full tabular-nums">
+            Time: <strong id="engTimerBadge">0.0s</strong>
+          </span>
+        </div>
+
+        <div class="my-auto py-1 space-y-1 max-w-lg w-full">
+          <p id="engTaskPrompt" class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-teal-700">
+            Choose the word with a SIMILAR meaning (Synonym)
+          </p>
+          <div id="engTargetWord" class="text-2xl sm:text-4xl font-bold text-indigo-950 font-display leading-tight">
+            Brave
+          </div>
+          <p id="engTargetDefinition" class="text-xs sm:text-sm font-bold text-slate-700 bg-amber-50/90 border border-amber-200 rounded-xl px-3 py-1.5 mx-auto max-w-md">
+            Definition: Ready to face danger or fear without giving up.
+          </p>
+        </div>
+
+        <div class="flex justify-center gap-2">
+          <button
+            type="button"
+            onclick="speakCurrentEnglishQuestion()"
+            class="btn-bouncy inline-flex items-center gap-1 bg-teal-100 hover:bg-teal-200 text-teal-950 font-bold px-2.5 py-1 rounded-full text-[11px] cursor-pointer"
+          >
+            <span>🔊</span>
+            <span>Read Word &amp; Meaning</span>
+          </button>
+        </div>
+
+        <!-- 4 Options Grid -->
+        <div id="engChoicesGrid" class="grid grid-cols-2 gap-2 w-full max-w-lg"></div>
+
+        <!-- Clicked Option Meaning + Right/Wrong Indicator + Next Button -->
+        <div id="engFeedbackArea" class="hidden w-full max-w-lg space-y-1.5 pt-1 text-left">
+          <div id="engVerdictBanner" class="rounded-xl px-3 py-2 font-extrabold text-xs sm:text-sm"></div>
+          <div id="engClickedMeaningBox" class="rounded-xl px-3 py-2 bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 font-semibold"></div>
+          <button
+            id="engNextBtn"
+            type="button"
+            onclick="goToNextEnglishQuestion()"
+            class="btn-bouncy w-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer text-center"
+          >
+            Next Question →
+          </button>
+        </div>
+      </div>
+
+      <!-- English 20-Question Summary Screen -->
+      <div id="engSummaryCard" class="hidden bg-white rounded-2xl p-3.5 sm:p-6 border border-teal-200 shadow-2xs space-y-3.5 animate-pop">
+        <div class="text-center space-y-0.5">
+          <div id="engSummaryMedal" class="text-3xl">🏆</div>
+          <h2 id="engSummaryTitle" class="text-lg sm:text-2xl font-bold text-indigo-950">20-Question English Quiz Complete!</h2>
+          <p id="engSummarySubtitle" class="text-xs text-slate-600 font-semibold">Right &amp; wrong answers, averages, and time taken on each word.</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2 text-center">
+            <div class="text-[10px] font-extrabold uppercase text-emerald-700">Correct</div>
+            <div id="engSummaryCorrect" class="text-lg sm:text-2xl font-bold text-emerald-900">0</div>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-2 text-center">
+            <div class="text-[10px] font-extrabold uppercase text-rose-700">Incorrect</div>
+            <div id="engSummaryIncorrect" class="text-lg sm:text-2xl font-bold text-rose-900">0</div>
+          </div>
+          <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2 text-center">
+            <div class="text-[10px] font-extrabold uppercase text-indigo-700">Accuracy</div>
+            <div id="engSummaryAccuracy" class="text-lg sm:text-2xl font-bold text-indigo-900">0%</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-2 text-center">
+            <div class="text-[10px] font-extrabold uppercase text-amber-700">Total Time</div>
+            <div id="engSummaryTotalTime" class="text-lg sm:text-2xl font-bold text-amber-900 tabular-nums">0.0s</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-2 text-center">
+            <div class="text-[10px] font-extrabold uppercase text-sky-700">⏱️ Overall Avg / Question</div>
+            <div id="engSummaryOverallAvg" class="text-sm sm:text-lg font-bold text-sky-950 tabular-nums">0.0s</div>
+          </div>
+          <div class="bg-emerald-50/80 border border-emerald-300 rounded-xl p-2 text-center">
+            <div class="text-[10px] font-extrabold uppercase text-emerald-800">✅ Avg Time (Correct)</div>
+            <div id="engSummaryCorrectAvg" class="text-sm sm:text-lg font-bold text-emerald-950 tabular-nums">—</div>
+          </div>
+          <div class="bg-rose-50/80 border border-rose-300 rounded-xl p-2 text-center">
+            <div class="text-[10px] font-extrabold uppercase text-rose-800">❌ Avg Time (Incorrect)</div>
+            <div id="engSummaryIncorrectAvg" class="text-sm sm:text-lg font-bold text-rose-950 tabular-nums">—</div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 font-extrabold border-b border-slate-200">
+                <th class="py-2 px-2">#</th>
+                <th class="py-2 px-2">Word</th>
+                <th class="py-2 px-2">Picked (Target)</th>
+                <th class="py-2 px-2">Result</th>
+                <th class="py-2 px-2 text-right">Time</th>
+              </tr>
+            </thead>
+            <tbody id="engSummaryTableBody" class="divide-y divide-slate-100 font-semibold"></tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2">
+          <button
+            type="button"
+            onclick="startNewEnglishQuizRound()"
+            class="btn-bouncy bg-teal-600 hover:bg-teal-700 text-white font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer"
+          >
+            🔄 Play Another 20 English Questions
+          </button>
+          <button
+            type="button"
+            onclick="switchTopSection('mathsQuiz')"
+            class="btn-bouncy bg-purple-100 hover:bg-purple-200 text-purple-950 font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer"
+          >
+            🧮 Try Maths Quiz
           </button>
         </div>
       </div>
@@ -393,19 +578,61 @@
     const TOTAL_QUESTIONS = 20;
     const EMOJIS = ['🦁', '🐼', '🦊', '🐸', '🐢', '🦋', '🍓', '🌟', '🎈', '🐝', '🐬', '🦖'];
 
+    // Word bank with definitions and clear meanings for every option
+    const ENGLISH_WORD_BANK = [
+      { word: 'Brave', def: 'Ready to face danger or fear without giving up.', syn: 'Courageous', ant: 'Afraid', meanings: { Brave: 'Having courage and facing fear or danger.', Courageous: 'Very brave and willing to do hard or scary things.', Afraid: 'Feeling fear or worry about something.', Calm: 'Peaceful and not upset or angry.', Loud: 'Making a strong, high-volume sound.' } },
+      { word: 'Ancient', def: 'Very old, from a time long, long ago.', syn: 'Old', ant: 'Modern', meanings: { Ancient: 'Belonging to a very distant past or long ago.', Old: 'Having lived or existed for a long time.', Modern: 'Belonging to recent or present times.', Tiny: 'Extremely small in size.', Shiny: 'Bright and reflecting light.' } },
+      { word: 'Rapid', def: 'Happening or moving very fast.', syn: 'Quick', ant: 'Slow', meanings: { Rapid: 'Fast or swift in movement or action.', Quick: 'Moving or happening in a short time.', Slow: 'Moving at a low speed and taking more time.', Heavy: 'Having great weight and hard to lift.', Polite: 'Showing good manners and respect.' } },
+      { word: 'Generous', def: 'Happy to share time, kindness, or things with others.', syn: 'Kind', ant: 'Selfish', meanings: { Generous: 'Willing to give or share freely with others.', Kind: 'Friendly, caring, and helpful to others.', Selfish: 'Caring mostly about oneself and not wanting to share.', Tired: 'Needing rest or sleep after working.', Empty: 'Having nothing inside.' } },
+      { word: 'Tidy', def: 'Neat, clean, and arranged in order.', syn: 'Neat', ant: 'Messy', meanings: { Tidy: 'Arranged neatly and kept clean.', Neat: 'Clean, orderly, and well-arranged.', Messy: 'Untidy, dirty, or scattered out of place.', Tall: 'Having greater height than average.', Bright: 'Giving out or reflecting much light.' } },
+      { word: 'Tiny', def: 'Much smaller than normal; very little.', syn: 'Small', ant: 'Giant', meanings: { Tiny: 'Very small in size.', Small: 'Little in size, amount, or scale.', Giant: 'Huge, enormous, or much larger than usual.', Soft: 'Easy to press or gentle to touch.', Sweet: 'Tasting like sugar or pleasant and gentle.' } },
+      { word: 'Cheerful', def: 'Full of good spirits, smiles, and happiness.', syn: 'Happy', ant: 'Gloomy', meanings: { Cheerful: 'Bright, friendly, and in a good mood.', Happy: 'Feeling joy, pleasure, or good spirits.', Gloomy: 'Dark, sad, or feeling downhearted.', Sharp: 'Having a thin edge or point that cuts easily.', Deep: 'Extending far down from the top or surface.' } },
+      { word: 'Silent', def: 'Making no sound at all; completely quiet.', syn: 'Quiet', ant: 'Noisy', meanings: { Silent: 'Without any sound or speech.', Quiet: 'Making very little or no noise.', Noisy: 'Full of loud or harsh sounds.', Fresh: 'New, clean, or recently made.', Strong: 'Having great physical power or force.' } },
+      { word: 'Fragile', def: 'Easily broken, damaged, or cracked.', syn: 'Delicate', ant: 'Sturdy', meanings: { Fragile: 'Easily broken or hurt if handled roughly.', Delicate: 'Fine, light, and easily damaged.', Sturdy: 'Strong, solid, and built to last.', Wide: 'Measuring a large distance from side to side.', Clever: 'Quick to understand, learn, or solve problems.' } },
+      { word: 'Bitter', def: 'Sharp and unpleasant in taste, or harsh in feeling.', syn: 'Sharp', ant: 'Sweet', meanings: { Bitter: 'Having a sharp, unpleasant taste, like unsweetened cocoa.', Sharp: 'Strong and biting in taste or feeling.', Sweet: 'Pleasing to taste like honey, fruit, or candy.', Warm: 'Moderately hot in a pleasant way.', Gentle: 'Mild, soft, and careful.' } },
+      { word: 'Victory', def: 'Winning a game, contest, or battle.', syn: 'Triumph', ant: 'Defeat', meanings: { Victory: 'Success in winning a contest or challenge.', Triumph: 'A great win or proud achievement.', Defeat: 'Losing a game, contest, or struggle.', Journey: 'Traveling from one place to another.', Secret: 'Something kept hidden from others.' } },
+      { word: 'Scarce', def: 'Hard to find because there is not enough of it.', syn: 'Rare', ant: 'Plentiful', meanings: { Scarce: 'Insufficient for the demand; hard to get.', Rare: 'Not found often; unusual or uncommon.', Plentiful: 'Present in large amounts; more than enough.', Smooth: 'Even and flat without bumps.', Brave: 'Ready to face danger or fear.' } },
+      { word: 'Vacant', def: 'Empty and not being used by anyone.', syn: 'Empty', ant: 'Occupied', meanings: { Vacant: 'Not filled or used; available.', Empty: 'Containing nothing inside.', Occupied: 'In use or lived in by someone.', Bright: 'Shining strongly or full of light.', Swift: 'Moving very fast.' } },
+      { word: 'Dull', def: 'Not bright, shiny, or exciting; also not sharp.', syn: 'Boring', ant: 'Exciting', meanings: { Dull: 'Lacking brightness, sharpness, or excitement.', Boring: 'Not interesting or fun to do.', Exciting: 'Causing great interest, energy, or thrill.', Honest: 'Tellling the truth and not cheating.', Heavy: 'Weighing a lot.' } },
+      { word: 'Honest', def: 'Truthful, fair, and trustworthy.', syn: 'Truthful', ant: 'Dishonest', meanings: { Honest: ' telling the truth and acting fairly.', Truthful: 'Stating facts that are real and true.', Dishonest: 'Not telling the truth or deceiving others.', Gentle: 'Soft, kind, and not rough.', Cold: 'Having a low temperature.' } },
+      { word: 'Construct', def: 'To build or put parts together to make something.', syn: 'Build', ant: 'Destroy', meanings: { Construct: 'To build or form by putting parts together.', Build: 'To make something by joining materials.', Destroy: 'To break or ruin something so it cannot be used.', Polite: 'Showing respect and good manners.', Lucky: 'Having good things happen by chance.' } },
+      { word: 'Chilly', def: 'Noticeably cold or cool in the air.', syn: 'Cold', ant: 'Warm', meanings: { Chilly: 'Uncomfortably cool or slightly cold.', Cold: 'Having a low temperature.', Warm: 'Comfortably or pleasantly hot.', Quiet: 'Making little or no noise.', Fast: 'Moving at high speed.' } },
+      { word: 'Polite', def: 'Showing good manners and care for others.', syn: 'Courteous', ant: 'Rude', meanings: { Polite: 'Having good manners and being respectful.', Courteous: 'Polite, respectful, and considerate.', Rude: 'Impolite or lacking good manners.', Clean: 'Free from dirt or marks.', High: 'Extending far up above the ground.' } },
+      { word: 'Begin', def: 'To start doing something.', syn: 'Start', ant: 'Finish', meanings: { Begin: 'To start or take the first step.', Start: 'To begin an action, trip, or task.', Finish: 'To complete or bring something to an end.', Small: 'Little in size.', Happy: 'Feeling glad or pleased.' } },
+      { word: 'Enormous', def: 'Extremely large in size or amount.', syn: 'Huge', ant: 'Tiny', meanings: { Enormous: 'Very big; much larger than average.', Huge: 'Extremely large or giant.', Tiny: 'Very small.', Slow: 'Not fast.', Neat: 'Clean and in good order.' } },
+      { word: 'Sturdy', def: 'Strong, solid, and not easily broken.', syn: 'Strong', ant: 'Fragile', meanings: { Sturdy: 'Firmly built and able to take hard use.', Strong: 'Having power or strength.', Fragile: 'Easily broken or damaged.', Quiet: 'Without much sound.', Soft: 'Gentle to touch.' } },
+      { word: 'Assist', def: 'To give help or support to someone.', syn: 'Help', ant: 'Hinder', meanings: { Assist: 'To help someone do a task.', Help: 'To make it easier for someone to do something.', Hinder: 'To make it harder or slow someone down.', Bright: 'Full of light.', Wide: 'Broad from side to side.' } },
+      { word: 'Select', def: 'To pick or choose from a group.', syn: 'Choose', ant: 'Reject', meanings: { Select: 'To pick out carefully from choices.', Choose: 'To decide on one thing from options.', Reject: 'To say no to or refuse an offer or idea.', Quick: 'Fast in moving or acting.', Clean: 'Tidy and free of dirt.' } },
+      { word: 'Miserable', def: 'Very unhappy or uncomfortable.', syn: 'Unhappy', ant: 'Joyful', meanings: { Miserable: 'Feeling very sad, uncomfortable, or wretched.', Unhappy: 'Not happy; feeling sad.', Joyful: 'Full of happiness and delight.', Tall: 'High in height.', Loud: 'Making a lot of noise.' } }
+    ];
+
     let state = {
       stars: 0,
       voiceEnabled: true,
+      activeSection: 'learn',
       selectedTable: 2,
       selectedMultiplier: 1,
-      quizQuestions: [],
-      quizResults: [],
-      currentQuestionIndex: 0,
-      questionStartTime: null,
-      questionElapsedSeconds: 0,
-      questionAnswered: false,
-      timerIntervalId: null,
-      streak: 0
+
+      // Maths quiz state
+      mathsQuestions: [],
+      mathsResults: [],
+      mathsIndex: 0,
+      mathsStartTime: null,
+      mathsElapsed: 0,
+      mathsAnswered: false,
+      mathsStreak: 0,
+
+      // English quiz state
+      englishType: 'synonyms',
+      englishQuestions: [],
+      englishResults: [],
+      englishIndex: 0,
+      englishStartTime: null,
+      englishElapsed: 0,
+      englishAnswered: false,
+      englishStreak: 0,
+
+      timerIntervalId: null
     };
 
     function speakText(text) {
@@ -413,11 +640,11 @@
       try {
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
-        utterance.rate = 0.92;
-        utterance.pitch = 1.08;
+        utterance.rate = 0.94;
+        utterance.pitch = 1.06;
         window.speechSynthesis.speak(utterance);
       } catch (e) {
-        // Ignore speech synthesis errors on restricted devices
+        // Ignore speech synthesis errors
       }
     }
 
@@ -426,7 +653,7 @@
       document.getElementById('voiceIcon').textContent = state.voiceEnabled ? '🔊' : '🔇';
       document.getElementById('voiceLabel').textContent = state.voiceEnabled ? 'Voice' : 'Muted';
       if (state.voiceEnabled) {
-        speakText('Voice turned on!');
+        speakText('Voice turned on');
       } else if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
@@ -438,47 +665,68 @@
     }
 
     function launchConfetti() {
-      const colors = ['#f59e0b', '#10b981', '#6366f1', '#ec4899', '#06b6d4'];
-      for (let i = 0; i < 24; i++) {
+      const colors = ['#f59e0b', '#10b981', '#6366f1', '#ec4899', '#14b8a6'];
+      for (let i = 0; i < 22; i++) {
         const piece = document.createElement('div');
         piece.className = 'confetti-piece';
         piece.style.left = Math.random() * 100 + 'vw';
         piece.style.backgroundColor = colors[i % colors.length];
-        piece.style.animationDelay = (Math.random() * 0.45) + 's';
+        piece.style.animationDelay = (Math.random() * 0.4) + 's';
         document.body.appendChild(piece);
-        setTimeout(() => piece.remove(), 2700);
+        setTimeout(() => piece.remove(), 2600);
       }
     }
 
-    function switchMode(mode) {
+    function stopTimer() {
+      if (state.timerIntervalId !== null) {
+        clearInterval(state.timerIntervalId);
+        state.timerIntervalId = null;
+      }
+    }
+
+    function switchTopSection(section) {
+      state.activeSection = section;
+      stopTimer();
+
+      const learnSec = document.getElementById('learnSection');
+      const mathsSec = document.getElementById('mathsQuizSection');
+      const engSec = document.getElementById('englishQuizSection');
+
       const learnBtn = document.getElementById('learnTabBtn');
-      const quizBtn = document.getElementById('quizTabBtn');
-      const learnSection = document.getElementById('learnSection');
-      const quizSection = document.getElementById('quizSection');
+      const mathsBtn = document.getElementById('mathsQuizTabBtn');
+      const engBtn = document.getElementById('englishQuizTabBtn');
 
-      if (mode === 'learn') {
-        stopQuestionTimerInterval();
-        learnSection.classList.remove('hidden');
-        quizSection.classList.add('hidden');
+      learnSec.classList.add('hidden');
+      mathsSec.classList.add('hidden');
+      engSec.classList.add('hidden');
 
-        learnBtn.className = 'btn-bouncy flex items-center gap-1.5 px-3.5 sm:px-5 py-1.5 sm:py-2.5 rounded-xl sm:rounded-2xl font-display text-xs sm:text-base font-semibold border shadow-2xs cursor-pointer bg-indigo-600 text-white border-indigo-700';
-        quizBtn.className = 'btn-bouncy flex items-center gap-1.5 px-3.5 sm:px-5 py-1.5 sm:py-2.5 rounded-xl sm:rounded-2xl font-display text-xs sm:text-base font-semibold border shadow-2xs cursor-pointer bg-white text-indigo-900 border-indigo-200 hover:bg-indigo-50';
-      } else {
-        learnSection.classList.add('hidden');
-        quizSection.classList.remove('hidden');
+      learnBtn.className = 'btn-bouncy flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-white text-indigo-900 border-indigo-200 hover:bg-indigo-50';
+      mathsBtn.className = 'btn-bouncy flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-white text-indigo-900 border-indigo-200 hover:bg-indigo-50';
+      engBtn.className = 'btn-bouncy flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-white text-teal-900 border-teal-200 hover:bg-teal-50';
 
-        quizBtn.className = 'btn-bouncy flex items-center gap-1.5 px-3.5 sm:px-5 py-1.5 sm:py-2.5 rounded-xl sm:rounded-2xl font-display text-xs sm:text-base font-semibold border shadow-2xs cursor-pointer bg-purple-600 text-white border-purple-700';
-        learnBtn.className = 'btn-bouncy flex items-center gap-1.5 px-3.5 sm:px-5 py-1.5 sm:py-2.5 rounded-xl sm:rounded-2xl font-display text-xs sm:text-base font-semibold border shadow-2xs cursor-pointer bg-white text-indigo-900 border-indigo-200 hover:bg-indigo-50';
-
-        if (state.quizQuestions.length === 0) {
-          startNewQuizRound();
-        } else if (state.currentQuestionIndex < TOTAL_QUESTIONS && !state.questionAnswered) {
-          startQuestionTimerInterval();
+      if (section === 'learn') {
+        learnSec.classList.remove('hidden');
+        learnBtn.className = 'btn-bouncy flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-indigo-600 text-white border-indigo-700';
+      } else if (section === 'mathsQuiz') {
+        mathsSec.classList.remove('hidden');
+        mathsBtn.className = 'btn-bouncy flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-purple-600 text-white border-purple-700';
+        if (state.mathsQuestions.length === 0) {
+          startNewMathsQuizRound();
+        } else if (state.mathsIndex < TOTAL_QUESTIONS && !state.mathsAnswered) {
+          startMathsTimer();
+        }
+      } else if (section === 'englishQuiz') {
+        engSec.classList.remove('hidden');
+        engBtn.className = 'btn-bouncy flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-teal-600 text-white border-teal-700';
+        if (state.englishQuestions.length === 0) {
+          startNewEnglishQuizRound();
+        } else if (state.englishIndex < TOTAL_QUESTIONS && !state.englishAnswered) {
+          startEnglishTimer();
         }
       }
     }
 
-    // ================= LEARN MODE =================
+    // ================= LEARN TABLES (1-20) =================
     function renderTableSelector() {
       const grid = document.getElementById('tableSelectorGrid');
       grid.innerHTML = '';
@@ -488,8 +736,8 @@
         btn.textContent = n;
         const isSelected = state.selectedTable === n;
         btn.className = isSelected
-          ? 'btn-bouncy py-2 rounded-xl font-display font-bold text-sm sm:text-base bg-amber-400 text-amber-950 border border-amber-500 shadow-2xs cursor-pointer'
-          : 'btn-bouncy py-2 rounded-xl font-display font-bold text-sm sm:text-base bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 cursor-pointer';
+          ? 'btn-bouncy py-1.5 sm:py-2 rounded-xl font-display font-bold text-xs sm:text-base bg-amber-400 text-amber-950 border border-amber-500 cursor-pointer'
+          : 'btn-bouncy py-1.5 sm:py-2 rounded-xl font-display font-bold text-xs sm:text-base bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 cursor-pointer';
         btn.onclick = () => selectTable(n);
         grid.appendChild(btn);
       }
@@ -516,13 +764,13 @@
         const row = document.createElement('button');
         row.type = 'button';
         row.className = isActive
-          ? 'w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-amber-100 border border-amber-400 text-left font-bold text-indigo-950 shadow-2xs cursor-pointer'
-          : 'w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 text-left font-bold text-slate-800 cursor-pointer';
+          ? 'w-full flex items-center justify-between px-3 py-2 rounded-xl bg-amber-100 border border-amber-400 text-left font-bold text-indigo-950 cursor-pointer'
+          : 'w-full flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 text-left font-bold text-slate-800 cursor-pointer';
 
         row.innerHTML = `
-          <span class="text-base sm:text-lg font-display">${t} × ${m} = <span class="text-indigo-700">${answer}</span></span>
+          <span class="text-sm sm:text-base font-display">${t} × ${m} = <span class="text-indigo-700">${answer}</span></span>
           <span class="text-[11px] font-extrabold bg-white px-2 py-0.5 rounded-full border border-slate-200 text-slate-600">
-            ${m} ${m === 1 ? 'group' : 'groups'} of ${t}
+            ${m} ${m === 1 ? 'group' : 'groups'}
           </span>
         `;
 
@@ -554,21 +802,14 @@
 
       for (let g = 0; g < displayGroups; g++) {
         const groupEl = document.createElement('div');
-        groupEl.className = 'bg-white border border-emerald-200 rounded-xl p-1.5 flex flex-wrap gap-1 max-w-[105px] justify-center';
+        groupEl.className = 'bg-white border border-emerald-200 rounded-xl p-1.5 flex flex-wrap gap-1 max-w-[100px] justify-center';
         for (let i = 0; i < displayItemsPerGroup; i++) {
           const span = document.createElement('span');
           span.textContent = emoji;
-          span.className = 'text-sm leading-none';
+          span.className = 'text-xs sm:text-sm leading-none';
           groupEl.appendChild(span);
         }
         box.appendChild(groupEl);
-      }
-
-      if (groupsCount > 12 || itemsPerGroup > 20) {
-        const note = document.createElement('div');
-        note.className = 'w-full text-center text-[11px] font-bold text-emerald-800 mt-1';
-        note.textContent = `Preview: ${displayGroups} groups × ${displayItemsPerGroup} items (Total = ${total})`;
-        box.appendChild(note);
       }
     }
 
@@ -578,7 +819,7 @@
       for (let m = 1; m <= 12; m++) {
         lines.push(`${t} times ${m} is ${t * m}.`);
       }
-      speakText(`Here is the table of ${t}. ` + lines.join(' '));
+      speakText(`Table of ${t}. ` + lines.join(' '));
     }
 
     function speakCurrentVisual() {
@@ -587,290 +828,523 @@
       speakText(`${m} groups of ${t} make ${t * m}.`);
     }
 
-    // ================= 20-QUESTION QUIZ MODE =================
-    function getPoolRange() {
-      const poolVal = document.getElementById('quizPoolSelect').value;
-      if (poolVal === '1-5') return 5;
-      if (poolVal === '1-10') return 10;
+    // ================= 20-QUESTION MATHS QUIZ =================
+    function getMathsPoolMax() {
+      const val = document.getElementById('quizPoolSelect').value;
+      if (val === '1-5') return 5;
+      if (val === '1-10') return 10;
       return 20;
     }
 
-    function generateTwentyQuestions(maxFactor) {
+    function generateMathsQuestions(maxFactor) {
       const questions = [];
       for (let i = 0; i < TOTAL_QUESTIONS; i++) {
         const a = Math.floor(Math.random() * maxFactor) + 1;
         const b = Math.floor(Math.random() * maxFactor) + 1;
-        const correctAnswer = a * b;
-        const options = new Set([correctAnswer]);
+        const answer = a * b;
+        const options = new Set([answer]);
 
         while (options.size < 4) {
-          const offsetChoices = [
-            correctAnswer + a,
-            correctAnswer - a,
-            correctAnswer + b,
-            correctAnswer - b,
-            correctAnswer + Math.floor(Math.random() * 10) + 1,
-            Math.max(1, correctAnswer - (Math.floor(Math.random() * 8) + 1))
+          const candidates = [
+            answer + a,
+            answer - a,
+            answer + b,
+            answer - b,
+            answer + Math.floor(Math.random() * 10) + 1,
+            Math.max(1, answer - (Math.floor(Math.random() * 8) + 1))
           ];
-          const candidate = offsetChoices[Math.floor(Math.random() * offsetChoices.length)];
-          if (candidate > 0 && candidate !== correctAnswer) {
-            options.add(candidate);
+          const picked = candidates[Math.floor(Math.random() * candidates.length)];
+          if (picked > 0 && picked !== answer) {
+            options.add(picked);
           }
         }
 
-        const shuffledOptions = Array.from(options).sort(() => Math.random() - 0.5);
         questions.push({
           index: i + 1,
           a,
           b,
-          answer: correctAnswer,
-          options: shuffledOptions
+          answer,
+          options: Array.from(options).sort(() => Math.random() - 0.5)
         });
       }
       return questions;
     }
 
-    function startNewQuizRound() {
-      stopQuestionTimerInterval();
-      const maxFactor = getPoolRange();
-      state.quizQuestions = generateTwentyQuestions(maxFactor);
-      state.quizResults = [];
-      state.currentQuestionIndex = 0;
-      state.streak = 0;
-      state.questionAnswered = false;
+    function startNewMathsQuizRound() {
+      stopTimer();
+      state.mathsQuestions = generateMathsQuestions(getMathsPoolMax());
+      state.mathsResults = [];
+      state.mathsIndex = 0;
+      state.mathsStreak = 0;
+      state.mathsAnswered = false;
 
-      updateScoreboardCounts();
-      document.getElementById('quizSummaryCard').classList.add('hidden');
-      document.getElementById('activeQuestionCard').classList.remove('hidden');
-
-      loadQuestion(0);
+      updateMathsScoreboard();
+      document.getElementById('mathsSummaryCard').classList.add('hidden');
+      document.getElementById('mathsActiveCard').classList.remove('hidden');
+      loadMathsQuestion(0);
     }
 
-    function loadQuestion(idx) {
-      state.currentQuestionIndex = idx;
-      state.questionAnswered = false;
-      state.questionStartTime = performance.now();
-      state.questionElapsedSeconds = 0;
+    function loadMathsQuestion(idx) {
+      state.mathsIndex = idx;
+      state.mathsAnswered = false;
+      state.mathsStartTime = performance.now();
+      state.mathsElapsed = 0;
 
-      const q = state.quizQuestions[idx];
-      document.getElementById('quizProgressText').textContent = `${idx + 1}/${TOTAL_QUESTIONS}`;
-      document.getElementById('questionNumberLabel').textContent = `Question ${idx + 1} of ${TOTAL_QUESTIONS}`;
-      document.getElementById('questionPrompt').textContent = `${q.a} × ${q.b} = ?`;
-      document.getElementById('roundProgressBar').style.width = `${((idx + 1) / TOTAL_QUESTIONS) * 100}%`;
+      const q = state.mathsQuestions[idx];
+      document.getElementById('mathsProgressText').textContent = `${idx + 1}/${TOTAL_QUESTIONS}`;
+      document.getElementById('mathsQuestionLabel').textContent = `Question ${idx + 1} of ${TOTAL_QUESTIONS}`;
+      document.getElementById('mathsQuestionPrompt').textContent = `${q.a} × ${q.b} = ?`;
+      document.getElementById('mathsProgressBar').style.width = `${((idx + 1) / TOTAL_QUESTIONS) * 100}%`;
+      document.getElementById('mathsLiveTimer').textContent = '0.0s';
+      document.getElementById('mathsTimerBadge').textContent = '0.0s';
 
-      document.getElementById('liveQuestionTimer').textContent = '0.0s';
-      document.getElementById('questionTimerBadge').textContent = '0.0s';
-
-      const hintBox = document.getElementById('hintBox');
+      const hintBox = document.getElementById('mathsHintBox');
       hintBox.classList.add('hidden');
-      hintBox.textContent = `Think of ${q.a} groups of ${q.b} (or ${q.b} groups of ${q.a}). ${q.a} × 1 = ${q.a}!`;
+      hintBox.textContent = `${q.a} groups of ${q.b} (or ${q.b} groups of ${q.a}). ${q.a} × 1 = ${q.a}.`;
 
-      const feedbackArea = document.getElementById('feedbackArea');
-      feedbackArea.classList.add('hidden');
+      document.getElementById('mathsFeedbackArea').classList.add('hidden');
 
-      const choicesGrid = document.getElementById('choicesGrid');
-      choicesGrid.innerHTML = '';
-
+      const grid = document.getElementById('mathsChoicesGrid');
+      grid.innerHTML = '';
       q.options.forEach((opt) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.textContent = opt;
         btn.dataset.value = opt;
-        btn.className = 'btn-bouncy py-3 sm:py-4 rounded-xl sm:rounded-2xl font-display text-xl sm:text-2xl font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-950 border border-indigo-200 shadow-2xs cursor-pointer';
-        btn.onclick = () => submitAnswer(opt, btn);
-        choicesGrid.appendChild(btn);
+        btn.className = 'btn-bouncy py-2.5 sm:py-3.5 rounded-xl font-display text-xl sm:text-2xl font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-950 border border-indigo-200 cursor-pointer';
+        btn.onclick = () => submitMathsAnswer(opt, btn);
+        grid.appendChild(btn);
       });
 
-      startQuestionTimerInterval();
+      startMathsTimer();
       speakText(`Question ${idx + 1}. What is ${q.a} times ${q.b}?`);
     }
 
-    function startQuestionTimerInterval() {
-      stopQuestionTimerInterval();
+    function startMathsTimer() {
+      stopTimer();
       state.timerIntervalId = setInterval(() => {
-        if (state.questionAnswered || state.questionStartTime === null) return;
-        const elapsed = (performance.now() - state.questionStartTime) / 1000;
-        state.questionElapsedSeconds = elapsed;
-        const formatted = `${elapsed.toFixed(1)}s`;
-        document.getElementById('liveQuestionTimer').textContent = formatted;
-        document.getElementById('questionTimerBadge').textContent = formatted;
+        if (state.mathsAnswered || state.mathsStartTime === null) return;
+        const elapsed = (performance.now() - state.mathsStartTime) / 1000;
+        state.mathsElapsed = elapsed;
+        const txt = `${elapsed.toFixed(1)}s`;
+        document.getElementById('mathsLiveTimer').textContent = txt;
+        document.getElementById('mathsTimerBadge').textContent = txt;
       }, 100);
     }
 
-    function stopQuestionTimerInterval() {
-      if (state.timerIntervalId !== null) {
-        clearInterval(state.timerIntervalId);
-        state.timerIntervalId = null;
-      }
+    function toggleMathsHint() {
+      const box = document.getElementById('mathsHintBox');
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) speakText(box.textContent);
     }
 
-    function toggleHint() {
-      const hintBox = document.getElementById('hintBox');
-      hintBox.classList.toggle('hidden');
-      if (!hintBox.classList.contains('hidden')) {
-        speakText(hintBox.textContent);
-      }
-    }
-
-    function speakCurrentQuestion() {
-      const q = state.quizQuestions[state.currentQuestionIndex];
+    function speakCurrentMathsQuestion() {
+      const q = state.mathsQuestions[state.mathsIndex];
       if (q) speakText(`What is ${q.a} times ${q.b}?`);
     }
 
-    function submitAnswer(selectedValue, clickedBtn) {
-      if (state.questionAnswered) return;
-      state.questionAnswered = true;
+    function submitMathsAnswer(selectedVal, clickedBtn) {
+      if (state.mathsAnswered) return;
+      state.mathsAnswered = true;
 
-      const elapsedSeconds = state.questionStartTime !== null
-        ? Math.max(0.1, (performance.now() - state.questionStartTime) / 1000)
-        : state.questionElapsedSeconds;
-      state.questionElapsedSeconds = elapsedSeconds;
-      stopQuestionTimerInterval();
+      const elapsed = state.mathsStartTime !== null
+        ? Math.max(0.1, (performance.now() - state.mathsStartTime) / 1000)
+        : state.mathsElapsed;
+      state.mathsElapsed = elapsed;
+      stopTimer();
 
-      const formattedTime = `${elapsedSeconds.toFixed(1)}s`;
-      document.getElementById('liveQuestionTimer').textContent = formattedTime;
-      document.getElementById('questionTimerBadge').textContent = formattedTime;
+      const timeStr = `${elapsed.toFixed(1)}s`;
+      document.getElementById('mathsLiveTimer').textContent = timeStr;
+      document.getElementById('mathsTimerBadge').textContent = timeStr;
 
-      const q = state.quizQuestions[state.currentQuestionIndex];
-      const isCorrect = Number(selectedValue) === q.answer;
+      const q = state.mathsQuestions[state.mathsIndex];
+      const isCorrect = Number(selectedVal) === q.answer;
 
-      state.quizResults.push({
+      state.mathsResults.push({
         number: q.index,
         prompt: `${q.a} × ${q.b}`,
         correctAnswer: q.answer,
-        userAnswer: Number(selectedValue),
+        userAnswer: Number(selectedVal),
         isCorrect,
-        timeTaken: elapsedSeconds
+        timeTaken: elapsed
       });
 
-      const allButtons = document.querySelectorAll('#choicesGrid button');
-      allButtons.forEach((b) => {
+      document.querySelectorAll('#mathsChoicesGrid button').forEach((b) => {
         b.disabled = true;
         b.classList.remove('cursor-pointer', 'hover:bg-indigo-100');
         const val = Number(b.dataset.value);
         if (val === q.answer) {
-          b.className = 'py-3 sm:py-4 rounded-xl sm:rounded-2xl font-display text-xl sm:text-2xl font-bold bg-emerald-500 text-white border border-emerald-600 shadow-2xs';
+          b.className = 'py-2.5 sm:py-3.5 rounded-xl font-display text-xl sm:text-2xl font-bold bg-emerald-500 text-white border border-emerald-600';
         } else if (b === clickedBtn && !isCorrect) {
-          b.className = 'py-3 sm:py-4 rounded-xl sm:rounded-2xl font-display text-xl sm:text-2xl font-bold bg-rose-500 text-white border border-rose-600 shadow-2xs';
+          b.className = 'py-2.5 sm:py-3.5 rounded-xl font-display text-xl sm:text-2xl font-bold bg-rose-500 text-white border border-rose-600';
         } else {
-          b.className = 'py-3 sm:py-4 rounded-xl sm:rounded-2xl font-display text-xl sm:text-2xl font-bold bg-slate-100 text-slate-400 border border-slate-200 opacity-70';
+          b.className = 'py-2.5 sm:py-3.5 rounded-xl font-display text-xl sm:text-2xl font-bold bg-slate-100 text-slate-400 border border-slate-200 opacity-70';
         }
       });
 
-      const feedbackArea = document.getElementById('feedbackArea');
-      const feedbackMsg = document.getElementById('feedbackMessage');
-      const nextBtn = document.getElementById('nextQuestionBtn');
-
+      const msg = document.getElementById('mathsFeedbackMessage');
       if (isCorrect) {
-        state.streak += 1;
+        state.mathsStreak += 1;
         addStars(1);
-        feedbackMsg.className = 'rounded-xl p-2.5 font-bold text-xs sm:text-sm bg-emerald-100 border border-emerald-300 text-emerald-950';
-        feedbackMsg.textContent = `🎉 Awesome! ${q.a} × ${q.b} = ${q.answer} in ${formattedTime} (+1 ⭐)`;
-        speakText(`Awesome! ${q.a} times ${q.b} is ${q.answer}.`);
+        msg.className = 'rounded-xl px-2.5 py-2 font-bold text-xs sm:text-sm bg-emerald-100 border border-emerald-300 text-emerald-950';
+        msg.textContent = `✅ Right! ${q.a} × ${q.b} = ${q.answer} in ${timeStr} (+1 ⭐)`;
+        speakText(`Right! ${q.a} times ${q.b} is ${q.answer}.`);
       } else {
-        state.streak = 0;
-        feedbackMsg.className = 'rounded-xl p-2.5 font-bold text-xs sm:text-sm bg-rose-100 border border-rose-300 text-rose-950';
-        feedbackMsg.textContent = `💪 Good try! ${q.a} × ${q.b} = ${q.answer} (${formattedTime})`;
-        speakText(`Good try! ${q.a} times ${q.b} equals ${q.answer}.`);
+        state.mathsStreak = 0;
+        msg.className = 'rounded-xl px-2.5 py-2 font-bold text-xs sm:text-sm bg-rose-100 border border-rose-300 text-rose-950';
+        msg.textContent = `❌ Wrong — ${q.a} × ${q.b} = ${q.answer} (${timeStr})`;
+        speakText(`Wrong. ${q.a} times ${q.b} is ${q.answer}.`);
       }
 
-      nextBtn.textContent =
-        state.currentQuestionIndex === TOTAL_QUESTIONS - 1
-          ? 'See 20-Question Summary →'
-          : 'Next Question →';
+      document.getElementById('mathsNextBtn').textContent =
+        state.mathsIndex === TOTAL_QUESTIONS - 1 ? 'See 20-Question Summary →' : 'Next Question →';
 
-      updateScoreboardCounts();
-      feedbackArea.classList.remove('hidden');
+      updateMathsScoreboard();
+      document.getElementById('mathsFeedbackArea').classList.remove('hidden');
     }
 
-    function updateScoreboardCounts() {
-      const correct = state.quizResults.filter((r) => r.isCorrect).length;
-      const incorrect = state.quizResults.filter((r) => !r.isCorrect).length;
-      document.getElementById('correctCount').textContent = correct;
-      document.getElementById('incorrectCount').textContent = incorrect;
-      document.getElementById('streakCount').textContent = state.streak;
+    function updateMathsScoreboard() {
+      const c = state.mathsResults.filter((r) => r.isCorrect).length;
+      const w = state.mathsResults.filter((r) => !r.isCorrect).length;
+      document.getElementById('mathsCorrectCount').textContent = c;
+      document.getElementById('mathsIncorrectCount').textContent = w;
+      document.getElementById('mathsStreakCount').textContent = state.mathsStreak;
     }
 
-    function goToNextQuestion() {
-      if (state.currentQuestionIndex + 1 < TOTAL_QUESTIONS) {
-        loadQuestion(state.currentQuestionIndex + 1);
+    function goToNextMathsQuestion() {
+      if (state.mathsIndex + 1 < TOTAL_QUESTIONS) {
+        loadMathsQuestion(state.mathsIndex + 1);
       } else {
-        showQuizSummary();
+        showMathsSummary();
       }
     }
 
-    function showQuizSummary() {
-      stopQuestionTimerInterval();
-      document.getElementById('activeQuestionCard').classList.add('hidden');
-      document.getElementById('quizSummaryCard').classList.remove('hidden');
+    function showMathsSummary() {
+      stopTimer();
+      document.getElementById('mathsActiveCard').classList.add('hidden');
+      document.getElementById('mathsSummaryCard').classList.remove('hidden');
 
-      const results = state.quizResults;
+      const results = state.mathsResults;
       const correctItems = results.filter((r) => r.isCorrect);
       const incorrectItems = results.filter((r) => !r.isCorrect);
-
-      const correctCount = correctItems.length;
-      const incorrectCount = incorrectItems.length;
-      const accuracy = Math.round((correctCount / TOTAL_QUESTIONS) * 100);
-
-      const totalTime = results.reduce((sum, r) => sum + r.timeTaken, 0);
+      const cCount = correctItems.length;
+      const wCount = incorrectItems.length;
+      const acc = Math.round((cCount / TOTAL_QUESTIONS) * 100);
+      const totalTime = results.reduce((s, r) => s + r.timeTaken, 0);
       const overallAvg = totalTime / TOTAL_QUESTIONS;
-      const correctAvg = correctCount > 0
-        ? `${(correctItems.reduce((sum, r) => sum + r.timeTaken, 0) / correctCount).toFixed(1)}s`
-        : '—';
-      const incorrectAvg = incorrectCount > 0
-        ? `${(incorrectItems.reduce((sum, r) => sum + r.timeTaken, 0) / incorrectCount).toFixed(1)}s`
-        : '—';
+      const cAvg = cCount > 0 ? `${(correctItems.reduce((s, r) => s + r.timeTaken, 0) / cCount).toFixed(1)}s` : '—';
+      const wAvg = wCount > 0 ? `${(incorrectItems.reduce((s, r) => s + r.timeTaken, 0) / wCount).toFixed(1)}s` : '—';
 
-      document.getElementById('summaryCorrectCount').textContent = correctCount;
-      document.getElementById('summaryIncorrectCount').textContent = incorrectCount;
-      document.getElementById('summaryAccuracy').textContent = `${accuracy}%`;
-      document.getElementById('summaryTotalTime').textContent = `${totalTime.toFixed(1)}s`;
+      document.getElementById('mathsSummaryCorrect').textContent = cCount;
+      document.getElementById('mathsSummaryIncorrect').textContent = wCount;
+      document.getElementById('mathsSummaryAccuracy').textContent = `${acc}%`;
+      document.getElementById('mathsSummaryTotalTime').textContent = `${totalTime.toFixed(1)}s`;
+      document.getElementById('mathsSummaryOverallAvg').textContent = `${overallAvg.toFixed(1)}s`;
+      document.getElementById('mathsSummaryCorrectAvg').textContent = cAvg;
+      document.getElementById('mathsSummaryIncorrectAvg').textContent = wAvg;
 
-      document.getElementById('summaryOverallAvg').textContent = `${overallAvg.toFixed(1)}s`;
-      document.getElementById('summaryCorrectAvg').textContent = correctAvg;
-      document.getElementById('summaryIncorrectAvg').textContent = incorrectAvg;
-
-      if (accuracy >= 80) {
-        document.getElementById('summaryMedal').textContent = '🏆';
-        document.getElementById('summaryTitle').textContent = 'Superstar Safari Finish!';
+      if (acc >= 80) {
+        document.getElementById('mathsSummaryMedal').textContent = '🏆';
         launchConfetti();
-      } else if (accuracy >= 50) {
-        document.getElementById('summaryMedal').textContent = '🌟';
-        document.getElementById('summaryTitle').textContent = 'Great 20-Question Effort!';
+      } else if (acc >= 50) {
+        document.getElementById('mathsSummaryMedal').textContent = '🌟';
       } else {
-        document.getElementById('summaryMedal').textContent = '🦁';
-        document.getElementById('summaryTitle').textContent = '20-Question Round Complete!';
+        document.getElementById('mathsSummaryMedal').textContent = '🦁';
       }
 
-      const tbody = document.getElementById('summaryTableBody');
+      const tbody = document.getElementById('mathsSummaryTableBody');
       tbody.innerHTML = '';
-
       results.forEach((item) => {
         const tr = document.createElement('tr');
         tr.className = item.isCorrect ? 'bg-emerald-50/40' : 'bg-rose-50/40';
-
         tr.innerHTML = `
-          <td class="py-2 px-2.5 text-slate-600">${item.number}</td>
-          <td class="py-2 px-2.5 font-display text-sm sm:text-base text-indigo-950">${item.prompt} = ${item.correctAnswer}</td>
-          <td class="py-2 px-2.5 ${item.isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
-            ${item.userAnswer}
-          </td>
-          <td class="py-2 px-2.5">
-            ${
-              item.isCorrect
-                ? '<span class="inline-flex items-center bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-full text-[11px] font-extrabold">✅ Right</span>'
-                : '<span class="inline-flex items-center bg-rose-100 text-rose-900 px-2 py-0.5 rounded-full text-[11px] font-extrabold">❌ Wrong</span>'
-            }
-          </td>
-          <td class="py-2 px-2.5 text-right font-bold text-slate-800 tabular-nums">${item.timeTaken.toFixed(1)}s</td>
+          <td class="py-1.5 px-2 text-slate-600">${item.number}</td>
+          <td class="py-1.5 px-2 font-display text-indigo-950">${item.prompt} = ${item.correctAnswer}</td>
+          <td class="py-1.5 px-2 ${item.isCorrect ? 'text-emerald-800' : 'text-rose-800'}">${item.userAnswer}</td>
+          <td class="py-1.5 px-2">${item.isCorrect ? '<span class="bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-full text-[11px] font-extrabold">✅ Right</span>' : '<span class="bg-rose-100 text-rose-900 px-2 py-0.5 rounded-full text-[11px] font-extrabold">❌ Wrong</span>'}</td>
+          <td class="py-1.5 px-2 text-right font-bold tabular-nums">${item.timeTaken.toFixed(1)}s</td>
         `;
         tbody.appendChild(tr);
       });
-
-      speakText(`Round finished! You got ${correctCount} out of ${TOTAL_QUESTIONS} correct.`);
     }
 
-    // Initialize app
+    // ================= 20-QUESTION ENGLISH QUIZ (SYNONYMS & ANTONYMS) =================
+    function selectEnglishType(type) {
+      state.englishType = type;
+      const synBtn = document.getElementById('synonymModeBtn');
+      const antBtn = document.getElementById('antonymModeBtn');
+
+      if (type === 'synonyms') {
+        synBtn.className = 'px-2.5 py-0.5 rounded-md font-extrabold text-[11px] sm:text-xs cursor-pointer transition bg-teal-600 text-white';
+        antBtn.className = 'px-2.5 py-0.5 rounded-md font-extrabold text-[11px] sm:text-xs cursor-pointer transition text-teal-900 hover:bg-teal-100';
+      } else {
+        antBtn.className = 'px-2.5 py-0.5 rounded-md font-extrabold text-[11px] sm:text-xs cursor-pointer transition bg-teal-600 text-white';
+        synBtn.className = 'px-2.5 py-0.5 rounded-md font-extrabold text-[11px] sm:text-xs cursor-pointer transition text-teal-900 hover:bg-teal-100';
+      }
+
+      startNewEnglishQuizRound();
+    }
+
+    function getWordMeaning(entry, candidateWord) {
+      if (entry.meanings && entry.meanings[candidateWord]) {
+        return entry.meanings[candidateWord];
+      }
+      const other = ENGLISH_WORD_BANK.find((w) => w.word === candidateWord);
+      if (other) return other.def;
+      return `A word used in English (${candidateWord}).`;
+    }
+
+    function generateEnglishQuestions(type) {
+      const shuffledBank = [...ENGLISH_WORD_BANK].sort(() => Math.random() - 0.5);
+      const questions = [];
+
+      for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+        const entry = shuffledBank[i % shuffledBank.length];
+        const correctWord = type === 'synonyms' ? entry.syn : entry.ant;
+        const distractors = new Set();
+
+        // Pull candidate words from this entry's meanings or other entries
+        const candidatePool = [
+          ...Object.keys(entry.meanings || {}),
+          ...ENGLISH_WORD_BANK.map((w) => w.word),
+          ...ENGLISH_WORD_BANK.map((w) => w.syn),
+          ...ENGLISH_WORD_BANK.map((w) => w.ant)
+        ];
+
+        while (distractors.size < 3) {
+          const w = candidatePool[Math.floor(Math.random() * candidatePool.length)];
+          if (w && w !== correctWord && w.toLowerCase() !== entry.word.toLowerCase()) {
+            distractors.add(w);
+          }
+        }
+
+        const options = [correctWord, ...Array.from(distractors)].sort(() => Math.random() - 0.5);
+        questions.push({
+          index: i + 1,
+          type,
+          word: entry.word,
+          definition: entry.def,
+          correctWord,
+          options,
+          entry
+        });
+      }
+
+      return questions;
+    }
+
+    function startNewEnglishQuizRound() {
+      stopTimer();
+      state.englishQuestions = generateEnglishQuestions(state.englishType);
+      state.englishResults = [];
+      state.englishIndex = 0;
+      state.englishStreak = 0;
+      state.englishAnswered = false;
+
+      updateEnglishScoreboard();
+      document.getElementById('engSummaryCard').classList.add('hidden');
+      document.getElementById('engActiveCard').classList.remove('hidden');
+      loadEnglishQuestion(0);
+    }
+
+    function loadEnglishQuestion(idx) {
+      state.englishIndex = idx;
+      state.englishAnswered = false;
+      state.englishStartTime = performance.now();
+      state.englishElapsed = 0;
+
+      const q = state.englishQuestions[idx];
+      const modeLabel = q.type === 'synonyms' ? 'Synonyms' : 'Antonyms';
+
+      document.getElementById('engProgressText').textContent = `${idx + 1}/${TOTAL_QUESTIONS}`;
+      document.getElementById('engQuestionLabel').textContent = `${modeLabel} • Q ${idx + 1} of ${TOTAL_QUESTIONS}`;
+      document.getElementById('engTaskPrompt').textContent =
+        q.type === 'synonyms'
+          ? 'Pick the word with a SIMILAR meaning (Synonym)'
+          : 'Pick the word with the OPPOSITE meaning (Antonym)';
+      document.getElementById('engTargetWord').textContent = q.word;
+      document.getElementById('engTargetDefinition').textContent = `Definition: ${q.definition}`;
+      document.getElementById('engProgressBar').style.width = `${((idx + 1) / TOTAL_QUESTIONS) * 100}%`;
+      document.getElementById('engLiveTimer').textContent = '0.0s';
+      document.getElementById('engTimerBadge').textContent = '0.0s';
+
+      document.getElementById('engFeedbackArea').classList.add('hidden');
+
+      const grid = document.getElementById('engChoicesGrid');
+      grid.innerHTML = '';
+
+      q.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = opt;
+        btn.dataset.word = opt;
+        btn.className = 'btn-bouncy py-2.5 sm:py-3 px-2 rounded-xl font-display text-base sm:text-xl font-bold bg-teal-50 hover:bg-teal-100 text-teal-950 border border-teal-200 cursor-pointer';
+        btn.onclick = () => submitEnglishAnswer(opt, btn);
+        grid.appendChild(btn);
+      });
+
+      startEnglishTimer();
+      speakText(`${modeLabel}. Question ${idx + 1}. Word: ${q.word}. ${q.definition}`);
+    }
+
+    function startEnglishTimer() {
+      stopTimer();
+      state.timerIntervalId = setInterval(() => {
+        if (state.englishAnswered || state.englishStartTime === null) return;
+        const elapsed = (performance.now() - state.englishStartTime) / 1000;
+        state.englishElapsed = elapsed;
+        const txt = `${elapsed.toFixed(1)}s`;
+        document.getElementById('engLiveTimer').textContent = txt;
+        document.getElementById('engTimerBadge').textContent = txt;
+      }, 100);
+    }
+
+    function speakCurrentEnglishQuestion() {
+      const q = state.englishQuestions[state.englishIndex];
+      if (q) speakText(`Word: ${q.word}. Definition: ${q.definition}`);
+    }
+
+    function submitEnglishAnswer(selectedWord, clickedBtn) {
+      if (state.englishAnswered) return;
+      state.englishAnswered = true;
+
+      const elapsed = state.englishStartTime !== null
+        ? Math.max(0.1, (performance.now() - state.englishStartTime) / 1000)
+        : state.englishElapsed;
+      state.englishElapsed = elapsed;
+      stopTimer();
+
+      const timeStr = `${elapsed.toFixed(1)}s`;
+      document.getElementById('engLiveTimer').textContent = timeStr;
+      document.getElementById('engTimerBadge').textContent = timeStr;
+
+      const q = state.englishQuestions[state.englishIndex];
+      const isCorrect = selectedWord === q.correctWord;
+      const clickedMeaning = getWordMeaning(q.entry, selectedWord);
+      const correctMeaning = getWordMeaning(q.entry, q.correctWord);
+
+      state.englishResults.push({
+        number: q.index,
+        type: q.type,
+        word: q.word,
+        pickedWord: selectedWord,
+        correctWord: q.correctWord,
+        clickedMeaning,
+        isCorrect,
+        timeTaken: elapsed
+      });
+
+      document.querySelectorAll('#engChoicesGrid button').forEach((b) => {
+        b.disabled = true;
+        b.classList.remove('cursor-pointer', 'hover:bg-teal-100');
+        const w = b.dataset.word;
+        if (w === q.correctWord) {
+          b.className = 'py-2.5 sm:py-3 px-2 rounded-xl font-display text-base sm:text-xl font-bold bg-emerald-500 text-white border border-emerald-600';
+        } else if (b === clickedBtn && !isCorrect) {
+          b.className = 'py-2.5 sm:py-3 px-2 rounded-xl font-display text-base sm:text-xl font-bold bg-rose-500 text-white border border-rose-600';
+        } else {
+          b.className = 'py-2.5 sm:py-3 px-2 rounded-xl font-display text-base sm:text-xl font-bold bg-slate-100 text-slate-400 border border-slate-200 opacity-70';
+        }
+      });
+
+      const verdictBanner = document.getElementById('engVerdictBanner');
+      const meaningBox = document.getElementById('engClickedMeaningBox');
+
+      if (isCorrect) {
+        state.englishStreak += 1;
+        addStars(1);
+        verdictBanner.className = 'rounded-xl px-3 py-2 font-extrabold text-xs sm:text-sm bg-emerald-100 border border-emerald-300 text-emerald-950';
+        verdictBanner.textContent = `✅ Right! "${selectedWord}" is the ${q.type === 'synonyms' ? 'synonym' : 'antonym'} for "${q.word}" (${timeStr}) (+1 ⭐)`;
+        meaningBox.innerHTML = `<span class="font-extrabold text-teal-900">Meaning of "${selectedWord}":</span> ${clickedMeaning}`;
+        speakText(`Right! ${selectedWord} means ${clickedMeaning}`);
+      } else {
+        state.englishStreak = 0;
+        verdictBanner.className = 'rounded-xl px-3 py-2 font-extrabold text-xs sm:text-sm bg-rose-100 border border-rose-300 text-rose-950';
+        verdictBanner.textContent = `❌ Wrong — You picked "${selectedWord}", but the answer is "${q.correctWord}" (${timeStr})`;
+        meaningBox.innerHTML = `
+          <div><span class="font-extrabold text-rose-900">Meaning of "${selectedWord}":</span> ${clickedMeaning}</div>
+          <div class="mt-1 pt-1 border-t border-slate-200"><span class="font-extrabold text-emerald-900">Meaning of "${q.correctWord}":</span> ${correctMeaning}</div>
+        `;
+        speakText(`Wrong. ${selectedWord} means ${clickedMeaning}. The answer is ${q.correctWord}.`);
+      }
+
+      document.getElementById('engNextBtn').textContent =
+        state.englishIndex === TOTAL_QUESTIONS - 1 ? 'See 20-Question Summary →' : 'Next Question →';
+
+      updateEnglishScoreboard();
+      document.getElementById('engFeedbackArea').classList.remove('hidden');
+    }
+
+    function updateEnglishScoreboard() {
+      const c = state.englishResults.filter((r) => r.isCorrect).length;
+      const w = state.englishResults.filter((r) => !r.isCorrect).length;
+      document.getElementById('engCorrectCount').textContent = c;
+      document.getElementById('engIncorrectCount').textContent = w;
+      document.getElementById('engStreakCount').textContent = state.englishStreak;
+    }
+
+    function goToNextEnglishQuestion() {
+      if (state.englishIndex + 1 < TOTAL_QUESTIONS) {
+        loadEnglishQuestion(state.englishIndex + 1);
+      } else {
+        showEnglishSummary();
+      }
+    }
+
+    function showEnglishSummary() {
+      stopTimer();
+      document.getElementById('engActiveCard').classList.add('hidden');
+      document.getElementById('engSummaryCard').classList.remove('hidden');
+
+      const results = state.englishResults;
+      const correctItems = results.filter((r) => r.isCorrect);
+      const incorrectItems = results.filter((r) => !r.isCorrect);
+      const cCount = correctItems.length;
+      const wCount = incorrectItems.length;
+      const acc = Math.round((cCount / TOTAL_QUESTIONS) * 100);
+      const totalTime = results.reduce((s, r) => s + r.timeTaken, 0);
+      const overallAvg = totalTime / TOTAL_QUESTIONS;
+      const cAvg = cCount > 0 ? `${(correctItems.reduce((s, r) => s + r.timeTaken, 0) / cCount).toFixed(1)}s` : '—';
+      const wAvg = wCount > 0 ? `${(incorrectItems.reduce((s, r) => s + r.timeTaken, 0) / wCount).toFixed(1)}s` : '—';
+
+      const sectionName = state.englishType === 'synonyms' ? 'Synonyms' : 'Antonyms';
+      document.getElementById('engSummaryTitle').textContent = `20-Question ${sectionName} Complete!`;
+      document.getElementById('engSummaryCorrect').textContent = cCount;
+      document.getElementById('engSummaryIncorrect').textContent = wCount;
+      document.getElementById('engSummaryAccuracy').textContent = `${acc}%`;
+      document.getElementById('engSummaryTotalTime').textContent = `${totalTime.toFixed(1)}s`;
+      document.getElementById('engSummaryOverallAvg').textContent = `${overallAvg.toFixed(1)}s`;
+      document.getElementById('engSummaryCorrectAvg').textContent = cAvg;
+      document.getElementById('engSummaryIncorrectAvg').textContent = wAvg;
+
+      if (acc >= 80) {
+        document.getElementById('engSummaryMedal').textContent = '🏆';
+        launchConfetti();
+      } else if (acc >= 50) {
+        document.getElementById('engSummaryMedal').textContent = '🌟';
+      } else {
+        document.getElementById('engSummaryMedal').textContent = '📚';
+      }
+
+      const tbody = document.getElementById('engSummaryTableBody');
+      tbody.innerHTML = '';
+      results.forEach((item) => {
+        const tr = document.createElement('tr');
+        tr.className = item.isCorrect ? 'bg-emerald-50/40' : 'bg-rose-50/40';
+        tr.innerHTML = `
+          <td class="py-1.5 px-2 text-slate-600">${item.number}</td>
+          <td class="py-1.5 px-2 font-display text-indigo-950">${item.word}</td>
+          <td class="py-1.5 px-2 ${item.isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+            ${item.pickedWord}${item.isCorrect ? '' : ` <span class="text-emerald-800">(${item.correctWord})</span>`}
+          </td>
+          <td class="py-1.5 px-2">${item.isCorrect ? '<span class="bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-full text-[11px] font-extrabold">✅ Right</span>' : '<span class="bg-rose-100 text-rose-900 px-2 py-0.5 rounded-full text-[11px] font-extrabold">❌ Wrong</span>'}</td>
+          <td class="py-1.5 px-2 text-right font-bold tabular-nums">${item.timeTaken.toFixed(1)}s</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Initialize Learn mode
     renderTableSelector();
     renderTableRows();
     renderVisualGroups();
