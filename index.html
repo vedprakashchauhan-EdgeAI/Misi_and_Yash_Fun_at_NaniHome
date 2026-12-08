@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Safari Learning Hub (1-20 Maths & English Quiz)</title>
+  <title>Safari Learning Hub (Maths, English & Periodic Table)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,19 +45,24 @@
       0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
       100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
     }
+    .pt-grid {
+      display: grid;
+      grid-template-columns: repeat(18, minmax(42px, 1fr));
+      gap: 3px;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-200">
   <!-- Compact Top Header -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-amber-200 shadow-2xs">
-    <div class="max-w-5xl mx-auto px-2.5 sm:px-4 py-1.5 flex items-center justify-between gap-2">
+    <div class="max-w-6xl mx-auto px-2.5 sm:px-4 py-1.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-1.5 min-w-0">
         <span class="text-lg sm:text-2xl shrink-0" aria-hidden="true">🦁</span>
         <div class="truncate">
           <h1 class="text-xs sm:text-lg font-bold text-indigo-900 leading-tight truncate">
-            Safari Explorer <span class="text-amber-500">Maths &amp; English</span>
+            Safari Explorer <span class="text-amber-500">Learning Hub</span>
           </h1>
-          <p class="hidden sm:block text-[11px] text-slate-600 font-semibold">Tables 1–20, 20-Q Maths &amp; 20-Q Word Quizzes</p>
+          <p class="hidden sm:block text-[11px] text-slate-600 font-semibold">Tables 1–20, Maths, English &amp; Periodic Table</p>
         </div>
       </div>
 
@@ -82,14 +87,14 @@
   </header>
 
   <!-- Main Container -->
-  <main class="max-w-5xl mx-auto px-2 sm:px-4 py-1.5 sm:py-4">
+  <main class="max-w-6xl mx-auto px-2 sm:px-4 py-1.5 sm:py-4">
     <!-- Top Section Switcher -->
-    <div class="flex justify-center gap-1.5 sm:gap-2 mb-2 sm:mb-4">
+    <div class="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-2 sm:mb-4">
       <button
         id="learnTabBtn"
         type="button"
         onclick="switchTopSection('learn')"
-        class="btn-bouncy flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-indigo-600 text-white border-indigo-700"
+        class="btn-bouncy flex items-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-indigo-600 text-white border-indigo-700"
       >
         <span aria-hidden="true">📘</span>
         <span>Learn 1–20</span>
@@ -99,7 +104,7 @@
         id="mathsQuizTabBtn"
         type="button"
         onclick="switchTopSection('mathsQuiz')"
-        class="btn-bouncy flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-white text-indigo-900 border-indigo-200 hover:bg-indigo-50"
+        class="btn-bouncy flex items-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-white text-indigo-900 border-indigo-200 hover:bg-indigo-50"
       >
         <span aria-hidden="true">🧮</span>
         <span>Maths Quiz</span>
@@ -109,10 +114,20 @@
         id="englishQuizTabBtn"
         type="button"
         onclick="switchTopSection('englishQuiz')"
-        class="btn-bouncy flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-white text-teal-900 border-teal-200 hover:bg-teal-50"
+        class="btn-bouncy flex items-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-white text-teal-900 border-teal-200 hover:bg-teal-50"
       >
         <span aria-hidden="true">📚</span>
         <span>English Quiz</span>
+      </button>
+
+      <button
+        id="periodicTabBtn"
+        type="button"
+        onclick="switchTopSection('periodic')"
+        class="btn-bouncy flex items-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-white text-amber-900 border-amber-300 hover:bg-amber-50"
+      >
+        <span aria-hidden="true">🧪</span>
+        <span>Periodic Table</span>
       </button>
     </div>
 
@@ -178,7 +193,6 @@
 
     <!-- ==================== 20-QUESTION MATHS QUIZ SECTION ==================== -->
     <section id="mathsQuizSection" class="hidden space-y-1.5 sm:space-y-3">
-      <!-- Compact Top Stats & Controls -->
       <div class="bg-white rounded-2xl px-2.5 py-2 sm:px-4 sm:py-3 border border-purple-100 shadow-2xs space-y-1.5">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5">
@@ -240,7 +254,6 @@
         </div>
       </div>
 
-      <!-- Tightly Framed Active Maths Question Card -->
       <div
         id="mathsActiveCard"
         class="bg-white rounded-2xl px-3 py-3 sm:px-6 sm:py-5 border border-purple-200 shadow-2xs flex flex-col items-center justify-between text-center min-h-[340px] sm:min-h-[370px] space-y-2.5 animate-pop"
@@ -296,7 +309,6 @@
         </div>
       </div>
 
-      <!-- Maths 20-Question Summary Screen -->
       <div id="mathsSummaryCard" class="hidden bg-white rounded-2xl p-3.5 sm:p-6 border border-emerald-200 shadow-2xs space-y-3.5 animate-pop">
         <div class="text-center space-y-0.5">
           <div id="mathsSummaryMedal" class="text-3xl">🏆</div>
@@ -374,10 +386,8 @@
 
     <!-- ==================== 20-QUESTION ENGLISH QUIZ SECTION ==================== -->
     <section id="englishQuizSection" class="hidden space-y-1.5 sm:space-y-3">
-      <!-- Compact Top Section Picker, Stats & Timer -->
       <div class="bg-white rounded-2xl px-2.5 py-2 sm:px-4 sm:py-3 border border-teal-100 shadow-2xs space-y-1.5">
         <div class="flex flex-wrap items-center justify-between gap-1.5">
-          <!-- Synonyms vs Antonyms Toggle -->
           <div class="inline-flex rounded-lg bg-teal-50 p-0.5 border border-teal-200">
             <button
               id="synonymModeBtn"
@@ -442,7 +452,6 @@
         </div>
       </div>
 
-      <!-- Active English Question Card -->
       <div
         id="engActiveCard"
         class="bg-white rounded-2xl px-3 py-3 sm:px-6 sm:py-5 border border-teal-200 shadow-2xs flex flex-col items-center justify-between text-center min-h-[360px] sm:min-h-[390px] space-y-2.5 animate-pop"
@@ -479,10 +488,8 @@
           </button>
         </div>
 
-        <!-- 4 Options Grid -->
         <div id="engChoicesGrid" class="grid grid-cols-2 gap-2 w-full max-w-lg"></div>
 
-        <!-- Clicked Option Meaning + Right/Wrong Indicator + Next Button -->
         <div id="engFeedbackArea" class="hidden w-full max-w-lg space-y-1.5 pt-1 text-left">
           <div id="engVerdictBanner" class="rounded-xl px-3 py-2 font-extrabold text-xs sm:text-sm"></div>
           <div id="engClickedMeaningBox" class="rounded-xl px-3 py-2 bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 font-semibold"></div>
@@ -497,7 +504,6 @@
         </div>
       </div>
 
-      <!-- English 20-Question Summary Screen -->
       <div id="engSummaryCard" class="hidden bg-white rounded-2xl p-3.5 sm:p-6 border border-teal-200 shadow-2xs space-y-3.5 animate-pop">
         <div class="text-center space-y-0.5">
           <div id="engSummaryMedal" class="text-3xl">🏆</div>
@@ -564,11 +570,336 @@
           </button>
           <button
             type="button"
-            onclick="switchTopSection('mathsQuiz')"
-            class="btn-bouncy bg-purple-100 hover:bg-purple-200 text-purple-950 font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer"
+            onclick="switchTopSection('periodic')"
+            class="btn-bouncy bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer"
           >
-            🧮 Try Maths Quiz
+            🧪 Try Periodic Table
           </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PERIODIC TABLE SECTION (3 SUB-SECTIONS) ==================== -->
+    <section id="periodicSection" class="hidden space-y-2.5 sm:space-y-4">
+      <!-- 3-Section Sub-Navigation -->
+      <div class="bg-white rounded-2xl p-2 sm:p-3 border border-amber-200 shadow-2xs flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex flex-wrap rounded-xl bg-amber-50 p-1 border border-amber-200 gap-1">
+          <button
+            id="ptSubBtnTable"
+            type="button"
+            onclick="switchPeriodicSubSection('table')"
+            class="px-3 py-1 rounded-lg font-extrabold text-xs sm:text-sm cursor-pointer transition bg-amber-500 text-white shadow-2xs"
+          >
+            1. Periodic Table (118)
+          </button>
+          <button
+            id="ptSubBtnFirst20"
+            type="button"
+            onclick="switchPeriodicSubSection('first20')"
+            class="px-3 py-1 rounded-lg font-extrabold text-xs sm:text-sm cursor-pointer transition text-amber-950 hover:bg-amber-100"
+          >
+            2. First 20 Elements
+          </button>
+          <button
+            id="ptSubBtnQuiz"
+            type="button"
+            onclick="switchPeriodicSubSection('quiz')"
+            class="px-3 py-1 rounded-lg font-extrabold text-xs sm:text-sm cursor-pointer transition text-amber-950 hover:bg-amber-100"
+          >
+            3. Elements Quiz
+          </button>
+        </div>
+
+        <span class="text-[11px] font-bold text-slate-600 hidden md:inline">
+          Explore all 118 elements, study the first 20, or test your memory!
+        </span>
+      </div>
+
+      <!-- SUB-SECTION 1: FULL INTERACTIVE PERIODIC TABLE (DEFAULT) -->
+      <div id="ptTableSubView" class="space-y-3 animate-pop">
+        <!-- Selected Element Spotlight Card -->
+        <div class="bg-white rounded-2xl p-3 sm:p-4 border border-indigo-200 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex items-center gap-3 w-full sm:w-auto">
+            <div id="ptDetailTile" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-indigo-400 bg-indigo-50 flex flex-col items-center justify-center shrink-0">
+              <span id="ptDetailNumber" class="text-[11px] font-extrabold text-slate-600 leading-none">1</span>
+              <span id="ptDetailSymbol" class="text-2xl sm:text-3xl font-bold font-display text-indigo-950 leading-tight">H</span>
+              <span id="ptDetailMassShort" class="text-[10px] font-bold text-slate-600 leading-none">1.008</span>
+            </div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <h2 id="ptDetailName" class="text-lg sm:text-2xl font-bold text-indigo-950">Hydrogen</h2>
+                <span id="ptDetailCategory" class="text-[10px] sm:text-xs font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-sky-900">
+                  Reactive Nonmetal
+                </span>
+              </div>
+              <p id="ptDetailFact" class="text-xs sm:text-sm text-slate-700 font-semibold mt-0.5">
+                The lightest and most abundant element in the universe!
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end shrink-0">
+            <div class="bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5 text-center">
+              <div class="text-[9px] font-extrabold uppercase text-amber-700">Atomic Mass</div>
+              <div id="ptDetailMass" class="text-xs sm:text-sm font-extrabold text-amber-950 tabular-nums">1.008 u</div>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-2.5 py-1.5 text-center">
+              <div class="text-[9px] font-extrabold uppercase text-emerald-700">Valency</div>
+              <div id="ptDetailValency" class="text-xs sm:text-sm font-extrabold text-emerald-950">1</div>
+            </div>
+            <button
+              type="button"
+              onclick="speakSelectedElement()"
+              class="btn-bouncy bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-3 py-2 rounded-xl text-xs cursor-pointer"
+              title="Read element details"
+            >
+              🔊 Read
+            </button>
+          </div>
+        </div>
+
+        <!-- Color Legend -->
+        <div class="bg-white rounded-2xl p-2.5 sm:p-3 border border-slate-200 shadow-2xs flex flex-wrap gap-1.5 text-[10px] sm:text-[11px] font-extrabold">
+          <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-900 border border-rose-300">Alkali Metals</span>
+          <span class="px-2 py-0.5 rounded-md bg-orange-100 text-orange-900 border border-orange-300">Alkaline Earth</span>
+          <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300">Transition Metals</span>
+          <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 border border-emerald-300">Post-Transition</span>
+          <span class="px-2 py-0.5 rounded-md bg-teal-100 text-teal-900 border border-teal-300">Metalloids</span>
+          <span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-900 border border-sky-300">Nonmetals</span>
+          <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-900 border border-indigo-300">Halogens</span>
+          <span class="px-2 py-0.5 rounded-md bg-purple-100 text-purple-900 border border-purple-300">Noble Gases</span>
+          <span class="px-2 py-0.5 rounded-md bg-pink-100 text-pink-900 border border-pink-300">Lanthanides</span>
+          <span class="px-2 py-0.5 rounded-md bg-fuchsia-100 text-fuchsia-900 border border-fuchsia-300">Actinides</span>
+        </div>
+
+        <!-- 18-Column Periodic Table Grid -->
+        <div class="bg-white rounded-2xl p-2.5 sm:p-4 border border-amber-200 shadow-2xs overflow-x-auto">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold text-slate-600">Tap any element tile to inspect its properties</span>
+            <span class="text-[11px] font-bold text-slate-400 sm:hidden">Swipe sideways →</span>
+          </div>
+          <div id="periodicTableGrid" class="pt-grid min-w-[790px]"></div>
+        </div>
+      </div>
+
+      <!-- SUB-SECTION 2: FIRST 20 ELEMENTS REFERENCE TABLE -->
+      <div id="ptFirst20SubView" class="hidden bg-white rounded-2xl p-3.5 sm:p-5 border border-emerald-200 shadow-2xs space-y-3 animate-pop">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-xl font-bold text-indigo-950">First 20 Elements (Hydrogen to Calcium)</h2>
+            <p class="text-xs text-slate-600 font-semibold">Tap any row to hear its Name, Symbol, Atomic Number, Mass, and Valency.</p>
+          </div>
+          <button
+            type="button"
+            onclick="switchPeriodicSubSection('quiz')"
+            class="btn-bouncy bg-amber-500 hover:bg-amber-600 text-white font-extrabold px-3 py-1.5 rounded-xl text-xs cursor-pointer"
+          >
+            🎯 Practice Quiz on These →
+          </button>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-indigo-50 text-indigo-950 font-extrabold border-b border-indigo-200">
+                <th class="py-2.5 px-2.5">Atomic #</th>
+                <th class="py-2.5 px-2.5">Symbol</th>
+                <th class="py-2.5 px-2.5">Element Name</th>
+                <th class="py-2.5 px-2.5">Atomic Mass (u)</th>
+                <th class="py-2.5 px-2.5">Valency</th>
+                <th class="py-2.5 px-2.5 hidden sm:table-cell">Group / Type</th>
+              </tr>
+            </thead>
+            <tbody id="first20TableBody" class="divide-y divide-slate-100 font-semibold"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SUB-SECTION 3: PERIODIC TABLE MULTIPLE-CHOICE QUIZ -->
+      <div id="ptQuizSubView" class="hidden space-y-2 sm:space-y-3 animate-pop">
+        <!-- Top Quiz Controls & Scoreboard -->
+        <div class="bg-white rounded-2xl px-2.5 py-2 sm:px-4 sm:py-3 border border-amber-200 shadow-2xs space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <label for="ptQuizPoolSelect" class="sr-only">Element Pool</label>
+              <select
+                id="ptQuizPoolSelect"
+                onchange="startNewPtQuizRound()"
+                class="bg-amber-50 border border-amber-300 text-amber-950 font-bold rounded-lg px-2 py-0.5 text-[11px] sm:text-xs cursor-pointer focus:outline-none focus:border-amber-500"
+              >
+                <option value="first20" selected>Pool: First 20 Elements</option>
+                <option value="all118">Pool: All 118 Elements</option>
+              </select>
+              <span class="hidden md:inline text-[11px] text-slate-500 font-semibold">20 questions • Symbol, Name, Atomic #, Mass &amp; Valency</span>
+            </div>
+
+            <button
+              type="button"
+              onclick="startNewPtQuizRound()"
+              class="btn-bouncy shrink-0 bg-amber-500 hover:bg-amber-600 text-white font-extrabold px-2.5 py-0.5 sm:py-1 rounded-lg text-[11px] sm:text-xs cursor-pointer"
+            >
+              🔄 New 20-Q
+            </button>
+          </div>
+
+          <div class="grid grid-cols-5 gap-1 sm:gap-2">
+            <div class="bg-indigo-50 border border-indigo-200 rounded-lg px-1 py-1 text-center">
+              <div class="text-[9px] sm:text-[10px] font-extrabold text-indigo-600 uppercase leading-none">Q #</div>
+              <div id="ptProgressText" class="text-xs sm:text-sm font-extrabold text-indigo-950 mt-0.5 tabular-nums">1/20</div>
+            </div>
+
+            <div class="bg-emerald-50 border border-emerald-200 rounded-lg px-1 py-1 text-center">
+              <div class="text-[9px] sm:text-[10px] font-extrabold text-emerald-700 uppercase leading-none">✅ Right</div>
+              <div id="ptCorrectCount" class="text-xs sm:text-sm font-extrabold text-emerald-900 mt-0.5 tabular-nums">0</div>
+            </div>
+
+            <div class="bg-rose-50 border border-rose-200 rounded-lg px-1 py-1 text-center">
+              <div class="text-[9px] sm:text-[10px] font-extrabold text-rose-700 uppercase leading-none">❌ Wrong</div>
+              <div id="ptIncorrectCount" class="text-xs sm:text-sm font-extrabold text-rose-900 mt-0.5 tabular-nums">0</div>
+            </div>
+
+            <div class="bg-amber-50 border border-amber-200 rounded-lg px-1 py-1 text-center">
+              <div class="text-[9px] sm:text-[10px] font-extrabold text-amber-700 uppercase leading-none">🔥 Streak</div>
+              <div id="ptStreakCount" class="text-xs sm:text-sm font-extrabold text-amber-900 mt-0.5 tabular-nums">0</div>
+            </div>
+
+            <div class="bg-sky-50 border border-sky-200 rounded-lg px-1 py-1 text-center">
+              <div class="text-[9px] sm:text-[10px] font-extrabold text-sky-700 uppercase leading-none">⏱️ Timer</div>
+              <div id="ptLiveTimer" class="text-xs sm:text-sm font-extrabold text-sky-950 mt-0.5 tabular-nums">0.0s</div>
+            </div>
+          </div>
+
+          <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+            <div
+              id="ptProgressBar"
+              class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 h-full transition-all duration-300"
+              style="width: 5%;"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Active Periodic Table Question Card -->
+        <div
+          id="ptActiveCard"
+          class="bg-white rounded-2xl px-3 py-3 sm:px-6 sm:py-5 border border-amber-200 shadow-2xs flex flex-col items-center justify-between text-center min-h-[350px] sm:min-h-[380px] space-y-2.5 animate-pop"
+        >
+          <div class="w-full max-w-lg flex items-center justify-between gap-2 text-[11px] font-bold text-slate-500">
+            <span id="ptQuestionLabel" class="bg-amber-100 text-amber-950 px-2 py-0.5 rounded-full">
+              Question 1 of 20
+            </span>
+            <span class="bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full tabular-nums">
+              Time: <strong id="ptTimerBadge">0.0s</strong>
+            </span>
+          </div>
+
+          <div class="my-auto py-1 space-y-1 max-w-lg w-full">
+            <p id="ptCategoryBadge" class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-700">
+              Symbol Identification
+            </p>
+            <div id="ptQuestionPrompt" class="text-xl sm:text-3xl font-bold text-indigo-950 font-display leading-snug">
+              Br is the symbol of which element?
+            </div>
+          </div>
+
+          <div class="flex justify-center gap-2">
+            <button
+              type="button"
+              onclick="speakCurrentPtQuestion()"
+              class="btn-bouncy inline-flex items-center gap-1 bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold px-2.5 py-1 rounded-full text-[11px] cursor-pointer"
+            >
+              <span>🔊</span>
+              <span>Read Question</span>
+            </button>
+          </div>
+
+          <div id="ptChoicesGrid" class="grid grid-cols-2 gap-2 w-full max-w-lg"></div>
+
+          <div id="ptFeedbackArea" class="hidden w-full max-w-lg space-y-1.5 pt-1">
+            <div id="ptFeedbackMessage" class="rounded-xl px-3 py-2 font-bold text-xs sm:text-sm"></div>
+            <button
+              id="ptNextBtn"
+              type="button"
+              onclick="goToNextPtQuestion()"
+              class="btn-bouncy w-full bg-amber-500 hover:bg-amber-600 text-white font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer"
+            >
+              Next Question →
+            </button>
+          </div>
+        </div>
+
+        <!-- Periodic Table 20-Question Summary Card -->
+        <div id="ptSummaryCard" class="hidden bg-white rounded-2xl p-3.5 sm:p-6 border border-amber-200 shadow-2xs space-y-3.5 animate-pop">
+          <div class="text-center space-y-0.5">
+            <div id="ptSummaryMedal" class="text-3xl">🏆</div>
+            <h2 class="text-lg sm:text-2xl font-bold text-indigo-950">20-Question Elements Quiz Complete!</h2>
+            <p class="text-xs text-slate-600 font-semibold">Right &amp; wrong answers, averages, and time taken on each element question.</p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2 text-center">
+              <div class="text-[10px] font-extrabold uppercase text-emerald-700">Correct</div>
+              <div id="ptSummaryCorrect" class="text-lg sm:text-2xl font-bold text-emerald-900">0</div>
+            </div>
+            <div class="bg-rose-50 border border-rose-200 rounded-xl p-2 text-center">
+              <div class="text-[10px] font-extrabold uppercase text-rose-700">Incorrect</div>
+              <div id="ptSummaryIncorrect" class="text-lg sm:text-2xl font-bold text-rose-900">0</div>
+            </div>
+            <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2 text-center">
+              <div class="text-[10px] font-extrabold uppercase text-indigo-700">Accuracy</div>
+              <div id="ptSummaryAccuracy" class="text-lg sm:text-2xl font-bold text-indigo-900">0%</div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-2 text-center">
+              <div class="text-[10px] font-extrabold uppercase text-amber-700">Total Time</div>
+              <div id="ptSummaryTotalTime" class="text-lg sm:text-2xl font-bold text-amber-900 tabular-nums">0.0s</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="bg-sky-50 border border-sky-200 rounded-xl p-2 text-center">
+              <div class="text-[10px] font-extrabold uppercase text-sky-700">⏱️ Overall Avg / Question</div>
+              <div id="ptSummaryOverallAvg" class="text-sm sm:text-lg font-bold text-sky-950 tabular-nums">0.0s</div>
+            </div>
+            <div class="bg-emerald-50/80 border border-emerald-300 rounded-xl p-2 text-center">
+              <div class="text-[10px] font-extrabold uppercase text-emerald-800">✅ Avg Time (Correct)</div>
+              <div id="ptSummaryCorrectAvg" class="text-sm sm:text-lg font-bold text-emerald-950 tabular-nums">—</div>
+            </div>
+            <div class="bg-rose-50/80 border border-rose-300 rounded-xl p-2 text-center">
+              <div class="text-[10px] font-extrabold uppercase text-rose-800">❌ Avg Time (Incorrect)</div>
+              <div id="ptSummaryIncorrectAvg" class="text-sm sm:text-lg font-bold text-rose-950 tabular-nums">—</div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 font-extrabold border-b border-slate-200">
+                  <th class="py-2 px-2">#</th>
+                  <th class="py-2 px-2">Question</th>
+                  <th class="py-2 px-2">Your Answer</th>
+                  <th class="py-2 px-2">Result</th>
+                  <th class="py-2 px-2 text-right">Time</th>
+                </tr>
+              </thead>
+              <tbody id="ptSummaryTableBody" class="divide-y divide-slate-100 font-semibold"></tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-2">
+            <button
+              type="button"
+              onclick="startNewPtQuizRound()"
+              class="btn-bouncy bg-amber-500 hover:bg-amber-600 text-white font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer"
+            >
+              🔄 Play Another 20 Element Questions
+            </button>
+            <button
+              type="button"
+              onclick="switchPeriodicSubSection('first20')"
+              class="btn-bouncy bg-emerald-100 hover:bg-emerald-200 text-emerald-950 font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer"
+            >
+              📋 Review First 20 Elements
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -578,7 +909,177 @@
     const TOTAL_QUESTIONS = 20;
     const EMOJIS = ['🦁', '🐼', '🦊', '🐸', '🐢', '🦋', '🍓', '🌟', '🎈', '🐝', '🐬', '🦖'];
 
-    // Word bank with definitions and clear meanings for every option
+    // Complete 118 Elements Dataset: [number, symbol, name, mass, valency, category, row, col]
+    const ELEMENTS_RAW = [
+      [1, 'H', 'Hydrogen', 1.008, '1', 'nonmetal', 1, 1],
+      [2, 'He', 'Helium', 4.003, '0', 'noble', 1, 18],
+      [3, 'Li', 'Lithium', 6.94, '1', 'alkali', 2, 1],
+      [4, 'Be', 'Beryllium', 9.012, '2', 'alkaline', 2, 2],
+      [5, 'B', 'Boron', 10.81, '3', 'metalloid', 2, 13],
+      [6, 'C', 'Carbon', 12.011, '4', 'nonmetal', 2, 14],
+      [7, 'N', 'Nitrogen', 14.007, '3', 'nonmetal', 2, 15],
+      [8, 'O', 'Oxygen', 15.999, '2', 'nonmetal', 2, 16],
+      [9, 'F', 'Fluorine', 18.998, '1', 'halogen', 2, 17],
+      [10, 'Ne', 'Neon', 20.180, '0', 'noble', 2, 18],
+      [11, 'Na', 'Sodium', 22.990, '1', 'alkali', 3, 1],
+      [12, 'Mg', 'Magnesium', 24.305, '2', 'alkaline', 3, 2],
+      [13, 'Al', 'Aluminium', 26.982, '3', 'post', 3, 13],
+      [14, 'Si', 'Silicon', 28.085, '4', 'metalloid', 3, 14],
+      [15, 'P', 'Phosphorus', 30.974, '3, 5', 'nonmetal', 3, 15],
+      [16, 'S', 'Sulfur', 32.06, '2, 4, 6', 'nonmetal', 3, 16],
+      [17, 'Cl', 'Chlorine', 35.45, '1', 'halogen', 3, 17],
+      [18, 'Ar', 'Argon', 39.948, '0', 'noble', 3, 18],
+      [19, 'K', 'Potassium', 39.098, '1', 'alkali', 4, 1],
+      [20, 'Ca', 'Calcium', 40.078, '2', 'alkaline', 4, 2],
+      [21, 'Sc', 'Scandium', 44.956, '3', 'transition', 4, 3],
+      [22, 'Ti', 'Titanium', 47.867, '4', 'transition', 4, 4],
+      [23, 'V', 'Vanadium', 50.942, '5', 'transition', 4, 5],
+      [24, 'Cr', 'Chromium', 51.996, '3, 6', 'transition', 4, 6],
+      [25, 'Mn', 'Manganese', 54.938, '2, 4, 7', 'transition', 4, 7],
+      [26, 'Fe', 'Iron', 55.845, '2, 3', 'transition', 4, 8],
+      [27, 'Co', 'Cobalt', 58.933, '2, 3', 'transition', 4, 9],
+      [28, 'Ni', 'Nickel', 58.693, '2', 'transition', 4, 10],
+      [29, 'Cu', 'Copper', 63.546, '1, 2', 'transition', 4, 11],
+      [30, 'Zn', 'Zinc', 65.38, '2', 'transition', 4, 12],
+      [31, 'Ga', 'Gallium', 69.723, '3', 'post', 4, 13],
+      [32, 'Ge', 'Germanium', 72.630, '4', 'metalloid', 4, 14],
+      [33, 'As', 'Arsenic', 74.922, '3, 5', 'metalloid', 4, 15],
+      [34, 'Se', 'Selenium', 78.971, '2, 4, 6', 'nonmetal', 4, 16],
+      [35, 'Br', 'Bromine', 79.904, '1', 'halogen', 4, 17],
+      [36, 'Kr', 'Krypton', 83.798, '0', 'noble', 4, 18],
+      [37, 'Rb', 'Rubidium', 85.468, '1', 'alkali', 5, 1],
+      [38, 'Sr', 'Strontium', 87.62, '2', 'alkaline', 5, 2],
+      [39, 'Y', 'Yttrium', 88.906, '3', 'transition', 5, 3],
+      [40, 'Zr', 'Zirconium', 91.224, '4', 'transition', 5, 4],
+      [41, 'Nb', 'Niobium', 92.906, '5', 'transition', 5, 5],
+      [42, 'Mo', 'Molybdenum', 95.95, '6', 'transition', 5, 6],
+      [43, 'Tc', 'Technetium', 98, '7', 'transition', 5, 7],
+      [44, 'Ru', 'Ruthenium', 101.07, '3, 4', 'transition', 5, 8],
+      [45, 'Rh', 'Rhodium', 102.91, '3', 'transition', 5, 9],
+      [46, 'Pd', 'Palladium', 106.42, '2, 4', 'transition', 5, 10],
+      [47, 'Ag', 'Silver', 107.87, '1', 'transition', 5, 11],
+      [48, 'Cd', 'Cadmium', 112.41, '2', 'transition', 5, 12],
+      [49, 'In', 'Indium', 114.82, '3', 'post', 5, 13],
+      [50, 'Sn', 'Tin', 118.71, '2, 4', 'post', 5, 14],
+      [51, 'Sb', 'Antimony', 121.76, '3, 5', 'metalloid', 5, 15],
+      [52, 'Te', 'Tellurium', 127.60, '2, 4, 6', 'metalloid', 5, 16],
+      [53, 'I', 'Iodine', 126.90, '1', 'halogen', 5, 17],
+      [54, 'Xe', 'Xenon', 131.29, '0', 'noble', 5, 18],
+      [55, 'Cs', 'Cesium', 132.91, '1', 'alkali', 6, 1],
+      [56, 'Ba', 'Barium', 137.33, '2', 'alkaline', 6, 2],
+      [57, 'La', 'Lanthanum', 138.91, '3', 'lanthanide', 9, 4],
+      [58, 'Ce', 'Cerium', 140.12, '3, 4', 'lanthanide', 9, 5],
+      [59, 'Pr', 'Praseodymium', 140.91, '3', 'lanthanide', 9, 6],
+      [60, 'Nd', 'Neodymium', 144.24, '3', 'lanthanide', 9, 7],
+      [61, 'Pm', 'Promethium', 145, '3', 'lanthanide', 9, 8],
+      [62, 'Sm', 'Samarium', 150.36, '3', 'lanthanide', 9, 9],
+      [63, 'Eu', 'Europium', 151.96, '2, 3', 'lanthanide', 9, 10],
+      [64, 'Gd', 'Gadolinium', 157.25, '3', 'lanthanide', 9, 11],
+      [65, 'Tb', 'Terbium', 158.93, '3', 'lanthanide', 9, 12],
+      [66, 'Dy', 'Dysprosium', 162.50, '3', 'lanthanide', 9, 13],
+      [67, 'Ho', 'Holmium', 164.93, '3', 'lanthanide', 9, 14],
+      [68, 'Er', 'Erbium', 167.26, '3', 'lanthanide', 9, 15],
+      [69, 'Tm', 'Thulium', 168.93, '3', 'lanthanide', 9, 16],
+      [70, 'Yb', 'Ytterbium', 173.05, '2, 3', 'lanthanide', 9, 17],
+      [71, 'Lu', 'Lutetium', 174.97, '3', 'lanthanide', 9, 18],
+      [72, 'Hf', 'Hafnium', 178.49, '4', 'transition', 6, 4],
+      [73, 'Ta', 'Tantalum', 180.95, '5', 'transition', 6, 5],
+      [74, 'W', 'Tungsten', 183.84, '6', 'transition', 6, 6],
+      [75, 'Re', 'Rhenium', 186.21, '7', 'transition', 6, 7],
+      [76, 'Os', 'Osmium', 190.23, '4', 'transition', 6, 8],
+      [77, 'Ir', 'Iridium', 192.22, '3, 4', 'transition', 6, 9],
+      [78, 'Pt', 'Platinum', 195.08, '2, 4', 'transition', 6, 10],
+      [79, 'Au', 'Gold', 196.97, '1, 3', 'transition', 6, 11],
+      [80, 'Hg', 'Mercury', 200.59, '1, 2', 'transition', 6, 12],
+      [81, 'Tl', 'Thallium', 204.38, '1, 3', 'post', 6, 13],
+      [82, 'Pb', 'Lead', 207.2, '2, 4', 'post', 6, 14],
+      [83, 'Bi', 'Bismuth', 208.98, '3, 5', 'post', 6, 15],
+      [84, 'Po', 'Polonium', 209, '2, 4', 'metalloid', 6, 16],
+      [85, 'At', 'Astatine', 210, '1', 'halogen', 6, 17],
+      [86, 'Rn', 'Radon', 222, '0', 'noble', 6, 18],
+      [87, 'Fr', 'Francium', 223, '1', 'alkali', 7, 1],
+      [88, 'Ra', 'Radium', 226, '2', 'alkaline', 7, 2],
+      [89, 'Ac', 'Actinium', 227, '3', 'actinide', 10, 4],
+      [90, 'Th', 'Thorium', 232.04, '4', 'actinide', 10, 5],
+      [91, 'Pa', 'Protactinium', 231.04, '5', 'actinide', 10, 6],
+      [92, 'U', 'Uranium', 238.03, '6', 'actinide', 10, 7],
+      [93, 'Np', 'Neptunium', 237, '5', 'actinide', 10, 8],
+      [94, 'Pu', 'Plutonium', 244, '4', 'actinide', 10, 9],
+      [95, 'Am', 'Americium', 243, '3', 'actinide', 10, 10],
+      [96, 'Cm', 'Curium', 247, '3', 'actinide', 10, 11],
+      [97, 'Bk', 'Berkelium', 247, '3, 4', 'actinide', 10, 12],
+      [98, 'Cf', 'Californium', 251, '3', 'actinide', 10, 13],
+      [99, 'Es', 'Einsteinium', 252, '3', 'actinide', 10, 14],
+      [100, 'Fm', 'Fermium', 257, '3', 'actinide', 10, 15],
+      [101, 'Md', 'Mendelevium', 258, '3', 'actinide', 10, 16],
+      [102, 'No', 'Nobelium', 259, '2', 'actinide', 10, 17],
+      [103, 'Lr', 'Lawrencium', 266, '3', 'actinide', 10, 18],
+      [104, 'Rf', 'Rutherfordium', 267, '4', 'transition', 7, 4],
+      [105, 'Db', 'Dubnium', 268, '5', 'transition', 7, 5],
+      [106, 'Sg', 'Seaborgium', 269, '6', 'transition', 7, 6],
+      [107, 'Bh', 'Bohrium', 270, '7', 'transition', 7, 7],
+      [108, 'Hs', 'Hassium', 277, '8', 'transition', 7, 8],
+      [109, 'Mt', 'Meitnerium', 278, '3', 'transition', 7, 9],
+      [110, 'Ds', 'Darmstadtium', 281, '2, 4', 'transition', 7, 10],
+      [111, 'Rg', 'Roentgenium', 282, '1, 3', 'transition', 7, 11],
+      [112, 'Cn', 'Copernicium', 285, '2', 'transition', 7, 12],
+      [113, 'Nh', 'Nihonium', 286, '1, 3', 'post', 7, 13],
+      [114, 'Fl', 'Flerovium', 289, '2, 4', 'post', 7, 14],
+      [115, 'Mc', 'Moscovium', 290, '1, 3', 'post', 7, 15],
+      [116, 'Lv', 'Livermorium', 293, '2, 4', 'post', 7, 16],
+      [117, 'Ts', 'Tennessine', 294, '1', 'halogen', 7, 17],
+      [118, 'Og', 'Oganesson', 294, '0', 'noble', 7, 18]
+    ];
+
+    const CATEGORY_STYLES = {
+      alkali: { label: 'Alkali Metal', bg: 'bg-rose-100 hover:bg-rose-200', border: 'border-rose-300', text: 'text-rose-950' },
+      alkaline: { label: 'Alkaline Earth Metal', bg: 'bg-orange-100 hover:bg-orange-200', border: 'border-orange-300', text: 'text-orange-950' },
+      transition: { label: 'Transition Metal', bg: 'bg-amber-100 hover:bg-amber-200', border: 'border-amber-300', text: 'text-amber-950' },
+      post: { label: 'Post-Transition Metal', bg: 'bg-emerald-100 hover:bg-emerald-200', border: 'border-emerald-300', text: 'text-emerald-950' },
+      metalloid: { label: 'Metalloid', bg: 'bg-teal-100 hover:bg-teal-200', border: 'border-teal-300', text: 'text-teal-950' },
+      nonmetal: { label: 'Reactive Nonmetal', bg: 'bg-sky-100 hover:bg-sky-200', border: 'border-sky-300', text: 'text-sky-950' },
+      halogen: { label: 'Halogen', bg: 'bg-indigo-100 hover:bg-indigo-200', border: 'border-indigo-300', text: 'text-indigo-950' },
+      noble: { label: 'Noble Gas', bg: 'bg-purple-100 hover:bg-purple-200', border: 'border-purple-300', text: 'text-purple-950' },
+      lanthanide: { label: 'Lanthanide', bg: 'bg-pink-100 hover:bg-pink-200', border: 'border-pink-300', text: 'text-pink-950' },
+      actinide: { label: 'Actinide', bg: 'bg-fuchsia-100 hover:bg-fuchsia-200', border: 'border-fuchsia-300', text: 'text-fuchsia-950' }
+    };
+
+    const ELEMENTS = ELEMENTS_RAW.map(([number, symbol, name, mass, valency, category, row, col]) => ({
+      number,
+      symbol,
+      name,
+      mass,
+      valency,
+      category,
+      categoryLabel: CATEGORY_STYLES[category].label,
+      row,
+      col
+    }));
+
+    const ELEMENT_FACTS = {
+      1: 'The lightest and most abundant element in the universe!',
+      2: 'Makes balloons float and is the second lightest element.',
+      3: 'The lightest metal, used in rechargeable phone and car batteries.',
+      6: 'The building block of all living things, diamonds, and pencil lead.',
+      7: 'Makes up 78% of the air we breathe!',
+      8: 'Essential for breathing and makes up 21% of Earth’s atmosphere.',
+      10: 'Glows bright reddish-orange inside neon signs.',
+      11: 'Combines with chlorine to form everyday table salt (NaCl).',
+      12: 'Burns with a brilliant white light and is found in chlorophyll.',
+      13: 'Lightweight metal used for foil, cans, and airplanes.',
+      14: 'Used to make computer chips, solar panels, and glass.',
+      17: 'Used to keep swimming pools clean and safe.',
+      19: 'An important mineral found in bananas and potatoes.',
+      20: 'Builds strong bones and teeth!',
+      26: 'Used to make steel and carries oxygen in our red blood cells.',
+      29: 'Reddish metal used in electrical wires and coins.',
+      35: 'One of only two elements that are liquid at room temperature (symbol Br).',
+      47: 'The best conductor of electricity among all metals.',
+      79: 'Shiny yellow precious metal used in jewelry and electronics.',
+      80: 'Liquid metal historically used in thermometers.'
+    };
+
+    // Word bank for English quiz
     const ENGLISH_WORD_BANK = [
       { word: 'Brave', def: 'Ready to face danger or fear without giving up.', syn: 'Courageous', ant: 'Afraid', meanings: { Brave: 'Having courage and facing fear or danger.', Courageous: 'Very brave and willing to do hard or scary things.', Afraid: 'Feeling fear or worry about something.', Calm: 'Peaceful and not upset or angry.', Loud: 'Making a strong, high-volume sound.' } },
       { word: 'Ancient', def: 'Very old, from a time long, long ago.', syn: 'Old', ant: 'Modern', meanings: { Ancient: 'Belonging to a very distant past or long ago.', Old: 'Having lived or existed for a long time.', Modern: 'Belonging to recent or present times.', Tiny: 'Extremely small in size.', Shiny: 'Bright and reflecting light.' } },
@@ -593,8 +1094,8 @@
       { word: 'Victory', def: 'Winning a game, contest, or battle.', syn: 'Triumph', ant: 'Defeat', meanings: { Victory: 'Success in winning a contest or challenge.', Triumph: 'A great win or proud achievement.', Defeat: 'Losing a game, contest, or struggle.', Journey: 'Traveling from one place to another.', Secret: 'Something kept hidden from others.' } },
       { word: 'Scarce', def: 'Hard to find because there is not enough of it.', syn: 'Rare', ant: 'Plentiful', meanings: { Scarce: 'Insufficient for the demand; hard to get.', Rare: 'Not found often; unusual or uncommon.', Plentiful: 'Present in large amounts; more than enough.', Smooth: 'Even and flat without bumps.', Brave: 'Ready to face danger or fear.' } },
       { word: 'Vacant', def: 'Empty and not being used by anyone.', syn: 'Empty', ant: 'Occupied', meanings: { Vacant: 'Not filled or used; available.', Empty: 'Containing nothing inside.', Occupied: 'In use or lived in by someone.', Bright: 'Shining strongly or full of light.', Swift: 'Moving very fast.' } },
-      { word: 'Dull', def: 'Not bright, shiny, or exciting; also not sharp.', syn: 'Boring', ant: 'Exciting', meanings: { Dull: 'Lacking brightness, sharpness, or excitement.', Boring: 'Not interesting or fun to do.', Exciting: 'Causing great interest, energy, or thrill.', Honest: 'Tellling the truth and not cheating.', Heavy: 'Weighing a lot.' } },
-      { word: 'Honest', def: 'Truthful, fair, and trustworthy.', syn: 'Truthful', ant: 'Dishonest', meanings: { Honest: ' telling the truth and acting fairly.', Truthful: 'Stating facts that are real and true.', Dishonest: 'Not telling the truth or deceiving others.', Gentle: 'Soft, kind, and not rough.', Cold: 'Having a low temperature.' } },
+      { word: 'Dull', def: 'Not bright, shiny, or exciting; also not sharp.', syn: 'Boring', ant: 'Exciting', meanings: { Dull: 'Lacking brightness, sharpness, or excitement.', Boring: 'Not interesting or fun to do.', Exciting: 'Causing great interest, energy, or thrill.', Honest: 'Telling the truth and not cheating.', Heavy: 'Weighing a lot.' } },
+      { word: 'Honest', def: 'Truthful, fair, and trustworthy.', syn: 'Truthful', ant: 'Dishonest', meanings: { Honest: 'Telling the truth and acting fairly.', Truthful: 'Stating facts that are real and true.', Dishonest: 'Not telling the truth or deceiving others.', Gentle: 'Soft, kind, and not rough.', Cold: 'Having a low temperature.' } },
       { word: 'Construct', def: 'To build or put parts together to make something.', syn: 'Build', ant: 'Destroy', meanings: { Construct: 'To build or form by putting parts together.', Build: 'To make something by joining materials.', Destroy: 'To break or ruin something so it cannot be used.', Polite: 'Showing respect and good manners.', Lucky: 'Having good things happen by chance.' } },
       { word: 'Chilly', def: 'Noticeably cold or cool in the air.', syn: 'Cold', ant: 'Warm', meanings: { Chilly: 'Uncomfortably cool or slightly cold.', Cold: 'Having a low temperature.', Warm: 'Comfortably or pleasantly hot.', Quiet: 'Making little or no noise.', Fast: 'Moving at high speed.' } },
       { word: 'Polite', def: 'Showing good manners and care for others.', syn: 'Courteous', ant: 'Rude', meanings: { Polite: 'Having good manners and being respectful.', Courteous: 'Polite, respectful, and considerate.', Rude: 'Impolite or lacking good manners.', Clean: 'Free from dirt or marks.', High: 'Extending far up above the ground.' } },
@@ -631,6 +1132,17 @@
       englishElapsed: 0,
       englishAnswered: false,
       englishStreak: 0,
+
+      // Periodic Table state
+      ptSubSection: 'table',
+      selectedElementNumber: 1,
+      ptQuestions: [],
+      ptResults: [],
+      ptIndex: 0,
+      ptStartTime: null,
+      ptElapsed: 0,
+      ptAnswered: false,
+      ptStreak: 0,
 
       timerIntervalId: null
     };
@@ -691,25 +1203,29 @@
       const learnSec = document.getElementById('learnSection');
       const mathsSec = document.getElementById('mathsQuizSection');
       const engSec = document.getElementById('englishQuizSection');
+      const ptSec = document.getElementById('periodicSection');
 
       const learnBtn = document.getElementById('learnTabBtn');
       const mathsBtn = document.getElementById('mathsQuizTabBtn');
       const engBtn = document.getElementById('englishQuizTabBtn');
+      const ptBtn = document.getElementById('periodicTabBtn');
 
       learnSec.classList.add('hidden');
       mathsSec.classList.add('hidden');
       engSec.classList.add('hidden');
+      ptSec.classList.add('hidden');
 
-      learnBtn.className = 'btn-bouncy flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-white text-indigo-900 border-indigo-200 hover:bg-indigo-50';
-      mathsBtn.className = 'btn-bouncy flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-white text-indigo-900 border-indigo-200 hover:bg-indigo-50';
-      engBtn.className = 'btn-bouncy flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-white text-teal-900 border-teal-200 hover:bg-teal-50';
+      learnBtn.className = 'btn-bouncy flex items-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-white text-indigo-900 border-indigo-200 hover:bg-indigo-50';
+      mathsBtn.className = 'btn-bouncy flex items-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-white text-indigo-900 border-indigo-200 hover:bg-indigo-50';
+      engBtn.className = 'btn-bouncy flex items-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-white text-teal-900 border-teal-200 hover:bg-teal-50';
+      ptBtn.className = 'btn-bouncy flex items-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-white text-amber-900 border-amber-300 hover:bg-amber-50';
 
       if (section === 'learn') {
         learnSec.classList.remove('hidden');
-        learnBtn.className = 'btn-bouncy flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-indigo-600 text-white border-indigo-700';
+        learnBtn.className = 'btn-bouncy flex items-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-indigo-600 text-white border-indigo-700';
       } else if (section === 'mathsQuiz') {
         mathsSec.classList.remove('hidden');
-        mathsBtn.className = 'btn-bouncy flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-purple-600 text-white border-purple-700';
+        mathsBtn.className = 'btn-bouncy flex items-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-purple-600 text-white border-purple-700';
         if (state.mathsQuestions.length === 0) {
           startNewMathsQuizRound();
         } else if (state.mathsIndex < TOTAL_QUESTIONS && !state.mathsAnswered) {
@@ -717,11 +1233,21 @@
         }
       } else if (section === 'englishQuiz') {
         engSec.classList.remove('hidden');
-        engBtn.className = 'btn-bouncy flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-teal-600 text-white border-teal-700';
+        engBtn.className = 'btn-bouncy flex items-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-teal-600 text-white border-teal-700';
         if (state.englishQuestions.length === 0) {
           startNewEnglishQuizRound();
         } else if (state.englishIndex < TOTAL_QUESTIONS && !state.englishAnswered) {
           startEnglishTimer();
+        }
+      } else if (section === 'periodic') {
+        ptSec.classList.remove('hidden');
+        ptBtn.className = 'btn-bouncy flex items-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display text-xs sm:text-sm font-semibold border shadow-2xs cursor-pointer bg-amber-500 text-white border-amber-600';
+        if (state.ptSubSection === 'quiz') {
+          if (state.ptQuestions.length === 0) {
+            startNewPtQuizRound();
+          } else if (state.ptIndex < TOTAL_QUESTIONS && !state.ptAnswered) {
+            startPtTimer();
+          }
         }
       }
     }
@@ -1068,7 +1594,7 @@
       });
     }
 
-    // ================= 20-QUESTION ENGLISH QUIZ (SYNONYMS & ANTONYMS) =================
+    // ================= 20-QUESTION ENGLISH QUIZ =================
     function selectEnglishType(type) {
       state.englishType = type;
       const synBtn = document.getElementById('synonymModeBtn');
@@ -1103,7 +1629,6 @@
         const correctWord = type === 'synonyms' ? entry.syn : entry.ant;
         const distractors = new Set();
 
-        // Pull candidate words from this entry's meanings or other entries
         const candidatePool = [
           ...Object.keys(entry.meanings || {}),
           ...ENGLISH_WORD_BANK.map((w) => w.word),
@@ -1344,10 +1869,431 @@
       });
     }
 
-    // Initialize Learn mode
+    // ================= PERIODIC TABLE (3 SECTIONS) =================
+    function switchPeriodicSubSection(sub) {
+      state.ptSubSection = sub;
+      stopTimer();
+
+      const tableView = document.getElementById('ptTableSubView');
+      const first20View = document.getElementById('ptFirst20SubView');
+      const quizView = document.getElementById('ptQuizSubView');
+
+      const btnTable = document.getElementById('ptSubBtnTable');
+      const btnFirst20 = document.getElementById('ptSubBtnFirst20');
+      const btnQuiz = document.getElementById('ptSubBtnQuiz');
+
+      tableView.classList.add('hidden');
+      first20View.classList.add('hidden');
+      quizView.classList.add('hidden');
+
+      const inactiveCls = 'px-3 py-1 rounded-lg font-extrabold text-xs sm:text-sm cursor-pointer transition text-amber-950 hover:bg-amber-100';
+      const activeCls = 'px-3 py-1 rounded-lg font-extrabold text-xs sm:text-sm cursor-pointer transition bg-amber-500 text-white shadow-2xs';
+
+      btnTable.className = inactiveCls;
+      btnFirst20.className = inactiveCls;
+      btnQuiz.className = inactiveCls;
+
+      if (sub === 'table') {
+        tableView.classList.remove('hidden');
+        btnTable.className = activeCls;
+      } else if (sub === 'first20') {
+        first20View.classList.remove('hidden');
+        btnFirst20.className = activeCls;
+      } else if (sub === 'quiz') {
+        quizView.classList.remove('hidden');
+        btnQuiz.className = activeCls;
+        if (state.ptQuestions.length === 0) {
+          startNewPtQuizRound();
+        } else if (state.ptIndex < TOTAL_QUESTIONS && !state.ptAnswered) {
+          startPtTimer();
+        }
+      }
+    }
+
+    function renderPeriodicTableGrid() {
+      const grid = document.getElementById('periodicTableGrid');
+      grid.innerHTML = '';
+
+      ELEMENTS.forEach((el) => {
+        const style = CATEGORY_STYLES[el.category];
+        const isSelected = state.selectedElementNumber === el.number;
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.style.gridRow = el.row;
+        tile.style.gridColumn = el.col;
+        tile.className = `btn-bouncy rounded-lg p-1 border text-center flex flex-col items-center justify-center cursor-pointer ${style.bg} ${style.border} ${style.text} ${isSelected ? 'ring-2 ring-indigo-600 scale-105 z-10' : ''}`;
+        tile.innerHTML = `
+          <span class="text-[9px] font-bold leading-none opacity-80">${el.number}</span>
+          <span class="text-xs sm:text-sm font-bold font-display leading-tight">${el.symbol}</span>
+          <span class="text-[8px] font-bold truncate w-full leading-none opacity-90">${el.name}</span>
+        `;
+        tile.onclick = () => selectPeriodicElement(el.number, true);
+        grid.appendChild(tile);
+      });
+
+      // Placeholder markers in row 6 col 3 and row 7 col 3 for Lanthanides & Actinides
+      const lanPlaceholder = document.createElement('div');
+      lanPlaceholder.style.gridRow = 6;
+      lanPlaceholder.style.gridColumn = 3;
+      lanPlaceholder.className = 'rounded-lg p-1 border border-dashed border-pink-300 bg-pink-50/70 text-pink-900 flex flex-col items-center justify-center text-[8px] font-extrabold text-center';
+      lanPlaceholder.innerHTML = '<span>57–71</span><span>La–Lu</span>';
+      grid.appendChild(lanPlaceholder);
+
+      const actPlaceholder = document.createElement('div');
+      actPlaceholder.style.gridRow = 7;
+      actPlaceholder.style.gridColumn = 3;
+      actPlaceholder.className = 'rounded-lg p-1 border border-dashed border-fuchsia-300 bg-fuchsia-50/70 text-fuchsia-900 flex flex-col items-center justify-center text-[8px] font-extrabold text-center';
+      actPlaceholder.innerHTML = '<span>89–103</span><span>Ac–Lr</span>';
+      grid.appendChild(actPlaceholder);
+    }
+
+    function selectPeriodicElement(atomicNum, shouldSpeak) {
+      state.selectedElementNumber = atomicNum;
+      const el = ELEMENTS.find((e) => e.number === atomicNum) || ELEMENTS[0];
+      const style = CATEGORY_STYLES[el.category];
+
+      const tile = document.getElementById('ptDetailTile');
+      tile.className = `w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 flex flex-col items-center justify-center shrink-0 ${style.bg} ${style.border} ${style.text}`;
+
+      document.getElementById('ptDetailNumber').textContent = el.number;
+      document.getElementById('ptDetailSymbol').textContent = el.symbol;
+      document.getElementById('ptDetailMassShort').textContent = el.mass;
+      document.getElementById('ptDetailName').textContent = el.name;
+
+      const catBadge = document.getElementById('ptDetailCategory');
+      catBadge.textContent = el.categoryLabel;
+      catBadge.className = `text-[10px] sm:text-xs font-extrabold px-2 py-0.5 rounded-full border ${style.bg} ${style.border} ${style.text}`;
+
+      document.getElementById('ptDetailMass').textContent = `${el.mass} u`;
+      document.getElementById('ptDetailValency').textContent = el.valency;
+      document.getElementById('ptDetailFact').textContent =
+        ELEMENT_FACTS[el.number] || `${el.name} (${el.symbol}) is element number ${el.number} in the ${el.categoryLabel} group.`;
+
+      renderPeriodicTableGrid();
+
+      if (shouldSpeak) {
+        speakText(`${el.name}, symbol ${el.symbol}. Atomic number ${el.number}, mass ${el.mass}, valency ${el.valency}.`);
+      }
+    }
+
+    function speakSelectedElement() {
+      const el = ELEMENTS.find((e) => e.number === state.selectedElementNumber) || ELEMENTS[0];
+      speakText(`${el.name}, symbol ${el.symbol}. Atomic number ${el.number}, atomic mass ${el.mass}, valency ${el.valency}.`);
+    }
+
+    function renderFirst20ElementsTable() {
+      const tbody = document.getElementById('first20TableBody');
+      tbody.innerHTML = '';
+
+      ELEMENTS.slice(0, 20).forEach((el) => {
+        const style = CATEGORY_STYLES[el.category];
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-amber-50/70 cursor-pointer transition';
+        tr.innerHTML = `
+          <td class="py-2 px-2.5 font-extrabold text-slate-700 tabular-nums">${el.number}</td>
+          <td class="py-2 px-2.5">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg font-display font-bold text-sm border ${style.bg} ${style.border} ${style.text}">
+              ${el.symbol}
+            </span>
+          </td>
+          <td class="py-2 px-2.5 font-display text-indigo-950 text-sm sm:text-base">${el.name}</td>
+          <td class="py-2 px-2.5 text-slate-800 tabular-nums">${el.mass}</td>
+          <td class="py-2 px-2.5">
+            <span class="bg-emerald-100 text-emerald-950 px-2 py-0.5 rounded-full text-xs font-extrabold">${el.valency}</span>
+          </td>
+          <td class="py-2 px-2.5 hidden sm:table-cell text-xs text-slate-600">${el.categoryLabel}</td>
+        `;
+        tr.onclick = () => {
+          speakText(`${el.number}. ${el.name}, symbol ${el.symbol}, atomic mass ${el.mass}, valency ${el.valency}.`);
+        };
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Periodic Table Multiple-Choice Quiz
+    function generatePtQuestions(poolMode) {
+      const pool = poolMode === 'all118' ? ELEMENTS : ELEMENTS.slice(0, 20);
+      const qTypes = ['symbolToName', 'nameToSymbol', 'valency', 'mass', 'atomicNumber'];
+      const questions = [];
+
+      for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+        const target = pool[Math.floor(Math.random() * pool.length)];
+        const qType = qTypes[i % qTypes.length];
+        let categoryLabel = '';
+        let prompt = '';
+        let correctAnswer = '';
+        let spokenPrompt = '';
+        const optionsSet = new Set();
+
+        if (qType === 'symbolToName') {
+          categoryLabel = 'Symbol → Element Name';
+          prompt = `"${target.symbol}" is the symbol of which element?`;
+          spokenPrompt = `${target.symbol} is the symbol of which element?`;
+          correctAnswer = target.name;
+          optionsSet.add(correctAnswer);
+          while (optionsSet.size < 4) {
+            const candidate = pool[Math.floor(Math.random() * pool.length)].name;
+            optionsSet.add(candidate);
+          }
+        } else if (qType === 'nameToSymbol') {
+          categoryLabel = 'Element Name → Symbol';
+          prompt = `What is the chemical symbol for ${target.name}?`;
+          spokenPrompt = prompt;
+          correctAnswer = target.symbol;
+          optionsSet.add(correctAnswer);
+          while (optionsSet.size < 4) {
+            const candidate = pool[Math.floor(Math.random() * pool.length)].symbol;
+            optionsSet.add(candidate);
+          }
+        } else if (qType === 'valency') {
+          categoryLabel = 'Valency';
+          prompt = `What is the valency of ${target.name} (${target.symbol})?`;
+          spokenPrompt = `What is the valency of ${target.name}?`;
+          correctAnswer = String(target.valency);
+          optionsSet.add(correctAnswer);
+          const commonValencies = ['0', '1', '2', '3', '4', '1, 2', '2, 3', '3, 5', '2, 4, 6'];
+          while (optionsSet.size < 4) {
+            const candidate = commonValencies[Math.floor(Math.random() * commonValencies.length)];
+            optionsSet.add(candidate);
+          }
+        } else if (qType === 'mass') {
+          categoryLabel = 'Atomic Mass';
+          prompt = `What is the atomic mass of ${target.name} (${target.symbol})?`;
+          spokenPrompt = `What is the atomic mass of ${target.name}?`;
+          correctAnswer = `${target.mass} u`;
+          optionsSet.add(correctAnswer);
+          while (optionsSet.size < 4) {
+            const candidateEl = pool[Math.floor(Math.random() * pool.length)];
+            optionsSet.add(`${candidateEl.mass} u`);
+          }
+        } else {
+          categoryLabel = 'Atomic Number';
+          prompt = `What is the atomic number of ${target.name} (${target.symbol})?`;
+          spokenPrompt = `What is the atomic number of ${target.name}?`;
+          correctAnswer = String(target.number);
+          optionsSet.add(correctAnswer);
+          while (optionsSet.size < 4) {
+            const candidateNum = String(pool[Math.floor(Math.random() * pool.length)].number);
+            optionsSet.add(candidateNum);
+          }
+        }
+
+        questions.push({
+          index: i + 1,
+          element: target,
+          categoryLabel,
+          prompt,
+          spokenPrompt,
+          correctAnswer,
+          options: Array.from(optionsSet).sort(() => Math.random() - 0.5)
+        });
+      }
+
+      return questions;
+    }
+
+    function startNewPtQuizRound() {
+      stopTimer();
+      const poolMode = document.getElementById('ptQuizPoolSelect').value;
+      state.ptQuestions = generatePtQuestions(poolMode);
+      state.ptResults = [];
+      state.ptIndex = 0;
+      state.ptStreak = 0;
+      state.ptAnswered = false;
+
+      updatePtScoreboard();
+      document.getElementById('ptSummaryCard').classList.add('hidden');
+      document.getElementById('ptActiveCard').classList.remove('hidden');
+      loadPtQuestion(0);
+    }
+
+    function loadPtQuestion(idx) {
+      state.ptIndex = idx;
+      state.ptAnswered = false;
+      state.ptStartTime = performance.now();
+      state.ptElapsed = 0;
+
+      const q = state.ptQuestions[idx];
+      document.getElementById('ptProgressText').textContent = `${idx + 1}/${TOTAL_QUESTIONS}`;
+      document.getElementById('ptQuestionLabel').textContent = `Question ${idx + 1} of ${TOTAL_QUESTIONS}`;
+      document.getElementById('ptCategoryBadge').textContent = q.categoryLabel;
+      document.getElementById('ptQuestionPrompt').textContent = q.prompt;
+      document.getElementById('ptProgressBar').style.width = `${((idx + 1) / TOTAL_QUESTIONS) * 100}%`;
+      document.getElementById('ptLiveTimer').textContent = '0.0s';
+      document.getElementById('ptTimerBadge').textContent = '0.0s';
+
+      document.getElementById('ptFeedbackArea').classList.add('hidden');
+
+      const grid = document.getElementById('ptChoicesGrid');
+      grid.innerHTML = '';
+
+      q.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = opt;
+        btn.dataset.value = opt;
+        btn.className = 'btn-bouncy py-2.5 sm:py-3 px-2 rounded-xl font-display text-base sm:text-xl font-bold bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 cursor-pointer';
+        btn.onclick = () => submitPtAnswer(opt, btn);
+        grid.appendChild(btn);
+      });
+
+      startPtTimer();
+      speakText(`Question ${idx + 1}. ${q.spokenPrompt}`);
+    }
+
+    function startPtTimer() {
+      stopTimer();
+      state.timerIntervalId = setInterval(() => {
+        if (state.ptAnswered || state.ptStartTime === null) return;
+        const elapsed = (performance.now() - state.ptStartTime) / 1000;
+        state.ptElapsed = elapsed;
+        const txt = `${elapsed.toFixed(1)}s`;
+        document.getElementById('ptLiveTimer').textContent = txt;
+        document.getElementById('ptTimerBadge').textContent = txt;
+      }, 100);
+    }
+
+    function speakCurrentPtQuestion() {
+      const q = state.ptQuestions[state.ptIndex];
+      if (q) speakText(q.spokenPrompt);
+    }
+
+    function submitPtAnswer(selectedVal, clickedBtn) {
+      if (state.ptAnswered) return;
+      state.ptAnswered = true;
+
+      const elapsed = state.ptStartTime !== null
+        ? Math.max(0.1, (performance.now() - state.ptStartTime) / 1000)
+        : state.ptElapsed;
+      state.ptElapsed = elapsed;
+      stopTimer();
+
+      const timeStr = `${elapsed.toFixed(1)}s`;
+      document.getElementById('ptLiveTimer').textContent = timeStr;
+      document.getElementById('ptTimerBadge').textContent = timeStr;
+
+      const q = state.ptQuestions[state.ptIndex];
+      const isCorrect = String(selectedVal) === String(q.correctAnswer);
+
+      state.ptResults.push({
+        number: q.index,
+        prompt: q.prompt,
+        pickedAnswer: String(selectedVal),
+        correctAnswer: String(q.correctAnswer),
+        isCorrect,
+        timeTaken: elapsed
+      });
+
+      document.querySelectorAll('#ptChoicesGrid button').forEach((b) => {
+        b.disabled = true;
+        b.classList.remove('cursor-pointer', 'hover:bg-amber-100');
+        const val = String(b.dataset.value);
+        if (val === String(q.correctAnswer)) {
+          b.className = 'py-2.5 sm:py-3 px-2 rounded-xl font-display text-base sm:text-xl font-bold bg-emerald-500 text-white border border-emerald-600';
+        } else if (b === clickedBtn && !isCorrect) {
+          b.className = 'py-2.5 sm:py-3 px-2 rounded-xl font-display text-base sm:text-xl font-bold bg-rose-500 text-white border border-rose-600';
+        } else {
+          b.className = 'py-2.5 sm:py-3 px-2 rounded-xl font-display text-base sm:text-xl font-bold bg-slate-100 text-slate-400 border border-slate-200 opacity-70';
+        }
+      });
+
+      const el = q.element;
+      const factSummary = `${el.name} (${el.symbol}) • #${el.number} • Mass: ${el.mass} u • Valency: ${el.valency}`;
+      const msg = document.getElementById('ptFeedbackMessage');
+
+      if (isCorrect) {
+        state.ptStreak += 1;
+        addStars(1);
+        msg.className = 'rounded-xl px-3 py-2 font-bold text-xs sm:text-sm bg-emerald-100 border border-emerald-300 text-emerald-950';
+        msg.textContent = `✅ Right! ${q.correctAnswer} (${timeStr}) (+1 ⭐) — ${factSummary}`;
+        speakText(`Right! ${q.correctAnswer}.`);
+      } else {
+        state.ptStreak = 0;
+        msg.className = 'rounded-xl px-3 py-2 font-bold text-xs sm:text-sm bg-rose-100 border border-rose-300 text-rose-950';
+        msg.textContent = `❌ Wrong — Correct answer: ${q.correctAnswer} (${timeStr}) — ${factSummary}`;
+        speakText(`Wrong. The correct answer is ${q.correctAnswer}.`);
+      }
+
+      document.getElementById('ptNextBtn').textContent =
+        state.ptIndex === TOTAL_QUESTIONS - 1 ? 'See 20-Question Summary →' : 'Next Question →';
+
+      updatePtScoreboard();
+      document.getElementById('ptFeedbackArea').classList.remove('hidden');
+    }
+
+    function updatePtScoreboard() {
+      const c = state.ptResults.filter((r) => r.isCorrect).length;
+      const w = state.ptResults.filter((r) => !r.isCorrect).length;
+      document.getElementById('ptCorrectCount').textContent = c;
+      document.getElementById('ptIncorrectCount').textContent = w;
+      document.getElementById('ptStreakCount').textContent = state.ptStreak;
+    }
+
+    function goToNextPtQuestion() {
+      if (state.ptIndex + 1 < TOTAL_QUESTIONS) {
+        loadPtQuestion(state.ptIndex + 1);
+      } else {
+        showPtSummary();
+      }
+    }
+
+    function showPtSummary() {
+      stopTimer();
+      document.getElementById('ptActiveCard').classList.add('hidden');
+      document.getElementById('ptSummaryCard').classList.remove('hidden');
+
+      const results = state.ptResults;
+      const correctItems = results.filter((r) => r.isCorrect);
+      const incorrectItems = results.filter((r) => !r.isCorrect);
+      const cCount = correctItems.length;
+      const wCount = incorrectItems.length;
+      const acc = Math.round((cCount / TOTAL_QUESTIONS) * 100);
+      const totalTime = results.reduce((s, r) => s + r.timeTaken, 0);
+      const overallAvg = totalTime / TOTAL_QUESTIONS;
+      const cAvg = cCount > 0 ? `${(correctItems.reduce((s, r) => s + r.timeTaken, 0) / cCount).toFixed(1)}s` : '—';
+      const wAvg = wCount > 0 ? `${(incorrectItems.reduce((s, r) => s + r.timeTaken, 0) / wCount).toFixed(1)}s` : '—';
+
+      document.getElementById('ptSummaryCorrect').textContent = cCount;
+      document.getElementById('ptSummaryIncorrect').textContent = wCount;
+      document.getElementById('ptSummaryAccuracy').textContent = `${acc}%`;
+      document.getElementById('ptSummaryTotalTime').textContent = `${totalTime.toFixed(1)}s`;
+      document.getElementById('ptSummaryOverallAvg').textContent = `${overallAvg.toFixed(1)}s`;
+      document.getElementById('ptSummaryCorrectAvg').textContent = cAvg;
+      document.getElementById('ptSummaryIncorrectAvg').textContent = wAvg;
+
+      if (acc >= 80) {
+        document.getElementById('ptSummaryMedal').textContent = '🏆';
+        launchConfetti();
+      } else if (acc >= 50) {
+        document.getElementById('ptSummaryMedal').textContent = '🌟';
+      } else {
+        document.getElementById('ptSummaryMedal').textContent = '🧪';
+      }
+
+      const tbody = document.getElementById('ptSummaryTableBody');
+      tbody.innerHTML = '';
+      results.forEach((item) => {
+        const tr = document.createElement('tr');
+        tr.className = item.isCorrect ? 'bg-emerald-50/40' : 'bg-rose-50/40';
+        tr.innerHTML = `
+          <td class="py-1.5 px-2 text-slate-600">${item.number}</td>
+          <td class="py-1.5 px-2 text-indigo-950">${item.prompt}</td>
+          <td class="py-1.5 px-2 ${item.isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+            ${item.pickedAnswer}${item.isCorrect ? '' : ` <span class="text-emerald-800">(${item.correctAnswer})</span>`}
+          </td>
+          <td class="py-1.5 px-2">${item.isCorrect ? '<span class="bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-full text-[11px] font-extrabold">✅ Right</span>' : '<span class="bg-rose-100 text-rose-900 px-2 py-0.5 rounded-full text-[11px] font-extrabold">❌ Wrong</span>'}</td>
+          <td class="py-1.5 px-2 text-right font-bold tabular-nums">${item.timeTaken.toFixed(1)}s</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Initialize Learn mode & Periodic Table views
     renderTableSelector();
     renderTableRows();
     renderVisualGroups();
+    selectPeriodicElement(1, false);
+    renderFirst20ElementsTable();
   </script>
 </body>
 </html>
